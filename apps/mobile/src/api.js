@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import * as storage from './storage';
 import {createParticipantStore} from './participants';
 const BASE=(process.env.EXPO_PUBLIC_API_BASE_URL||'').replace(/\/$/,'');
 async function createUser(){
@@ -31,7 +31,7 @@ function getParticipants(){
   if(!response.ok)throw new Error('Kunne ikke identificere databasen. Kør npm run db:migrate på API-projektet.');
   const {instanceId}=await response.json();
   if(typeof instanceId!=='string'||!instanceId)throw new Error('Databasen mangler en gyldig identifikation');
-  return createParticipantStore({storage:SecureStore,createUser,instanceId,validateLegacyUser:async id=>{
+  return createParticipantStore({storage,createUser,instanceId,validateLegacyUser:async id=>{
    const result=await connectionRequest('/api/v1/me/progress',{headers:{'X-Explore-User':id}});
    if(result.ok)return true;
    const body=await result.json();

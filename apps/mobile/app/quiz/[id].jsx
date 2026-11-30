@@ -2,8 +2,9 @@ import React,{useEffect,useState} from 'react';
 import {Text,Pressable} from 'react-native';
 import {router,useLocalSearchParams} from 'expo-router';
 import {request} from '../../src/api';
-import {Page,Panel,Action,Loading,ErrorText,s} from '../../src/ui';
+import {Page,Panel,Action,Loading,ErrorText,useTheme} from '../../src/ui';
 export default function Quiz(){
+ const {s}=useTheme();
  const {id}=useLocalSearchParams();
  const [quiz,setQuiz]=useState(null),[current,setCurrent]=useState(0),[answers,setAnswers]=useState({}),[error,setError]=useState(''),[sending,setSending]=useState(false);
  useEffect(()=>{let active=true;request(`/api/v1/quizzes/${encodeURIComponent(id)}`).then(q=>{if(active)setQuiz(q)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[id]);

@@ -9,3 +9,7 @@ __pycache__/
 services/ml/artifacts/
 services/ml/data/feedback.json
 .DS_Store
+app.json
+package-lock.json
+package.json
+

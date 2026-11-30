@@ -1,8 +1,9 @@
 import React from 'react';
 import {Text,Linking} from 'react-native';
-import {Action,s} from './ui';
+import {Action,useTheme} from './ui';
 import {placeDetails} from './placeDetails';
 export function PlaceDetails({place,onError}){
+ const {s}=useTheme();
  const info=placeDetails(place);
  const open=async url=>{try{await Linking.openURL(url)}catch{onError('Kunne ikke åbne linket. Prøv igen.')}};
  return <>

@@ -48,7 +48,7 @@ test('API requests use the active person after creation and preserve person 1',a
  const storageUrl=moduleUrl('export const getItemAsync=(...args)=>globalThis.'+token+'.storage.getItemAsync(...args);export const setItemAsync=(...args)=>globalThis.'+token+'.storage.setItemAsync(...args)');
  const participantsUrl=moduleUrl(source);
  let apiSource=await readFile(new URL('../src/api.js',import.meta.url),'utf8');
- apiSource=apiSource.replace("'expo-secure-store'",JSON.stringify(storageUrl)).replace("'./participants'",JSON.stringify(participantsUrl)).replace("process.env.EXPO_PUBLIC_API_BASE_URL","'http://test.invalid'");
+ apiSource=apiSource.replace("'./storage'",JSON.stringify(storageUrl)).replace("'./participants'",JSON.stringify(participantsUrl)).replace("process.env.EXPO_PUBLIC_API_BASE_URL","'http://test.invalid'");
  const headers=[];
  t.mock.method(globalThis,'fetch',async(url,options)=>{
   if(url.endsWith('/instance'))return {ok:true,json:async()=>({instanceId:'desktop-db'})};

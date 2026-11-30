@@ -55,7 +55,7 @@ async function state(db, config, userId) {
     nextPlace: next ? { position: next.position, name: next.name, kind: next.kind, description: next.description } : null };
 }
 
-async function transact(action) {
+export async function transact(action) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');

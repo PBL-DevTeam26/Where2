@@ -5,6 +5,14 @@ import {Page,Panel,Action,ErrorText,s} from '../src/ui';
 import {useParticipant} from '../src/ParticipantContext';
 export default function Home(){
  const {person,busy,error,startNext}=useParticipant();
+ if(process.env.EXPO_PUBLIC_MVP_PILOT==='1')return <Page>
+  <Text style={s.heading}>ExploreXP · MVP-pilot</Text>
+  <Panel><Text style={s.title}>Aktiv profil: Person {person.number}</Text>
+   <Action title="Åbn MVP-piloten" disabled={busy} onPress={()=>router.push('/mvp-pilot')}/>
+   <Action title={busy?'Opretter...':'Opret profil til næste deltager'} disabled={busy} onPress={startNext}/>
+   <ErrorText message={error}/>
+  </Panel>
+ </Page>;
  if(process.env.EXPO_PUBLIC_PILOT2==='1')return <Page>
   <Text style={s.heading}>ExploreXP · Pilot 2</Text>
   <Panel><Text style={s.title}>Aktiv profil: Person {person.number}</Text>

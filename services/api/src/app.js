@@ -3,10 +3,13 @@ import cors from 'cors';
 import { pool } from './db.js';
 import { calculateBaseline, validateQuizAnswers, quizLevel } from './domain.js';
 import { pilotRouter } from './pilot.js';
+import { mvpPilotRouter } from './mvp-pilot.js';
+import { activeMvpPlaces } from './mvp-catalog.js';
 
 const PLACE_FIELDS = `SELECT p.id,p.name,p.kind,p.latitude,p.longitude,p.description,p.raw_tags,
  COALESCE(jsonb_object_agg(pf.feature_code,pf.weight) FILTER (WHERE pf.feature_code IS NOT NULL),'{}'::jsonb) AS features
- FROM places p LEFT JOIN place_features pf ON pf.place_id=p.id GROUP BY p.id`;
+ FROM places p LEFT JOIN place_features pf ON pf.place_id=p.id
+ WHERE NOT COALESCE((to_jsonb(p)->>'mvp_only')::boolean,false) GROUP BY p.id`;
 const sendError = (res, status, code, message) => res.status(status).json({error:{code,message}});
 
 export function createApp() {
@@ -39,6 +42,7 @@ export function createApp() {
   }catch(e){next(e)}
  });
  app.use('/api/v1/pilot-2', pilotRouter());
+ app.use('/api/v1/mvp-pilot', mvpPilotRouter());
  app.get('/api/v1/quizzes',async(req,res,next)=>{
   try {
    const r=await pool.query(`SELECT q.id,q.title,q.description,q.domain,q.xp_reward AS "xpReward",
@@ -96,10 +100,15 @@ export function createApp() {
   }catch(e){next(e)}
  });
  app.get('/api/v1/places',async(_req,res,next)=>{
-  try {const r=await pool.query(`${PLACE_FIELDS} ORDER BY p.name LIMIT 100`);res.json(r.rows)}catch(e){next(e)}
+  try {
+   const catalog=await activeMvpPlaces(pool);
+   if(catalog)return res.json(catalog.items);
+   const r=await pool.query(`${PLACE_FIELDS} ORDER BY p.name LIMIT 100`);res.json(r.rows);
+  }catch(e){next(e)}
  });
  app.get('/api/v1/survey',async(req,res,next)=>{
   try{
+   if(await activeMvpPlaces(pool))return res.json([]);
    const r=await pool.query(`SELECT q.* FROM (${PLACE_FIELDS}) q
      WHERE NOT EXISTS(SELECT 1 FROM place_feedback f WHERE f.place_id=q.id AND f.user_id=$1)
      ORDER BY md5(q.id::text || $1::text) LIMIT 15`,[req.userId]);
@@ -108,6 +117,8 @@ export function createApp() {
  });
  app.get('/api/v1/recommendations',async(req,res,next)=>{
   try{
+   const catalog=await activeMvpPlaces(pool);
+   if(catalog)return res.json({source:'mvp_catalog',catalogVersion:catalog.version,items:catalog.items});
    const [pr,pf]=await Promise.all([
      pool.query('SELECT feature_code,score FROM user_preferences WHERE user_id=$1',[req.userId]),
      pool.query(`${PLACE_FIELDS} ORDER BY p.name LIMIT 100`)
@@ -136,9 +147,11 @@ export function createApp() {
  app.post('/api/v1/places/:id/feedback',async(req,res,next)=>{
   if(typeof req.body?.interested!=='boolean') return sendError(res,400,'INVALID_FEEDBACK','interested must be boolean');
   try{
+   if(await activeMvpPlaces(pool))return sendError(res,409,'MVP_COLLECTION_CLOSED','Vurderinger åbnes i en senere pilotfase.');
    const r=await pool.query(`INSERT INTO place_feedback(user_id,place_id,interested,preference_snapshot)
       SELECT $1,id,$3,(SELECT COALESCE(jsonb_object_agg(feature_code,score),'{}'::jsonb)
-       FROM user_preferences WHERE user_id=$1) FROM places WHERE id=$2
+       FROM user_preferences WHERE user_id=$1) FROM places p WHERE id=$2
+        AND NOT COALESCE((to_jsonb(p)->>'mvp_only')::boolean,false)
       ON CONFLICT(user_id,place_id) DO UPDATE SET interested=EXCLUDED.interested,
         preference_snapshot=EXCLUDED.preference_snapshot,updated_at=now()
       RETURNING interested`,[req.userId,req.params.id,req.body.interested]);

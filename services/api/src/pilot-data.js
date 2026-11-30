@@ -3,7 +3,8 @@ import { PILOT, catalogProblems, definition, manifest } from './pilot-domain.js'
 import { osmTagFeatures } from './osm-features.js';
 
 export async function pilotCatalog(db) {
-  const { rows } = await db.query('SELECT * FROM pilot_places WHERE version=$1 ORDER BY place_id', [PILOT]);
+  const { rows } = await db.query(`SELECT version,place_id,source_id,kind,name,description,anchor,features,evidence
+    FROM pilot_places WHERE version=$1 ORDER BY place_id`, [PILOT]);
   return rows;
 }
 

@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { pool } from '../src/db.js';
 import { exportFeedback } from '../src/pilot-data.js';
-const { values, positionals } = parseArgs({ options: { pilot2: { type: 'boolean' } }, allowPositionals: true });
+import { exportMvpFeedback } from '../src/mvp-pilot-data.js';
+const { values, positionals } = parseArgs({ options: { pilot2: { type: 'boolean' }, mvp: { type: 'boolean' } }, allowPositionals: true });
 if (positionals.length > 1) throw new Error('Provide at most one output path.');
-const filename = values.pilot2 ? 'feedback-pilot-2.json' : 'feedback.json';
+if (values.mvp && values.pilot2) throw new Error('Select one feedback version');
+const filename = values.mvp ? 'feedback-mvp-pilot-v1.json' : values.pilot2 ? 'feedback-pilot-2.json' : 'feedback.json';
 const out=positionals[0] ? resolve(positionals[0]) : fileURLToPath(new URL('../../ml/data/' + filename,import.meta.url));
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const exportPath = relative(root, out).split(sep).join('/');
@@ -15,7 +17,7 @@ if (!isAbsolute(relative(root, out)) && !exportPath.startsWith('../') &&
   throw new Error('Use a Git-ignored ML directory or a private directory outside this checkout.');
 }
 try{
- const rows = await exportFeedback(pool, values.pilot2);
+ const rows = values.mvp ? await exportMvpFeedback(pool) : await exportFeedback(pool, values.pilot2);
  await mkdir(dirname(out),{recursive:true});
  await writeFile(out,JSON.stringify(rows,null,2), { mode: 0o600 });
  console.log(`Exported ${rows.length} human feedback labels to ${out}. Do not commit user feedback.`);

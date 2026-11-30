@@ -62,6 +62,12 @@ test('Progress uses the authenticated user for XP, preferences and completed qui
 });
 
 test('Recommendations use the authenticated user and preserve baseline fallback', async t => {
+ const configuredCatalog = process.env.MVP_CATALOG_ENABLED;
+ process.env.MVP_CATALOG_ENABLED = '0';
+ t.after(() => {
+  if (configuredCatalog === undefined) delete process.env.MVP_CATALOG_ENABLED;
+  else process.env.MVP_CATALOG_ENABLED = configuredCatalog;
+ });
  t.mock.method(globalThis, 'fetch', globalThis.fetch);
  const httpFetch = globalThis.fetch;
  t.mock.method(globalThis, 'fetch', async (url, options) => {

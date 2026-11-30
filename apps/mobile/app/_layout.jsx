@@ -4,6 +4,7 @@ import {DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider
 import {StatusBar} from 'expo-status-bar';
 import {NavBar, ThemeProvider, useTheme} from '../src/ui';
 import {ParticipantProvider,useParticipant} from '../src/ParticipantContext';
+<<<<<<< HEAD
 function Screens() {
   const {person} = useParticipant();
   const {colors, mode, s} = useTheme();
@@ -41,5 +42,18 @@ function Screens() {
       </View>
     </NavigationThemeProvider>
   );
+=======
+function Screens(){
+ const {person}=useParticipant();
+ return <Stack key={person.id} initialRouteName="index" screenOptions={{headerStyle:{backgroundColor:colors.bg},headerTintColor:colors.text,contentStyle:{backgroundColor:colors.bg}}}>
+  <Stack.Screen name="index" options={{title:`ExploreXP · Person ${person.number}`}}/>
+  <Stack.Screen name="quiz/index" options={{title:'Quizpakker'}}/>
+  <Stack.Screen name="quiz/[id]" options={{title:'Quiz'}}/>
+  <Stack.Screen name="explore" options={{title:'Udforsk kortet'}}/>
+  <Stack.Screen name="profile" options={{title:`Person ${person.number} · Min profil`}}/>
+  <Stack.Screen name="pilot" options={{title:'ExploreXP · Pilot 2'}}/>
+  <Stack.Screen name="mvp-pilot" options={{title:'ExploreXP · MVP-pilot'}}/>
+ </Stack>;
+>>>>>>> codex/explorexp-pilot-2-readiness
 }
 export default function RootLayout(){return <ThemeProvider><ParticipantProvider><Screens/></ParticipantProvider></ThemeProvider>}

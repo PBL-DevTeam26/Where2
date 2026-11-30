@@ -1,14 +1,24 @@
 import { writeFile, mkdir } from 'node:fs/promises';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { pool } from '../src/db.js';
-const out=fileURLToPath(new URL('../../ml/data/feedback.json',import.meta.url));
+import { exportFeedback } from '../src/pilot-data.js';
+import { exportMvpFeedback } from '../src/mvp-pilot-data.js';
+const { values, positionals } = parseArgs({ options: { pilot2: { type: 'boolean' }, mvp: { type: 'boolean' } }, allowPositionals: true });
+if (positionals.length > 1) throw new Error('Provide at most one output path.');
+if (values.mvp && values.pilot2) throw new Error('Select one feedback version');
+const filename = values.mvp ? 'feedback-mvp-pilot-v1.json' : values.pilot2 ? 'feedback-pilot-2.json' : 'feedback.json';
+const out=positionals[0] ? resolve(positionals[0]) : fileURLToPath(new URL('../../ml/data/' + filename,import.meta.url));
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const exportPath = relative(root, out).split(sep).join('/');
+if (!isAbsolute(relative(root, out)) && !exportPath.startsWith('../') &&
+    !['services/ml/data/', 'services/ml/artifacts/'].some(dir => exportPath.startsWith(dir))) {
+  throw new Error('Use a Git-ignored ML directory or a private directory outside this checkout.');
+}
 try{
- const r=await pool.query(`SELECT f.user_id,f.place_id,f.interested AS label,f.preference_snapshot AS preferences,
-   COALESCE(jsonb_object_agg(pf.feature_code,pf.weight) FILTER(WHERE pf.feature_code IS NOT NULL),'{}'::jsonb) AS place_features
-   FROM place_feedback f LEFT JOIN place_features pf ON pf.place_id=f.place_id
-   WHERE f.preference_snapshot <> '{}'::jsonb
-   GROUP BY f.user_id,f.place_id,f.interested,f.preference_snapshot`);
- await mkdir(fileURLToPath(new URL('../../ml/data/',import.meta.url)),{recursive:true});
- await writeFile(out,JSON.stringify(r.rows,null,2));
- console.log(`Exported ${r.rowCount} human feedback labels to ${out}. Do not commit user feedback.`);
+ const rows = values.mvp ? await exportMvpFeedback(pool) : await exportFeedback(pool, values.pilot2);
+ await mkdir(dirname(out),{recursive:true});
+ await writeFile(out,JSON.stringify(rows,null,2), { mode: 0o600 });
+ console.log(`Exported ${rows.length} human feedback labels to ${out}. Do not commit user feedback.`);
 }finally{await pool.end()}

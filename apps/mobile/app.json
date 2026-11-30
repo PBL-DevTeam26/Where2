@@ -5,7 +5,15 @@
     "scheme": "explorexp",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      ["expo-location", {
+        "locationWhenInUsePermission": "ExploreXP bruger din placering til at vise steder i nærheden.",
+        "locationAlwaysAndWhenInUsePermission": false,
+        "locationAlwaysPermission": false,
+        "motionUsagePermission": false
+      }]
+    ],
     "android": {"package": "com.explorexp.exam"},
     "experiments": {"typedRoutes": false}
   }

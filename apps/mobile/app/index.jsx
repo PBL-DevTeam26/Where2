@@ -56,5 +56,9 @@ export default function Home(){
  <Panel><Text style={s.title}>2. Udforsk steder</Text><Text style={s.subtitle}>Se steder på kortet, og vurder om de interesserer dig.</Text><Action title="Åbn kort og anbefalinger" onPress={()=>router.push('/explore')}/></Panel>
  <Panel><Text style={s.title}>3. Følg din profil</Text><Text style={s.subtitle}>Se XP, level og de præferencer dine svar har tilføjet.</Text><Action title="Se profil" onPress={()=>router.push('/profile')}/></Panel>
  </Page>;
+<<<<<<< HEAD
 >>>>>>> codex/explorexp-pilot-2-readiness
+=======
+>>>>>>> origin/codex/explorexp-pilot-2-readiness
+>>>>>>> 38607754522772d30686d63240feca89e64d3785
 }

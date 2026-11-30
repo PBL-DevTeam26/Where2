@@ -54,6 +54,10 @@ function Screens(){
   <Stack.Screen name="pilot" options={{title:'ExploreXP · Pilot 2'}}/>
   <Stack.Screen name="mvp-pilot" options={{title:'ExploreXP · MVP-pilot'}}/>
  </Stack>;
+<<<<<<< HEAD
 >>>>>>> codex/explorexp-pilot-2-readiness
+=======
+>>>>>>> origin/codex/explorexp-pilot-2-readiness
+>>>>>>> 38607754522772d30686d63240feca89e64d3785
 }
 export default function RootLayout(){return <ThemeProvider><ParticipantProvider><Screens/></ParticipantProvider></ThemeProvider>}

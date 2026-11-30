@@ -192,6 +192,10 @@ export default function Explore(){
 
    {!selected && items.slice(0,5).map((p,i)=><Pressable key={p.id} onPress={()=>setSelected(p)}><Panel><Text style={s.title}>{catalogPreview?p.name:`${i+1}. ${p.name}`}</Text>{!catalogPreview&&<Text style={s.subtitle}>{Math.round(p.matchScore*100)} / 100 · Tryk for at vurdere</Text>}</Panel></Pressable>)}
   </ScrollView></View>
+<<<<<<< HEAD
 >>>>>>> codex/explorexp-pilot-2-readiness
+=======
+>>>>>>> origin/codex/explorexp-pilot-2-readiness
+>>>>>>> 38607754522772d30686d63240feca89e64d3785
  </View>;
 }

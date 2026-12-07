@@ -18,7 +18,7 @@ npm.cmd run db:seed
 npm.cmd run dev
 ```
 
-Brug det samme Compose-projektnavn `explorexp-m1` ved senere opstarter. Laptoppen bruger sin egen volumen, også selv om navnet er det samme som på PC'en. Hvis port 55432 allerede er optaget på laptoppen, stop og undersøg hvilken lokal database der bruger den; slet ikke dens volumen for at frigøre porten.
+Brug det samme Compose-projektnavn `explorexp-m1` ved senere opstarter. Laptoppen bruger sin egen volumen, også selv om navnet er det samme som på PC'en. Hvis port 55433 allerede er optaget på laptoppen, stop og undersøg hvilken lokal database der bruger den; slet ikke dens volumen for at frigøre porten.
 
 Kontrollér API'et på `http://localhost:3101/health`. Kør `npm.cmd run places:import` fra `services/api` i en anden terminal for at fylde kortet med OSM-steder. Du kan bruge quizzerne, mens Overpass er utilgængelig.
 

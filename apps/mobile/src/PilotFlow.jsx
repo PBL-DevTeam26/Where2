@@ -3,11 +3,12 @@ import { Pressable, Text } from 'react-native';
 import { router } from 'expo-router';
 import { request } from './api';
 import { placeDetails } from './placeDetails';
-import { Action, ErrorText, Loading, Page, Panel, s } from './ui';
+import { Action, ErrorText, Loading, Page, Panel, useTheme } from './ui';
 
 const minimumRatingInterval = 450;
 
 export function PilotFlow({ path, mvp = false }) {
+  const { s } = useTheme();
   const write = (route, method, data) => request(path + route, { method, body: JSON.stringify(data) });
   const [state, setState] = useState(null);
   const [choices, setChoices] = useState({});

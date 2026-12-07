@@ -69,6 +69,22 @@ python app.py
 
 `--demo` trains on **synthetic** feedback for a pipeline smoke test. Its metrics do not measure real recommendation quality. If the Python service is offline or synthetic mode isn't explicitly enabled, the API falls back to a named **baseline** recommender, not a pretend ML model.
 
+## Test MVP-piloten i Expo Go
+
+Brug et separat test-API med en isoleret database, hvor MVP-piloten er klargjort. Start test-API’et med `MVP_PILOT_OPEN=1` for at tillade deltagelse. Hvis flaget er `0` eller mangler, afviser API’et pilotrequests, også når knappen vises i appen. Hold den faktiske pilotdatabase lukket for testbesvarelser.
+
+Stop den kørende Expo-server med `Ctrl+C`. Kør derefter følgende i PowerShell fra `apps/mobile`. Erstat adressen og porten med test-API’ets LAN-adresse og port.
+
+```powershell
+$env:EXPO_PUBLIC_MVP_PILOT = '1'
+$env:EXPO_PUBLIC_API_BASE_URL = 'http://<computerens-LAN-IP>:<testport>'
+npm.cmd run start -- --lan --clear
+```
+
+Scan den nye QR-kode i Expo Go på telefonen. Tryk **Åbn MVP-piloten** på forsiden for at åbne `/mvp-pilot`. Sæt `EXPO_PUBLIC_MVP_PILOT=0` og genstart Expo for at skjule knappen.
+
+Se [MVP Pilot Readiness](docs/mvp-phase-d-readiness.md) for pilotens klargøring og testgrænser.
+
 ## Flere testpersoner på samme telefon
 
 Forsiden viser den aktive person. Den eksisterende profil bliver automatisk Person 1 med samme bruger-ID, quizsvar, XP og stedbedømmelser som før.

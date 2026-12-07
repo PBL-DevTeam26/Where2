@@ -4,6 +4,35 @@
 
 M1 prototype: 4 preference quiz packs (20 questions), anonymous local test profiles, XP, OSM place import, a Leaflet map, interest/not-interest feedback, structured recommendation baseline, and a supervised MLP training/evaluation pipeline. **The ML model is not yet validated on real user data.**
 
+## Start MVP Pilot V2 i Expo Go
+
+Kør hver blok i sin egen PowerShell-terminal fra repository-roden. Kommandoerne bruger en database, hvor `mvp-catalog-v2` allerede er aktivt. Pilot V2 kører uden Python-tjenesten.
+
+```powershell
+# 1. PostgreSQL
+docker compose -p explorexp-m1 up -d --wait db
+```
+
+```powershell
+# 2. API
+cd services/api
+$env:MVP_CATALOG_ENABLED = '1'
+$env:MVP_PILOT_OPEN = '1'
+npm.cmd run dev
+```
+
+```powershell
+# 3. Expo
+cd apps/mobile
+$env:EXPO_PUBLIC_API_BASE_URL = 'http://<computerens-Wi-Fi-IPv4>:3101'
+$env:EXPO_PUBLIC_MVP_PILOT = '1'
+npm.cmd run start -- --lan --clear
+```
+
+Find computerens Wi-Fi-IPv4 med `ipconfig`, behold `http://` i adressen, og scan QR-koden på samme netværk. Vælg **Åbn MVP-piloten** i Expo Go. En ny deltagerprofil starter V2, mens et igangværende V1-forløb fortsætter i V1.
+
+`MVP_PILOT_OPEN=1` åbner for besvarelser på den konfigurerede database. Brug et isoleret API og en isoleret database til testbesvarelser. På en database med det eksisterende V1-katalog og de samme sted-ID’er aktiveres V2 fra `services/api` med `npm.cmd run db:migrate` efterfulgt af `npm.cmd run mvp-pilot:prepare:v2`.
+
 ## Prerequisites
 
 **Ny laptop / samme telefon:** følg [vejledningen til separat database og profiler](docs/laptop-setup.md). Den beskriver også opdatering af den eksisterende PC uden tab af svar.
@@ -68,22 +97,6 @@ python app.py
 ```
 
 `--demo` trains on **synthetic** feedback for a pipeline smoke test. Its metrics do not measure real recommendation quality. If the Python service is offline or synthetic mode isn't explicitly enabled, the API falls back to a named **baseline** recommender, not a pretend ML model.
-
-## Test MVP-piloten i Expo Go
-
-Brug et separat test-API med en isoleret database, hvor MVP-piloten er klargjort. Start test-API’et med `MVP_PILOT_OPEN=1` for at tillade deltagelse. Hvis flaget er `0` eller mangler, afviser API’et pilotrequests, også når knappen vises i appen. Hold den faktiske pilotdatabase lukket for testbesvarelser.
-
-Stop den kørende Expo-server med `Ctrl+C`. Kør derefter følgende i PowerShell fra `apps/mobile`. Erstat adressen og porten med test-API’ets LAN-adresse og port.
-
-```powershell
-$env:EXPO_PUBLIC_MVP_PILOT = '1'
-$env:EXPO_PUBLIC_API_BASE_URL = 'http://<computerens-LAN-IP>:<testport>'
-npm.cmd run start -- --lan --clear
-```
-
-Scan den nye QR-kode i Expo Go på telefonen. Tryk **Åbn MVP-piloten** på forsiden for at åbne `/mvp-pilot`. Sæt `EXPO_PUBLIC_MVP_PILOT=0` og genstart Expo for at skjule knappen.
-
-Se [MVP Pilot Readiness](docs/mvp-phase-d-readiness.md) for pilotens klargøring og testgrænser.
 
 ## Flere testpersoner på samme telefon
 

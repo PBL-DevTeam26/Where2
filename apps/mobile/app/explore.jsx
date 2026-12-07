@@ -12,8 +12,10 @@ export default function Explore(){
  const {s,colors,mode}=useTheme();
  const [survey,setSurvey]=useState([]),[items,setItems]=useState([]),[source,setSource]=useState(''),[error,setError]=useState(''),[note,setNote]=useState('');
  const [expandedIds, setExpandedIds] = useState(() => new Set());
+ const [ratedIds, setRatedIds] = useState(() => new Set());
  const [pinnedId, setPinnedId] = useState(null);
  const [expandedSurveyId, setExpandedSurveyId] = useState(null);
+ useEffect(()=>{setExpandedSurveyId(survey[0]?.id ?? null)},[survey[0]?.id]);
  useEffect(()=>{let active=true;request('/api/v1/survey').then(rows=>{if(active)setSurvey(rows)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
  useEffect(()=>{let active=true;request('/api/v1/recommendations').then(r=>{if(active){setItems(r.items);setSource(r.source)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
  const feedbackScroll=useRef(null);
@@ -23,9 +25,9 @@ export default function Explore(){
  const [locationError,setLocationError]=useState('');
  const locationRequest=useRef(null);
  useEffect(()=>()=>{locationRequest.current=null},[]);
- const mapPlaces=nearby?.places ?? items;
+ const mapPlaces=useMemo(()=>(nearby?.places ?? items).filter(place=>!ratedIds.has(place.id)),[nearby?.places,items,ratedIds]);
  const pinnedPlace = mapPlaces.find(place => place.id === pinnedId);
- const listedPlaces = nearby ? mapPlaces : items.slice(0,5);
+ const listedPlaces = nearby ? mapPlaces : mapPlaces.slice(0,5);
  const surveyPlace = survey[0];
  const origin=nearby?.origin;
  const showMap=Boolean(origin || items.length);
@@ -120,7 +122,17 @@ export default function Explore(){
   setNote('Sprunget over — intet svar er gemt');
   feedbackScroll.current?.scrollTo({y:0,animated:true});
  }
- const rate=async (place,interested)=>{if(!place)return;try{await request(`/api/v1/places/${place.id}/feedback`,{method:'POST',body:JSON.stringify({interested})});setNote(interested?'Interesse gemt':'Fravalgt og gemt');setSurvey(old=>old.filter(p=>p.id!==place.id))}catch(e){setError(e.message)}};
+ const rate=async (place,interested)=>{
+  if(!place)return;
+  try{
+   await request(`/api/v1/places/${place.id}/feedback`,{method:'POST',body:JSON.stringify({interested})});
+   setRatedIds(previous=>new Set(previous).add(place.id));
+   setSurvey(previous=>previous.filter(item=>item.id!==place.id));
+   setCardExpanded(place.id,false);
+   if(pinnedId===place.id)setPinnedId(null);
+   setNote(interested?'Interesse gemt':'Fravalgt og gemt');
+  }catch(e){setError(e.message)}
+ };
  function renderPlaceCard(place) {
   const expanded = expandedIds.has(place.id);
   const summary = nearby

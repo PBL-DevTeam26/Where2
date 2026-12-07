@@ -1,0 +1,1187 @@
+{
+  "version": "mvp-catalog-v2",
+  "contractVersion": "mvp-features-v2",
+  "verifiedOn": "2026-12-07",
+  "places": [
+    {
+      "placeId": "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+      "name": "Amalfi",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "diet": "Vegetarisk pasta på menukortet. Vegansk hovedret er uafklaret."
+      }
+    },
+    {
+      "placeId": "da11fe7f-2115-43a0-8718-179e56962c56",
+      "name": "Ankara City",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "meal": "Buffet.",
+        "diet": "Buffeten markedsføres som vegetarvenlig. En konkret vegetarisk hovedret er uafklaret."
+      }
+    },
+    {
+      "placeId": "917ff402-b0b9-4af2-9475-0645d55abb26",
+      "name": "Baka d’ Busk",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "absent",
+        "plant_based": "primary",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "absent",
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+          "checkedOn": "2026-12-07",
+          "detail": "Plantebistroens samlede køkkenkoncept er dokumenteret af VisitCopenhagen."
+        }
+      },
+      "visitDetails": {
+        "meal": "Plantebaseret bistro med sæsonretter."
+      }
+    },
+    {
+      "placeId": "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+      "name": "Beyti, Nørrebro",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.beyti.dk/menu",
+          "checkedOn": "2026-12-07",
+          "detail": "Falafeldurum tilbydes som selvstændigt måltid."
+        }
+      }
+    },
+    {
+      "placeId": "b05415e7-811f-45db-849c-110eab42baf5",
+      "name": "Bistro Boheme",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "meal": "À la carte og femretters menu.",
+        "diet": "Vegetarisk selskabsmenu kræver forhåndsaftale. Individuel bestilling er uafklaret."
+      }
+    },
+    {
+      "placeId": "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+      "name": "Deep, Amagerbrogade",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "primary",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "primary",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://deepamager.kongkok.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Menukategorien Fisk rummer flere rejeretter med forskellige tilberedninger."
+        },
+        "cuisine_indian": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://deepamager.kongkok.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret indisk køkken."
+        }
+      }
+    },
+    {
+      "placeId": "b263e352-217c-43e6-8df6-6a39e3d63069",
+      "name": "Hooked, Christianshavn",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://gethooked.dk/menu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Burgerne kan bestilles med halloumi som vegetarisk hovedmåltid."
+        }
+      }
+    },
+    {
+      "placeId": "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "name": "Il Ponte",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/menukort/",
+          "checkedOn": "2026-12-07",
+          "detail": "Særskilt fiskesektion med grillet laks og dagens fisk."
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/menukort/",
+          "checkedOn": "2026-12-07",
+          "detail": "Pastahovedretten Fettuccine al Tartufo er beskrevet med svampe og trøffelsauce."
+        }
+      }
+    },
+    {
+      "placeId": "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+      "name": "Kadeau København",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "meal": "Bornholmsk, sæsonbaseret smagemenu.",
+        "diet": "Vegetarisk tilpasning er uafklaret."
+      }
+    },
+    {
+      "placeId": "aee121b6-24b2-42b5-872f-0015af02a325",
+      "name": "Kong Hans Kælder",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "meal": "Signaturmenu.",
+        "diet": "Det gemte menumateriale dokumenterer ikke en vegetarisk hovedret."
+      }
+    },
+    {
+      "placeId": "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+      "name": "Krogs Fiskerestaurant",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "meal": "Smagemenu og à la carte."
+      }
+    },
+    {
+      "placeId": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+      "name": "Kødbyens Fiskebar",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "name": "L’Education Nationale",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.leducation.dk/menu/en/lunch",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarisk hovedret på det almindelige frokostkort."
+        },
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.leducation.dk/menu/en/lunch",
+          "checkedOn": "2026-12-07",
+          "detail": "Faste separate afsnit for østers og muslinger med flere serveringer."
+        }
+      },
+      "visitDetails": {
+        "meal": "À la carte til frokost.",
+        "diet": "Vegetarisk hovedret på det almindelige frokostkort."
+      }
+    },
+    {
+      "placeId": "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+      "name": "La Vecchia Signora",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "name": "Les Trois Cochons",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cofoco.dk/da/restaurant/les-trois-cochons",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarmenu offentliggjort for 3. november til 30. december 2026. Gentjek ved menuskift."
+        }
+      },
+      "visitDetails": {
+        "diet": "Vegetarmenu dokumenteret fra 3. november til 30. december 2026. Tjek menu og besøgsdato."
+      }
+    },
+    {
+      "placeId": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+      "name": "Levantin",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://levantin.dk/reservations/",
+          "checkedOn": "2026-12-07",
+          "detail": "Restauranten angiver østershattespyd som vegansk hovedret."
+        }
+      },
+      "visitDetails": {
+        "meal": "Dele- og grillmenu.",
+        "diet": "Østershattespyd er dokumenteret som vegansk hovedret. Tjek den aktuelle menu."
+      }
+    },
+    {
+      "placeId": "352df239-e5a1-45b7-8565-4501101b8fb5",
+      "name": "Mahalle, Nørrebrogade",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+      "name": "Restaurant 1733",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://1733.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarisk smørrebrødssektion med bl.a. kartoffel og paneret selleri."
+        },
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://1733.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Særskilt afsnit om fisk og skaldyr med flere frokostretter."
+        }
+      },
+      "visitDetails": {
+        "meal": "Dansk frokost med smørrebrød.",
+        "diet": "Vegetarisk smørrebrødssektion på frokostkortet."
+      }
+    },
+    {
+      "placeId": "34125a51-a88a-4b2f-b885-95601effe2be",
+      "name": "Restaurant Ark",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "absent",
+        "plant_based": "primary",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "absent",
+          "type": "official",
+          "url": "https://www.restaurantark.dk/eat-1",
+          "checkedOn": "2026-12-07",
+          "detail": "Restaurantens plantebaserede smagemenukoncept udelukker en sektion med fisk eller skaldyr."
+        }
+      },
+      "visitDetails": {
+        "meal": "Plantebaseret smagemenu.",
+        "diet": "Vegansk menu dokumenteret. Tjek bordbestilling og menu for besøget."
+      }
+    },
+    {
+      "placeId": "2f26c04d-799b-4ac7-99fc-1102932c3671",
+      "name": "Rimini",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+      "name": "Schønnemann",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/menukort/groent-kartofler-jul/",
+          "checkedOn": "2026-12-07",
+          "detail": "Julekortets veganske linsepaté med rugbrød er en selvstændig frokostret. Gentjek efter jul."
+        }
+      },
+      "visitDetails": {
+        "meal": "Smørrebrød og frokost.",
+        "diet": "Julekortet dokumenterer vegansk linsepaté med rugbrød. Tjek besøgsdato og menuperiode."
+      }
+    },
+    {
+      "placeId": "771542cb-59de-4454-ae40-ffb3ab508886",
+      "name": "Shahi",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "primary",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "primary",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Eget menuafsnit for skaldyr. Menukortet viser flere hovedretter med kæmperejer."
+        },
+        "cuisine_indian": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret indisk køkken."
+        }
+      }
+    },
+    {
+      "placeId": "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+      "name": "Sticks’n’Sushi, Istedgade",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "primary",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "primary"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.sticksnsushi.com/dk/en/restaurants/istedgade/",
+          "checkedOn": "2026-12-07",
+          "detail": "Istedgade-filialen tilbyder vegetarmåltider ved gruppebestilling. Greenkeeper er også fundet på filialens bestillingsmenu."
+        },
+        "cuisine_japanese_inspired": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret japansk inspiration i filialens køkken."
+        }
+      },
+      "visitDetails": {
+        "diet": "Vegetarmåltider ved gruppebestilling. Et vegetarisk alternativ er også dokumenteret på filialens bestillingsmenu. Tjek gruppevilkår og valgt menu."
+      }
+    },
+    {
+      "placeId": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+      "name": "Wagamama, Tivoli",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "primary",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "primary"
+      },
+      "evidence": {
+        "cuisine_japanese_inspired": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://www.wagamama.dk/restauranter/kobenhavn/tivoli",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret japansk inspiration i filialens køkken."
+        }
+      }
+    },
+    {
+      "placeId": "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+      "name": "Aamanns 1921",
+      "kind": "restaurant",
+      "features": {
+        "cuisine_asian": "unknown",
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://aamanns.dk/en/restaurant/aamanns-1921/?lang=tr",
+          "checkedOn": "2026-12-07",
+          "detail": "1921 oplyser, at en vegetarisk eller vegansk menu kan bestilles. Bordet skal vælge samme menuforløb."
+        }
+      },
+      "visitDetails": {
+        "diet": "Vegetarisk eller vegansk menu kan bestilles. Bordet skal vælge samme menuforløb."
+      }
+    },
+    {
+      "placeId": "fce531f6-07dc-40d9-bd09-bc06549316d0",
+      "name": "ARKEN Museum for Samtidskunst",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "activity": "Kreativt værksted for børn. Tjek åbningstid og aktivitetskalender."
+      }
+    },
+    {
+      "placeId": "72de128e-c421-4251-9aef-6fe40bddebaa",
+      "name": "Børnemuseet",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "activity": "Faste kreative værksteder for børn. Materialer kan koste ekstra."
+      }
+    },
+    {
+      "placeId": "561a712f-4173-4e67-804c-b4689635b311",
+      "name": "Copenhagen Contemporary",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "activity": "CC Studio har kreative værksteder i weekender og ferier."
+      }
+    },
+    {
+      "placeId": "07524f9c-1683-4459-bcd2-61528012002f",
+      "name": "Dansk Jødisk Museum",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Dansk-jødisk historie, flugt og forfølgelse."
+      }
+    },
+    {
+      "placeId": "4902d4bf-6818-4181-b0bb-08af3901b100",
+      "name": "Davids Samling",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "offered",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.davidmus.dk/kunst-fra-islams-verden?culture=da-dk",
+          "checkedOn": "2026-12-07",
+          "detail": "Den islamiske samling har et udtrykkeligt kulturhistorisk og historisk-geografisk udstillingsspor."
+        }
+      },
+      "visitDetails": {
+        "history": "Kulturhistorie i den islamiske samling."
+      }
+    },
+    {
+      "placeId": "60ba8e45-319c-4e38-872f-0596360fa580",
+      "name": "Den Hirschsprungske Samling",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://www.parkmuseerne.dk/museer/den-hirschsprungske-samling/",
+          "checkedOn": "2026-12-07",
+          "detail": "Aktivitetsark til familier under museumsbesøget."
+        }
+      },
+      "visitDetails": {
+        "activity": "Aktivitetsark til familier under museumsbesøget."
+      }
+    },
+    {
+      "placeId": "eb144b73-93b8-4e3a-8abf-9bc3be03ec53",
+      "name": "ENIGMA",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Kommunikationshistorie.",
+        "activity": "Spil og design i aktivitetsområderne, bl.a. arkadehallen."
+      }
+    },
+    {
+      "placeId": "b96bacb6-ccbf-4efa-bd6c-171b0eb143d6",
+      "name": "Experimentarium",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "primary"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+      "name": "Frihedsmuseet",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Besættelsen og modstandsbevægelsen.",
+        "activity": "Kodebrydning og fremstilling af illegale blade."
+      }
+    },
+    {
+      "placeId": "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+      "name": "Glyptoteket",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://glyptoteket.com/whats-on/experiences-children",
+          "checkedOn": "2026-12-07",
+          "detail": "Glypto Games er museets eget faste aktivitetstilbud for børn og familier."
+        }
+      },
+      "visitDetails": {
+        "history": "Antikken.",
+        "activity": "Glypto Games for børn og familier."
+      }
+    },
+    {
+      "placeId": "4fc92aef-de23-4612-848d-fd8afb957a68",
+      "name": "Kunsthal Charlottenborg",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+      "name": "Københavns Museum",
+      "kind": "museum",
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "offered"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/om-museet/udstillinger/samtidskunst-paa-koebenhavns-museum",
+          "checkedOn": "2026-12-07",
+          "detail": "Bestilte samtidskunstværker indgår i den permanente udstilling."
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/besoeg-os/aktuelle-udstillinger/arkaeologisk-vaerksted?language=da",
+          "checkedOn": "2026-12-07",
+          "detail": "Besøgende kan vaske knogler og sortere fund i Arkæologisk Værksted på udvalgte åbningsdage."
+        }
+      },
+      "visitDetails": {
+        "activity": "Arkæologisk Værksted for besøgende på udvalgte åbningsdage."
+      }
+    },
+    {
+      "placeId": "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+      "name": "Medicinsk Museion",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "offered",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.museion.ku.dk/boern-og-familier/",
+          "checkedOn": "2026-12-07",
+          "detail": "Familier får materiale i receptionen til selvstændig skattejagt."
+        }
+      },
+      "visitDetails": {
+        "history": "Medicinhistorie.",
+        "activity": "Familier kan få materiale til selvstændig skattejagt i receptionen."
+      }
+    },
+    {
+      "placeId": "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+      "name": "Museum of Illusions, København",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "offered"
+      },
+      "evidence": {
+        "science": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://moicopenhagen.com/en/school-visits/",
+          "checkedOn": "2026-12-07",
+          "detail": "Museets optiske installationer formidler lys, perspektiv og refleksion som et gennemgående naturvidenskabeligt tema."
+        }
+      }
+    },
+    {
+      "placeId": "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+      "name": "Nationalmuseet, Prinsens Palæ",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Danmarkshistorier 1660–2000.",
+        "activity": "Udklædning i Danmarkshistorier. Børnenes Museum er ifølge katalognoterne lukket til sommer 2027. Tjek den valgte aktivitet."
+      }
+    },
+    {
+      "placeId": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+      "name": "Nikolaj Kunsthal",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "activity": "Kreativt værksted knyttet til udstillingsperioderne."
+      }
+    },
+    {
+      "placeId": "52a5649e-3608-496d-9062-2019895f6204",
+      "name": "Nordatlantens Brygge",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "offered",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.nordatlantens.dk/da/omvisninger/",
+          "checkedOn": "2026-12-07",
+          "detail": "Det faste omvisningstilbud formidler specifikt pakhusets og områdets historie. Tilbuddet gælder omvisning."
+        }
+      },
+      "visitDetails": {
+        "history": "Pakhusets og områdets historie formidles ved bestilt omvisning."
+      }
+    },
+    {
+      "placeId": "81530ef4-5db6-4224-a6f4-21bdecf85c32",
+      "name": "Nyboders Mindestuer",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Hverdagsliv og bolig i Nyboder, herunder et rekonstrueret hjem fra 1880’erne."
+      }
+    },
+    {
+      "placeId": "118c4b21-b549-4529-8052-48041916d985",
+      "name": "O–Overgaden",
+      "kind": "museum",
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {}
+    },
+    {
+      "placeId": "a64e0c74-54a3-4121-aa1d-485a1d74c893",
+      "name": "Ordrupgaard",
+      "kind": "museum",
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/udstillinger/kunstparken",
+          "checkedOn": "2026-12-07",
+          "detail": "Kunstparken har et særskilt tilgængeligt afsnit med værker af samtidskunstnere."
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/udstillinger/kunstparken",
+          "checkedOn": "2026-12-07",
+          "detail": "Parkens værker er udviklet til fysisk deltagelse, herunder leg og klatring."
+        }
+      },
+      "visitDetails": {
+        "activity": "Fysisk deltagelse, leg og klatring ved værker i Kunstparken."
+      }
+    },
+    {
+      "placeId": "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d",
+      "name": "Planetarium",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.planetarium.dk/aktiviteter",
+          "checkedOn": "2026-12-07",
+          "detail": "Tilbagevendende værksteder for besøgende i weekender og ferier."
+        }
+      },
+      "visitDetails": {
+        "activity": "Familieværksteder i weekender og ferier."
+      }
+    },
+    {
+      "placeId": "518c80e0-a627-4230-baa7-012d3334da25",
+      "name": "Politimuseet",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Politi- og kriminalhistorie.",
+        "activity": "Skoleforløb og afsluttede ferieaktiviteter er ikke en del af almindelig adgang."
+      }
+    },
+    {
+      "placeId": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+      "name": "Rosenborg Slot",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "offered",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_classical": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://augustinusfonden.dk/da/nyheder/aabning-af-christian-d-4s-vinterstue-p-rosenborg-slot",
+          "checkedOn": "2026-12-07",
+          "detail": "Den genåbnede Vinterstue fra 1600-tallet har 75 panelmalerier tilgængelige i det historiske rum."
+        }
+      },
+      "visitDetails": {
+        "history": "Historiske panelmalerier fra 1600-tallet i Vinterstuen.",
+        "activity": "Kroneværkstedet er et undervisningsforløb."
+      }
+    },
+    {
+      "placeId": "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+      "name": "SMK, Statens Museum for Kunst",
+      "kind": "museum",
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.smk.dk/en/exhibition/danish-and-international-art-after-1900/",
+          "checkedOn": "2026-12-07",
+          "detail": "Fast samlingsudstilling om kunst efter 1900 omfatter eksplicit samtidskunst."
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.dk/koebenhavn/planlaeg-din-tur/boernenes-vaerksted-paa-smk-gdk1107111",
+          "checkedOn": "2026-12-07",
+          "detail": "Børnenes Værksted lader familier skabe kunst i weekenderne."
+        }
+      },
+      "visitDetails": {
+        "activity": "Børnenes Værksted for familier i weekender."
+      }
+    },
+    {
+      "placeId": "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+      "name": "VILLUM Window Collection",
+      "kind": "museum",
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "offered"
+      },
+      "evidence": {},
+      "visitDetails": {
+        "history": "Vinduets historie, materialer og mekanismer."
+      }
+    }
+  ]
+}

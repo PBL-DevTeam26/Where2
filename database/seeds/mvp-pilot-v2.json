@@ -1,0 +1,303 @@
+{
+  "version": "explorexp-pilot-2026-12-07-v2",
+  "quiz": [
+    {
+      "round": "restaurant",
+      "id": "interest_restaurant",
+      "prompt": "Hvor meget har du normalt lyst til at spise ude på en fridag?",
+      "answers": "0–4: Slet ikke / Lidt / Noget / Meget / Rigtig meget",
+      "display": "Fast"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_indian",
+      "prompt": "Restauranten serverer indisk mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_japanese_inspired",
+      "prompt": "Restauranten serverer japansk inspireret mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_italian",
+      "prompt": "Restauranten serverer italiensk mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_danish_nordic",
+      "prompt": "Restauranten serverer dansk eller nordisk mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_french",
+      "prompt": "Restauranten serverer fransk mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "cuisine_levantine_turkish",
+      "prompt": "Restauranten serverer levantinsk eller tyrkisk mad.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "seafood_focus",
+      "prompt": "Fisk og skaldyr er restaurantens specialitet.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "plant_based",
+      "prompt": "Du kan få en vegetarisk eller vegansk hovedret.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "restaurant",
+      "id": "priority_restaurant",
+      "prompt": "Hvad ville veje tungest, hvis to steder ellers var lige gode?",
+      "answers": "Valgt feature eller lige tungt",
+      "display": "Kun ved delt højeste positive svar. Ved restaurant og plant_based=+2 erstattes denne af kostkrav."
+    },
+    {
+      "round": "museum",
+      "id": "interest_museum",
+      "prompt": "Hvor meget har du normalt lyst til at besøge et museum på en fridag?",
+      "answers": "0–4: Slet ikke / Lidt / Noget / Meget / Rigtig meget",
+      "display": "Fast"
+    },
+    {
+      "round": "museum",
+      "id": "art_modern",
+      "prompt": "Museet viser samtidskunst.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "museum",
+      "id": "art_classical",
+      "prompt": "Museet viser europæiske malerier fra før 1900.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "museum",
+      "id": "history",
+      "prompt": "Museet har udstillinger om historie eller arkæologi.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "museum",
+      "id": "interactive",
+      "prompt": "Du kan selv prøve en aktivitet, fx i en udstilling eller et værksted.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "museum",
+      "id": "science",
+      "prompt": "Museet har udstillinger om naturvidenskab eller teknologi.",
+      "answers": "−2 / −1 / 0 / +1 / +2",
+      "display": "Ville det gøre dig mere eller mindre tilbøjelig til at vælge stedet?"
+    },
+    {
+      "round": "museum",
+      "id": "priority_museum",
+      "prompt": "Hvad ville veje tungest, hvis to steder ellers var lige gode?",
+      "answers": "Valgt feature eller lige tungt",
+      "display": "Kun ved delt højeste positive svar. Ved restaurant og plant_based=+2 erstattes denne af kostkrav."
+    },
+    {
+      "round": "restaurant",
+      "id": "requires_vegetarian_meal",
+      "prompt": "Ville du vælge en restaurant, hvis du vidste, at du ikke kunne få en vegetarisk eller vegansk hovedret?",
+      "answers": "Ja / Nej / Ved ikke (Nej = krav)",
+      "display": "Erstatter prioritet ved plant_based=+2. Ved andre svar er krav uafklaret."
+    }
+  ],
+  "assignments": {
+    "P01": [
+      "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+      "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+      "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "07524f9c-1683-4459-bcd2-61528012002f",
+      "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+      "42b87718-4100-4f13-ace8-7e9dafd5d195",
+      "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+      "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+      "fce531f6-07dc-40d9-bd09-bc06549316d0",
+      "72de128e-c421-4251-9aef-6fe40bddebaa",
+      "60ba8e45-319c-4e38-872f-0596360fa580",
+      "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+      "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "b263e352-217c-43e6-8df6-6a39e3d63069"
+    ],
+    "P02": [
+      "352df239-e5a1-45b7-8565-4501101b8fb5",
+      "81530ef4-5db6-4224-a6f4-21bdecf85c32",
+      "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+      "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+      "da11fe7f-2115-43a0-8718-179e56962c56",
+      "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+      "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+      "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+      "2f26c04d-799b-4ac7-99fc-1102932c3671",
+      "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+      "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+      "4902d4bf-6818-4181-b0bb-08af3901b100",
+      "52a5649e-3608-496d-9062-2019895f6204",
+      "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+      "4fc92aef-de23-4612-848d-fd8afb957a68"
+    ],
+    "P03": [
+      "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+      "a64e0c74-54a3-4121-aa1d-485a1d74c893",
+      "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+      "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+      "aee121b6-24b2-42b5-872f-0015af02a325",
+      "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+      "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+      "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+      "561a712f-4173-4e67-804c-b4689635b311",
+      "118c4b21-b549-4529-8052-48041916d985",
+      "771542cb-59de-4454-ae40-ffb3ab508886",
+      "518c80e0-a627-4230-baa7-012d3334da25",
+      "917ff402-b0b9-4af2-9475-0645d55abb26",
+      "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d",
+      "34125a51-a88a-4b2f-b885-95601effe2be"
+    ],
+    "P04": [
+      "07524f9c-1683-4459-bcd2-61528012002f",
+      "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+      "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+      "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+      "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+      "b05415e7-811f-45db-849c-110eab42baf5",
+      "72de128e-c421-4251-9aef-6fe40bddebaa",
+      "b96bacb6-ccbf-4efa-bd6c-171b0eb143d6",
+      "b263e352-217c-43e6-8df6-6a39e3d63069",
+      "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+      "eb144b73-93b8-4e3a-8abf-9bc3be03ec53",
+      "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "1eb7879f-a7f1-468f-9a7d-76ef15f350f7"
+    ],
+    "P05": [
+      "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+      "da11fe7f-2115-43a0-8718-179e56962c56",
+      "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+      "2f26c04d-799b-4ac7-99fc-1102932c3671",
+      "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+      "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+      "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+      "60ba8e45-319c-4e38-872f-0596360fa580",
+      "fce531f6-07dc-40d9-bd09-bc06549316d0",
+      "42b87718-4100-4f13-ace8-7e9dafd5d195",
+      "352df239-e5a1-45b7-8565-4501101b8fb5",
+      "52a5649e-3608-496d-9062-2019895f6204",
+      "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+      "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+      "81530ef4-5db6-4224-a6f4-21bdecf85c32"
+    ],
+    "P06": [
+      "917ff402-b0b9-4af2-9475-0645d55abb26",
+      "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+      "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+      "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+      "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+      "34125a51-a88a-4b2f-b885-95601effe2be",
+      "561a712f-4173-4e67-804c-b4689635b311",
+      "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+      "4fc92aef-de23-4612-848d-fd8afb957a68",
+      "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+      "771542cb-59de-4454-ae40-ffb3ab508886",
+      "518c80e0-a627-4230-baa7-012d3334da25",
+      "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+      "4902d4bf-6818-4181-b0bb-08af3901b100",
+      "aee121b6-24b2-42b5-872f-0015af02a325"
+    ],
+    "P07": [
+      "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+      "b263e352-217c-43e6-8df6-6a39e3d63069",
+      "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+      "b05415e7-811f-45db-849c-110eab42baf5",
+      "b96bacb6-ccbf-4efa-bd6c-171b0eb143d6",
+      "118c4b21-b549-4529-8052-48041916d985",
+      "a64e0c74-54a3-4121-aa1d-485a1d74c893",
+      "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+      "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+      "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+      "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+      "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d"
+    ],
+    "P08": [
+      "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+      "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+      "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+      "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+      "352df239-e5a1-45b7-8565-4501101b8fb5",
+      "42b87718-4100-4f13-ace8-7e9dafd5d195",
+      "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+      "72de128e-c421-4251-9aef-6fe40bddebaa",
+      "07524f9c-1683-4459-bcd2-61528012002f",
+      "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+      "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+      "2f26c04d-799b-4ac7-99fc-1102932c3671",
+      "fce531f6-07dc-40d9-bd09-bc06549316d0",
+      "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+      "eb144b73-93b8-4e3a-8abf-9bc3be03ec53"
+    ],
+    "P09": [
+      "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+      "4902d4bf-6818-4181-b0bb-08af3901b100",
+      "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+      "60ba8e45-319c-4e38-872f-0596360fa580",
+      "aee121b6-24b2-42b5-872f-0015af02a325",
+      "81530ef4-5db6-4224-a6f4-21bdecf85c32",
+      "771542cb-59de-4454-ae40-ffb3ab508886",
+      "4fc92aef-de23-4612-848d-fd8afb957a68",
+      "917ff402-b0b9-4af2-9475-0645d55abb26",
+      "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+      "34125a51-a88a-4b2f-b885-95601effe2be",
+      "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+      "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+      "52a5649e-3608-496d-9062-2019895f6204",
+      "da11fe7f-2115-43a0-8718-179e56962c56"
+    ],
+    "P10": [
+      "561a712f-4173-4e67-804c-b4689635b311",
+      "118c4b21-b549-4529-8052-48041916d985",
+      "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+      "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+      "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "b263e352-217c-43e6-8df6-6a39e3d63069",
+      "518c80e0-a627-4230-baa7-012d3334da25",
+      "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+      "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d",
+      "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+      "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+      "b05415e7-811f-45db-849c-110eab42baf5",
+      "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45"
+    ]
+  }
+}

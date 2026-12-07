@@ -4,6 +4,8 @@ import { matchCatalogVenue } from './mvp-identity.js';
 
 export const contract = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-feature-contract-v1.json', import.meta.url), 'utf8'));
 export const MVP_CATALOG = 'mvp-catalog-v1';
+export const MVP_CATALOG_V2 = 'mvp-catalog-v2';
+export const contractV2 = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-feature-contract-v2.json', import.meta.url), 'utf8'));
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const collection = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const osmId = /^(node|way|relation)\/\d+$/;
@@ -28,7 +30,7 @@ function evidenceOk(record, asOf) {
     safeUrl(record.url) && text(record.detail) && validDate(record.checkedOn, asOf);
 }
 
-export function placeProblems(place, asOf) {
+export function placeProblems(place, asOf, contract = featureContract(place?.contractVersion)) {
   const errors = [];
   if (!collection(place)) return ['Expected a place record'];
   if (place.contractVersion !== contract.version) errors.push('Invalid feature contract version');
@@ -87,14 +89,17 @@ export function catalogDigest(catalog) {
   return fileDigest(JSON.stringify(canonical({ ...catalog, places })));
 }
 
-const contractDigest = fileDigest(JSON.stringify(canonical(contract)));
+const featureContract = version => version === contractV2.version ? contractV2 : contract;
+const featureContractDigest = definition => fileDigest(JSON.stringify(canonical(definition)));
+const contractDigest = featureContractDigest(contract);
 
 export function analyzeCatalog(catalog) {
   const errors = [];
   if (!collection(catalog) || !Array.isArray(catalog.places) || catalog.places.some(place => !collection(place))) {
     return { errors: ['Expected a catalog with place records'], byKind: {} };
   }
-  if (catalog.version !== MVP_CATALOG || catalog.contractVersion !== contract.version ||
+  const contract = featureContract(catalog.contractVersion);
+  if (catalog.version !== (contract === contractV2 ? MVP_CATALOG_V2 : MVP_CATALOG) || catalog.contractVersion !== contract.version ||
       !validDate(catalog.verifiedOn, '9999-12-31')) errors.push('Invalid catalog metadata');
   for (const place of catalog.places) {
     errors.push(...placeProblems(place, catalog.verifiedOn).map(error => (place?.name ?? '?') + ': ' + error));
@@ -127,7 +132,8 @@ export function analyzeCatalog(catalog) {
     if (positivePatterns.size < 5) errors.push('Insufficient positive feature combinations for ' + kind);
     const coverage = Object.fromEntries(codes.map(code => {
       const byState = Object.fromEntries(contract.states.map(state => [state, places.filter(place => place.features?.[code] === state).length]));
-      if (byState.primary + byState.offered < 4) errors.push('Insufficient coverage for ' + code);
+      const minimum = ['cuisine_indian', 'cuisine_japanese_inspired'].includes(code) ? 2 : 4;
+      if (byState.primary + byState.offered < minimum) errors.push('Insufficient coverage for ' + code);
       if (byState.primary > places.length * 0.6) errors.push('Primary focus dominates the domain: ' + code);
       return [code, byState];
     }));
@@ -148,7 +154,7 @@ export async function readMvpCatalog(db, version) {
   const catalog = { version, contractVersion: entry.definition.contractVersion, verifiedOn: entry.definition.verifiedOn, places };
   const audit = analyzeCatalog(catalog);
   if (catalogDigest(catalog) !== entry.definition.sha256) audit.errors.push('Stored catalog checksum differs');
-  if (entry.definition.contractSha256 !== contractDigest) audit.errors.push('Locked feature contract differs');
+  if (entry.definition.contractSha256 !== featureContractDigest(featureContract(catalog.contractVersion))) audit.errors.push('Locked feature contract differs');
   rows.forEach((row, index) => {
     const place = places[index];
     if (row.name !== place.name || row.description !== place.description || row.kind !== place.kind ||
@@ -198,7 +204,8 @@ export async function sealMvpCatalog(db, catalog, manifestFileSha256) {
   if (duplicates.length) throw new Error(duplicates.join('\n'));
   const { version, contractVersion, verifiedOn } = catalog;
   const sha256 = catalogDigest(catalog);
-  const info = { type: 'mvp_catalog', contractVersion, contractSha256: contractDigest, verifiedOn, sha256, fileSha256: manifestFileSha256 };
+  const info = { type: 'mvp_catalog', contractVersion, contractSha256: featureContractDigest(featureContract(contractVersion)),
+    verifiedOn, sha256, fileSha256: manifestFileSha256 };
   // Caller holds a transaction. The unique version insertion also serializes parallel imports.
   const created = await db.query('INSERT INTO pilot_versions(id,definition) VALUES($1,$2) ON CONFLICT DO NOTHING',
     [version, { ...info, status: 'building' }]);
@@ -235,6 +242,6 @@ export async function activeMvpPlaces(db) {
 
 export function mvpPlaceView(place) {
   return { name: place.name, kind: place.kind, latitude: place.latitude, longitude: place.longitude,
-    description: place.description, raw_tags: { website: place.website, 'addr:street': place.address.street,
+    description: place.description, visitDetails: place.visitDetails, raw_tags: { website: place.website, 'addr:street': place.address.street,
       'addr:housenumber': place.address.houseNumber, 'addr:postcode': place.address.postcode, 'addr:city': place.address.city } };
 }

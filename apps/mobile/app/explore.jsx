@@ -1,5 +1,6 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Platform,View,Text,ScrollView} from 'react-native';
+import {router,useFocusEffect} from 'expo-router';
 import {PlaceMap} from '../src/PlaceMap';
 import {request} from '../src/api';
 import {mapHtml} from '../src/mapHtml';
@@ -15,6 +16,16 @@ export default function Explore(){
  const [ratedIds, setRatedIds] = useState(() => new Set());
  const [pinnedId, setPinnedId] = useState(null);
  const [expandedSurveyId, setExpandedSurveyId] = useState(null);
+ const [pilotPlace, setPilotPlace] = useState(null);
+ const usingCatalog = source === 'mvp_catalog';
+ useFocusEffect(useCallback(()=>{
+  if(process.env.EXPO_PUBLIC_MVP_PILOT !== '1')return;
+  let active=true;
+  setPilotPlace(null);
+  request('/api/v1/mvp-pilot').then(state=>{if(active)setPilotPlace(state.nextPlace ?? null)})
+   .catch(()=>{if(active)setPilotPlace(null)});
+  return()=>{active=false};
+ },[]));
  useEffect(()=>{setExpandedSurveyId(survey[0]?.id ?? null)},[survey[0]?.id]);
  useEffect(()=>{let active=true;request('/api/v1/survey').then(rows=>{if(active)setSurvey(rows)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
  useEffect(()=>{let active=true;request('/api/v1/recommendations').then(r=>{if(active){setItems(r.items);setSource(r.source)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
@@ -137,22 +148,26 @@ export default function Explore(){
   const expanded = expandedIds.has(place.id);
   const summary = nearby
    ? `${formatDistance(place.distanceKm)} fra dig`
-   : `Matchscore ${Math.round(place.matchScore * 100)} / 100`;
+   : place.contractVersion ? 'MVP-katalog' : `Matchscore ${Math.round(place.matchScore * 100)} / 100`;
   return (
    <PlaceCard key={place.id} title={place.name} summary={summary}
     expanded={expanded} onToggle={() => setCardExpanded(place.id, !expanded)}>
     <PlaceDetails place={place} onError={setError}/>
-    <Action title="Interesseret" onPress={() => rate(place, true)}/>
-    <Action title="Ikke interesseret" onPress={() => rate(place, false)}/>
-    <Action title="Ved ikke / spring over" onPress={() => skip(place)}/>
+    {place.contractVersion ? (pilotPlace?.id === place.id &&
+      <Action title="Vurdér i MVP-piloten" onPress={() => router.push('/mvp-pilot')}/>) : <>
+      <Action title="Interesseret" onPress={() => rate(place, true)}/>
+      <Action title="Ikke interesseret" onPress={() => rate(place, false)}/>
+      <Action title="Ved ikke / spring over" onPress={() => skip(place)}/>
+    </>}
    </PlaceCard>
   );
  }
  return <View style={s.screen}>
   <View style={{padding:16,gap:6}}>
    <Text style={s.heading}>{nearby ? 'I nærheden' : 'Udforsk København'}</Text>
-   <Text style={s.subtitle}>{nearby ? `Inden for ${NEARBY_RADIUS_KM} km · Afstand i fugleflugt` : `Rangering: ${source==='trained_model'?'Trænet ML-model':'Regelbaseret baseline (ikke trænet)'}`}</Text>
+   <Text style={s.subtitle}>{nearby ? `Inden for ${NEARBY_RADIUS_KM} km · Afstand i fugleflugt` : usingCatalog ? 'MVP-katalog' : `Rangering: ${source==='trained_model'?'Trænet ML-model':'Regelbaseret baseline (ikke trænet)'}`}</Text>
    <Action title={locating ? 'Finder steder i nærheden…' : nearby ? 'Vis anbefalinger' : 'Brug min placering'} onPress={toggleNearby} disabled={locating}/>
+   {pilotPlace?<Action title="Fortsæt stedvurdering" onPress={()=>router.push('/mvp-pilot')}/>:null}
    <ErrorText message={locationError}/>
    <ErrorText message={error}/>
   </View>
@@ -165,7 +180,7 @@ export default function Explore(){
    <ScrollView ref={feedbackScroll} onScrollBeginDrag={()=>setFocusedPane('list')} style={s.screen} contentContainerStyle={s.pad}>
    {note?<Text accessibilityLiveRegion="polite" style={{color:colors.accent}}>{note}</Text>:null}
    {pinnedPlace && renderPlaceCard(pinnedPlace)}
-   {!nearby && (surveyPlace ? (
+   {!nearby && !usingCatalog && (surveyPlace ? (
     <PlaceCard title={surveyPlace.name} summary={`Stedundersøgelse · ${survey.length} tilbage`}
      expanded={expandedSurveyId === surveyPlace.id}
      onToggle={() => setExpandedSurveyId(previous => previous === surveyPlace.id ? null : surveyPlace.id)}>

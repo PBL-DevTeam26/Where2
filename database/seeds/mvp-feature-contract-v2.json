@@ -1,0 +1,88 @@
+{
+  "version": "mvp-features-v2",
+  "encoder": "mvp-encoder-v2",
+  "fieldsPerFeature": [
+    "u",
+    "user_known",
+    "place_known",
+    "primary",
+    "offered",
+    "primary_match",
+    "optional_match"
+  ],
+  "states": [
+    "primary",
+    "offered",
+    "absent",
+    "unknown"
+  ],
+  "kinds": [
+    "restaurant",
+    "museum"
+  ],
+  "features": [
+    {
+      "code": "cuisine_indian",
+      "kind": "restaurant"
+    },
+    {
+      "code": "cuisine_japanese_inspired",
+      "kind": "restaurant"
+    },
+    {
+      "code": "cuisine_italian",
+      "kind": "restaurant"
+    },
+    {
+      "code": "cuisine_danish_nordic",
+      "kind": "restaurant"
+    },
+    {
+      "code": "cuisine_french",
+      "kind": "restaurant"
+    },
+    {
+      "code": "cuisine_levantine_turkish",
+      "kind": "restaurant"
+    },
+    {
+      "code": "seafood_focus",
+      "kind": "restaurant"
+    },
+    {
+      "code": "plant_based",
+      "kind": "restaurant"
+    },
+    {
+      "code": "art_modern",
+      "kind": "museum"
+    },
+    {
+      "code": "art_classical",
+      "kind": "museum"
+    },
+    {
+      "code": "history",
+      "kind": "museum"
+    },
+    {
+      "code": "interactive",
+      "kind": "museum"
+    },
+    {
+      "code": "science",
+      "kind": "museum"
+    }
+  ],
+  "categoryInterestFields": [
+    "interest",
+    "interest_known"
+  ],
+  "priorityFields": [
+    "preferred",
+    "priority_known"
+  ],
+  "dietaryFields": [
+    "vegetarian_required"
+  ]
+}

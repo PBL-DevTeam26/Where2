@@ -1,71 +1,25 @@
-# ExploreXP · M1 foundation
+# ExploreXP
 
-**React Native + Expo (JavaScript), Express, PostgreSQL + pgvector, Python MLP and Leaflet WebView.**
+## Start Pilot V2 i Expo Go
 
-M1 prototype: 4 preference quiz packs (20 questions), anonymous local test profiles, XP, OSM place import, a Leaflet map, interest/not-interest feedback, structured recommendation baseline, and a supervised MLP training/evaluation pipeline. **The ML model is not yet validated on real user data.**
-
-## Start MVP Pilot V2 i Expo Go
-
-**Bruger I samme pilot?** Peg alle telefoner og browsere på det samme API. Din makker kan springe trin 1 og 2 over og bruge det fælles API’s LAN-adresse i trin 3. En lokal database på hver laptop giver hver sit sæt deltagerpladser og besvarelser.
-
-Brug én PowerShell-terminal pr. trin. Start hver terminal i repository-roden, og kør trinnets kommandoblokke i samme terminal. `.env`-filerne oprettes lokalt fra eksemplerne. Behold eksisterende filer, og ret de angivne felter i dem.
-
-### 1. Start PostgreSQL
-
-Start Docker Desktop og kør:
+På Windows med Node.js 22.13+ og Docker Desktop: Start Docker Desktop, åbn PowerShell i projektmappen, og kør:
 
 ```powershell
-docker compose -p explorexp-m1 up -d --wait db
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start-pilot-v2.ps1
 ```
 
-### 2. Sæt API’ets miljøfil op
+Kommandoen opretter eller opdaterer de lokale miljøfiler, starter PostgreSQL og API, indlæser de 50 V2-steder ved første start og åbner Expo. Scan QR-koden på samme Wi-Fi og vælg **Åbn MVP-piloten**.
+
+**Brug en makkers API til samme pilotdatasæt.** Kør kommandoen nedenfor og indsæt den adresse, som værtsmaskinen viser efter **Pilot V2 API**. Her behøver din maskine kun Node.js.
 
 ```powershell
-cd services/api
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-npm.cmd ci
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start-pilot-v2.ps1 -ApiUrl (Read-Host "Indsaet Pilot V2 API-adressen")
 ```
 
-Ret disse linjer i **`services/api/.env`**. Behold `DATABASE_URL` til den database, I vil bruge.
+Ved forbindelsesfejl kan du teste den viste API-adresse med `/health` i telefonens browser. Du kan vælge computerens Wi-Fi-adresse eksplicit med `-LanIp` efter den lokale startkommando.
 
-```dotenv
-PORT=3101
-MVP_CATALOG_ENABLED=1
-MVP_PILOT_OPEN=1
-```
-
-`MVP_CATALOG_ENABLED=1` får Udforsk til at bruge det aktive MVP-katalog. `0` eller et manglende flag vælger den almindelige stedvisning. `MVP_PILOT_OPEN=1` åbner for deltagelse. Brug et isoleret API og en isoleret database til testbesvarelser.
-
-API’et skal pege på en database med `mvp-catalog-v2` aktivt. Hvis databasen har V1-kataloget med de samme 50 sted-ID’er, så kør `npm.cmd run db:migrate` og derefter `npm.cmd run mvp-pilot:prepare:v2` fra `services/api`. Et tomt Docker-volumen fra et friskt clone indeholder endnu ingen pilot. Brug det fælles API eller en klargjort databasekopi.
-
-```powershell
-npm.cmd run dev
-```
-
-### 3. Sæt mobilens miljøfil op og start Expo
-
-```powershell
-cd apps/mobile
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-npm.cmd ci
-```
-
-Ret disse linjer i **`apps/mobile/.env`**. Brug IPv4-adressen på den computer, der kører API’et (`ipconfig`), og behold `http://`.
-
-```dotenv
-EXPO_PUBLIC_API_BASE_URL=http://<API-computerens-Wi-Fi-IPv4>:3101
-EXPO_PUBLIC_MVP_PILOT=1
-```
-
-```powershell
-npm.cmd run start -- --lan --clear
-```
-
-Scan den nye QR-kode i Expo Go på samme netværk, og vælg **Åbn MVP-piloten**. En ny deltagerprofil starter V2. Et igangværende V1-forløb fortsætter i V1.
-
-- **Knap mangler:** Tjek `EXPO_PUBLIC_MVP_PILOT=1` i mobilens `.env`. Stop Metro med `Ctrl+C`, start Expo igen med `--lan --clear`, og scan den nye QR-kode.
-- **Fetch-fejl:** Åbn `http://<API-computerens-Wi-Fi-IPv4>:3101/health` i telefonens browser. Du skal få `"status":"ok"`. Ellers tjek API-adressen, Wi-Fi og om Windows Firewall tillader port 3101 på det betroede private netværk.
-- **Knappen vises, men piloten er lukket:** Tjek `MVP_PILOT_OPEN=1` i API’ets `.env`, og genstart API’et.
+<details>
+<summary>Tidligere M1-opstart, ML-baseline og projektinfo</summary>
 
 ## Prerequisites
 
@@ -185,3 +139,5 @@ n8n (later) -> scheduled import/enrichment/quiz generation
 ```
 
 Read `docs/data-architecture.md` and `docs/m1-checklist.md` before extending the system.
+
+</details>

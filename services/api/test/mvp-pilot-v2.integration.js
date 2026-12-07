@@ -24,7 +24,6 @@ try {
   const { pool } = await import('../src/db.js');
   const { createApp } = await import('../src/app.js');
   const { transact } = await import('../src/pilot.js');
-  const { fileDigest, sealMvpCatalog } = await import('../src/mvp-catalog.js');
   const { prepareMvpPilot, prepareMvpPilotV2, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
   const { MVP_PILOT_V2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
   let server;
@@ -36,18 +35,11 @@ try {
     }
     const migration = new URL('006_mvp_pilot_v2.sql', migrations);
     await pool.query(await readFile(migration, 'utf8'));
-    const bytes = await readFile(new URL('../../../database/seeds/mvp-catalog-v1.json', import.meta.url));
-    const v1 = JSON.parse(bytes);
-    const v2 = JSON.parse(await readFile(new URL('../../../database/seeds/mvp-catalog-v2.json', import.meta.url)));
-    const ids = new Map(v2.places.map(place => [place.name, place.placeId]));
+    const first = await transact(prepareMvpPilotV2);
+    const seeded = await pool.query('SELECT count(*)::int AS places FROM places');
+    assert.equal(seeded.rows[0].places, 50);
     await transact(async db => {
-      for (const place of v1.places) {
-        await db.query(`INSERT INTO places(id,source,source_id,name,kind,latitude,longitude,description,mvp_only)
-          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true)`,
-        [ids.get(place.name), place.source, place.sourceId, place.name, place.kind, place.latitude, place.longitude, place.description]);
-      }
-      await sealMvpCatalog(db, v1, fileDigest(bytes));
-      await db.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton', [v1.version]);
+      await db.query("UPDATE mvp_catalog_state SET version='mvp-catalog-v1' WHERE singleton");
       await prepareMvpPilot(db);
     });
 
@@ -71,7 +63,6 @@ try {
     const previous = await consent(v1User, 'mvp-pilot-v1');
     assert.equal(previous.quizzes.length, 4);
 
-    const first = await transact(prepareMvpPilotV2);
     const second = await transact(prepareMvpPilotV2);
     assert.deepEqual([first.catalogInserted, first.inserted, second.catalogInserted, second.inserted], [true, true, false, false]);
     const catalogs = await pool.query('SELECT version,count(*)::int AS places FROM pilot_places GROUP BY version ORDER BY version');

@@ -23,6 +23,21 @@ export async function prepareMvpPilot(db) {
 export async function prepareMvpPilotV2(db) {
   const source = await readFile(new URL('../../../database/seeds/mvp-catalog-v2.json', import.meta.url));
   const { places: changes, ...metadata } = JSON.parse(source);
+  await db.query('SELECT version FROM mvp_catalog_state WHERE singleton FOR UPDATE');
+  const { rowCount: hasV1 } = await db.query('SELECT 1 FROM pilot_versions WHERE id=$1', [MVP_CATALOG]);
+  if (!hasV1) {
+    const bytes = await readFile(new URL('../../../database/seeds/mvp-catalog-v1.json', import.meta.url));
+    const catalog = JSON.parse(bytes);
+    const ids = new Map(changes.map(place => [place.name, place.placeId]));
+    for (const { source, sourceId, name, kind, latitude, longitude, description } of catalog.places) {
+      const id = ids.get(name);
+      if (!id) throw new Error('Missing V2 place ID for ' + name);
+      await db.query(`INSERT INTO places(id,source,source_id,name,kind,latitude,longitude,description,mvp_only)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true) ON CONFLICT(source,source_id) DO NOTHING`,
+      [id, source, sourceId, name, kind, latitude, longitude, description]);
+    }
+    await sealMvpCatalog(db, catalog, fileDigest(bytes));
+  }
   const previous = await readMvpCatalog(db, MVP_CATALOG);
   if (previous.audit.errors.length) throw new Error(previous.audit.errors.join('\n'));
   const originals = new Map(previous.rows.map(({ place_id }, index) => [place_id, previous.catalog.places[index]]));

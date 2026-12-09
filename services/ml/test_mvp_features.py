@@ -6,7 +6,10 @@ from unittest.mock import patch
 import numpy as np
 
 import app as inference
-from mvp_features import CONTRACT_VERSION, ENCODER_VERSION, FEATURES, INPUT_NAMES, mvp_training_samples, mvp_vector
+from mvp_features import (
+    CONTRACT_V2, CONTRACT_VERSION, ENCODER_VERSION, FEATURES, INPUT_NAMES, INPUT_NAMES_V2,
+    mvp_training_samples, mvp_vector, mvp_vector_v2,
+)
 
 
 class FakeModel:
@@ -60,6 +63,26 @@ class MvpFeatureTests(unittest.TestCase):
             mvp_training_samples([{**sample, 'profile_as_of': sample['rated_at']}])
         with self.assertRaises(ValueError):
             mvp_training_samples([{**sample, 'contract_version': 'legacy'}])
+
+    def test_v2_encodes_place_statuses_and_does_not_penalize_optional_offers(self):
+        code = 'cuisine_italian'
+        start = INPUT_NAMES_V2.index(code + '.u')
+        place = {f['code']: 'unknown' for f in CONTRACT_V2['features'] if f['kind'] == 'restaurant'}
+        profile = {'features': {code: -2}, 'interest': {}, 'priorities': {},
+                   'vegetarianRequirement': 'unresolved'}
+        expected = {
+            'unknown': [-1, 1, 0, 0, 0, 0, 0],
+            'absent': [-1, 1, 1, 0, 0, 0, 0],
+            'offered': [-1, 1, 1, 0, 1, 0, 0],
+            'primary': [-1, 1, 1, 1, 0, -1, 0],
+        }
+        for state, fields in expected.items():
+            with self.subTest(state=state):
+                vector = mvp_vector_v2(profile, {**place, code: state}, 'restaurant')
+                np.testing.assert_array_equal(vector[start:start+7], fields)
+        profile['features'][code] = 2
+        vector = mvp_vector_v2(profile, {**place, code: 'offered'}, 'restaurant')
+        self.assertEqual(vector[start+6], 1)
 
     def test_all_manifest_places_fit_the_contract(self):
         path = Path(__file__).resolve().parents[2] / 'database/seeds/mvp-catalog-v1.json'

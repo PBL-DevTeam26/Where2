@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { readFile } from 'node:fs/promises';
-import { fileDigest, MVP_CATALOG, MVP_CATALOG_V2, readMvpCatalog, sealMvpCatalog } from './mvp-catalog.js';
+import { fileDigest, MVP_CATALOG, MVP_CATALOG_V2, MVP_CATALOG_V23, readMvpCatalog, sealMvpCatalog } from './mvp-catalog.js';
 import { buildProfile, MVP_PILOT, pilotDefinition, quizAnswers, selectMvpPilotPlaces,
   validateMvpPilotDefinition } from './mvp-pilot-domain.js';
 import { buildProfileV2, MVP_PILOT_V2, pilotDefinitionV2, quizStepsV2, validateAssignments } from './mvp-pilot-v2.js';
@@ -77,8 +77,21 @@ export async function prepareMvpPilotV2(db) {
     VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, [MVP_PILOT_V2, MVP_CATALOG_V2, definition]);
   const { rows: [run] } = await db.query('SELECT definition FROM mvp_pilot_runs WHERE version=$1', [MVP_PILOT_V2]);
   if (!isDeepStrictEqual(run?.definition, definition)) throw new Error('V2 pilot run differs from the locked definition');
-  await db.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton AND version IS DISTINCT FROM $1', [MVP_CATALOG_V2]);
-  return { version: MVP_PILOT_V2, catalogVersion: MVP_CATALOG_V2, catalogInserted: sealed.inserted, inserted: Boolean(inserted.rowCount) };
+
+  const examSource = await readFile(new URL(`../../../database/seeds/${MVP_CATALOG_V23}.json`, import.meta.url));
+  const { places: examChanges, ...examMetadata } = JSON.parse(examSource);
+  const pilotPlaces = new Map(rows.map(row => [row.place_id, row.mvp_snapshot]));
+  if (examMetadata.version !== MVP_CATALOG_V23 || examChanges.length !== pilotPlaces.size) {
+    throw new Error('Exam catalog must cover the locked V2 places');
+  }
+  const examPlaces = examChanges.map(({ placeId, name, kind, features, evidence }) => {
+    const snapshot = pilotPlaces.get(placeId);
+    if (snapshot?.name !== name || snapshot.kind !== kind) throw new Error('Exam place identity differs: ' + name);
+    return { ...snapshot, placeId, features, evidence };
+  });
+  const exam = await sealMvpCatalog(db, { ...examMetadata, places: examPlaces }, fileDigest(examSource));
+  await db.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton AND version IS DISTINCT FROM $1', [MVP_CATALOG_V23]);
+  return { version: MVP_PILOT_V2, catalogVersion: MVP_CATALOG_V23, catalogInserted: exam.inserted, inserted: Boolean(inserted.rowCount) };
 }
 
 export async function readMvpPilot(db, lock = false, userId = null) {
@@ -86,10 +99,10 @@ export async function readMvpPilot(db, lock = false, userId = null) {
     JOIN pilot_versions c ON c.id=r.catalog_version
     CROSS JOIN mvp_catalog_state s
     WHERE s.singleton AND r.version IN ($1,$2) AND c.definition->>'sha256'=r.definition->>'catalogSha256'
-      AND (r.catalog_version=s.version OR EXISTS (
+      AND (r.catalog_version=CASE WHEN s.version=$4 THEN $5 ELSE s.version END OR EXISTS (
         SELECT FROM mvp_pilot_participants p WHERE p.version=r.version AND p.user_id=$3))
     ORDER BY EXISTS (SELECT FROM mvp_pilot_participants p WHERE p.version=r.version AND p.user_id=$3) DESC
-    LIMIT 1 ${lock ? 'FOR UPDATE OF r' : ''}`, [MVP_PILOT, MVP_PILOT_V2, userId]);
+    LIMIT 1 ${lock ? 'FOR UPDATE OF r' : ''}`, [MVP_PILOT, MVP_PILOT_V2, userId, MVP_CATALOG_V23, MVP_CATALOG_V2]);
   return run;
 }
 

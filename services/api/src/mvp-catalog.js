@@ -6,10 +6,12 @@ import { mvpCatalogEnabled } from './mvp-config.js';
 export const contract = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-feature-contract-v1.json', import.meta.url), 'utf8'));
 export const MVP_CATALOG = 'mvp-catalog-v1';
 export const MVP_CATALOG_V2 = 'mvp-catalog-v2';
+export const MVP_CATALOG_V23 = 'mvp-catalog-v2.3-exam-2026-12-09';
 export const contractV2 = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-feature-contract-v2.json', import.meta.url), 'utf8'));
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const collection = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const osmId = /^(node|way|relation)\/\d+$/;
+const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 export const fileDigest = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function safeUrl(value) {
@@ -100,8 +102,15 @@ export function analyzeCatalog(catalog) {
     return { errors: ['Expected a catalog with place records'], byKind: {} };
   }
   const contract = featureContract(catalog.contractVersion);
-  if (catalog.version !== (contract === contractV2 ? MVP_CATALOG_V2 : MVP_CATALOG) || catalog.contractVersion !== contract.version ||
+  const isExam = catalog.version === MVP_CATALOG_V23;
+  const versions = contract === contractV2 ? [MVP_CATALOG_V2, MVP_CATALOG_V23] : [MVP_CATALOG];
+  if (!versions.includes(catalog.version) || catalog.contractVersion !== contract.version ||
+      (isExam && catalog.encoderVersion !== contractV2.encoder) ||
       !validDate(catalog.verifiedOn, '9999-12-31')) errors.push('Invalid catalog metadata');
+  if (isExam && (catalog.places.some(place => !uuid.test(place.placeId ?? '')) ||
+      new Set(catalog.places.map(place => place.placeId)).size !== catalog.places.length)) {
+    errors.push('Exam catalog requires unique stable place IDs');
+  }
   for (const place of catalog.places) {
     errors.push(...placeProblems(place, catalog.verifiedOn).map(error => (place?.name ?? '?') + ': ' + error));
     if (!(place.latitude >= 55.59 && place.latitude <= 55.81 && place.longitude >= 12.32 && place.longitude <= 12.67)) {
@@ -152,7 +161,8 @@ export async function readMvpCatalog(db, version) {
     live.kind AS live_kind FROM pilot_places p JOIN places live ON live.id=p.place_id
     WHERE p.version=$1 ORDER BY p.name,p.place_id`, [version]);
   const places = rows.map(({ features, evidence, mvp_snapshot }) => ({ ...mvp_snapshot, features, evidence }));
-  const catalog = { version, contractVersion: entry.definition.contractVersion, verifiedOn: entry.definition.verifiedOn, places };
+  const { contractVersion, verifiedOn, encoderVersion } = entry.definition;
+  const catalog = { version, contractVersion, verifiedOn, places, ...(encoderVersion ? { encoderVersion } : {}) };
   const audit = analyzeCatalog(catalog);
   if (catalogDigest(catalog) !== entry.definition.sha256) audit.errors.push('Stored catalog checksum differs');
   if (entry.definition.contractSha256 !== featureContractDigest(featureContract(catalog.contractVersion))) audit.errors.push('Locked feature contract differs');
@@ -160,7 +170,8 @@ export async function readMvpCatalog(db, version) {
     const place = places[index];
     if (row.name !== place.name || row.description !== place.description || row.kind !== place.kind ||
         row.source_id !== place.sourceId || row.source !== place.source || row.live_source_id !== place.sourceId ||
-        row.live_kind !== place.kind || row.anchor) audit.errors.push('Inconsistent catalog identity: ' + row.name);
+        row.live_kind !== place.kind || (place.placeId && row.place_id !== place.placeId) ||
+        row.anchor) audit.errors.push('Inconsistent catalog identity: ' + row.name);
   });
   return { catalog, rows, audit, sha256: entry.definition.sha256, fileSha256: entry.definition.fileSha256 };
 }
@@ -203,22 +214,25 @@ export async function sealMvpCatalog(db, catalog, manifestFileSha256) {
   if (!/^[a-f0-9]{64}$/.test(manifestFileSha256 ?? '')) throw new Error('Missing manifest byte checksum');
   const duplicates = await importedDuplicates(db, catalog);
   if (duplicates.length) throw new Error(duplicates.join('\n'));
-  const { version, contractVersion, verifiedOn } = catalog;
+  const { version, contractVersion, verifiedOn, encoderVersion } = catalog;
   const sha256 = catalogDigest(catalog);
   const info = { type: 'mvp_catalog', contractVersion, contractSha256: featureContractDigest(featureContract(contractVersion)),
-    verifiedOn, sha256, fileSha256: manifestFileSha256 };
+    verifiedOn, sha256, fileSha256: manifestFileSha256, ...(encoderVersion ? { encoderVersion } : {}) };
   // Caller holds a transaction. The unique version insertion also serializes parallel imports.
   const created = await db.query('INSERT INTO pilot_versions(id,definition) VALUES($1,$2) ON CONFLICT DO NOTHING',
     [version, { ...info, status: 'building' }]);
   if (created.rowCount) {
     for (const { features, evidence, ...place } of catalog.places) {
       const { source, sourceId, name, kind, latitude, longitude, description } = place;
-      await db.query(`INSERT INTO places(source,source_id,name,kind,latitude,longitude,description,mvp_only)
-        VALUES($1,$2,$3,$4,$5,$6,$7,true) ON CONFLICT(source,source_id) DO NOTHING`,
-      [source, sourceId, name, kind, latitude, longitude, description]);
+      if (!place.placeId) {
+        await db.query(`INSERT INTO places(source,source_id,name,kind,latitude,longitude,description,mvp_only)
+          VALUES($1,$2,$3,$4,$5,$6,$7,true) ON CONFLICT(source,source_id) DO NOTHING`,
+        [source, sourceId, name, kind, latitude, longitude, description]);
+      }
       const { rowCount } = await db.query(`INSERT INTO pilot_places(version,place_id,source_id,kind,name,description,features,evidence,mvp_snapshot)
-        SELECT $1,id,$3,$4,$5,$6,$7,$8,$9 FROM places WHERE source=$2 AND source_id=$3 AND kind=$4`,
-      [version, source, sourceId, kind, name, description, features, evidence, place]);
+        SELECT $1,id,$3,$4,$5,$6,$7,$8,$9 FROM places WHERE source=$2 AND source_id=$3 AND kind=$4
+        AND ($10::uuid IS NULL OR id=$10)`,
+      [version, source, sourceId, kind, name, description, features, evidence, place, place.placeId ?? null]);
       if (rowCount !== 1) throw new Error('Cannot resolve place for catalog: ' + name);
     }
     await db.query('UPDATE pilot_versions SET definition=$2 WHERE id=$1', [version, { ...info, status: 'sealed' }]);

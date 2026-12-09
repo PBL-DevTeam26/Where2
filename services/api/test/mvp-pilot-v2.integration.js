@@ -26,6 +26,7 @@ try {
   const { transact } = await import('../src/pilot.js');
   const { prepareMvpPilot, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
   const { initializeDatabase } = await import('../src/migrations.js');
+  const { MVP_CATALOG_V2, MVP_CATALOG_V23, readMvpCatalog } = await import('../src/mvp-catalog.js');
   const { MVP_PILOT_V2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
   let server;
   try {
@@ -61,7 +62,9 @@ try {
     const second = await transact(initializeDatabase);
     assert.deepEqual([first.catalogInserted, first.inserted, second.catalogInserted, second.inserted], [true, true, false, false]);
     const catalogs = await pool.query('SELECT version,count(*)::int AS places FROM pilot_places GROUP BY version ORDER BY version');
-    assert.deepEqual(catalogs.rows, [{version:'mvp-catalog-v1',places:50}, {version:'mvp-catalog-v2',places:50}]);
+    assert.deepEqual(catalogs.rows, [
+      {version:'mvp-catalog-v1',places:50}, {version:MVP_CATALOG_V2,places:50}, {version:MVP_CATALOG_V23,places:50},
+    ]);
     assert.deepEqual(await request(pilot, v1User), previous);
     const legacy = previous.quizzes[0];
     const v1Progress = await answer(v1User, legacy, Object.fromEntries(legacy.questions.map(q=>[q.id,'neutral'])));
@@ -72,6 +75,28 @@ try {
     const places = await request('/places', user);
     assert.equal(places.length, 50);
     assert.ok(places.every(place => place.contractVersion === 'mvp-features-v2'));
+    const recommendations = await request('/recommendations', user);
+    assert.equal(recommendations.catalogVersion, MVP_CATALOG_V23);
+    assert.deepEqual(recommendations.items, places);
+    const { rows: historicPlaces } = await readMvpCatalog(pool, MVP_CATALOG_V2);
+    const { rows: examPlaces, audit } = await readMvpCatalog(pool, MVP_CATALOG_V23);
+    assert.deepEqual(audit.errors, []);
+    assert.deepEqual(examPlaces.map(row => row.place_id), historicPlaces.map(row => row.place_id));
+    assert.deepEqual(examPlaces.map(({ mvp_snapshot: { placeId, ...snapshot } }) => snapshot),
+      historicPlaces.map(row => row.mvp_snapshot));
+    const counts = { primary: 0, offered: 0, absent: 0, unknown: 0 };
+    for (const { features } of examPlaces) {
+      for (const status of Object.values(features)) counts[status]++;
+    }
+    assert.deepEqual(counts, { primary: 53, offered: 77, absent: 189, unknown: 6 });
+    const aamanns = examPlaces.find(row => row.name === 'Aamanns 1921');
+    assert.equal(aamanns.features.cuisine_italian, 'absent');
+    assert.equal(aamanns.evidence.cuisine_italian.to, 'absent');
+    assert.match(aamanns.evidence.cuisine_italian.detail, /ravioli-forret/);
+    const amalfi = examPlaces.find(row => row.name === 'Amalfi');
+    assert.equal(amalfi.evidence.cuisine_french.confidence, 'low');
+    assert.equal(amalfi.evidence.cuisine_french.extrapolated, true);
+    assert.equal(amalfi.evidence.cuisine_french.reviewRequiredBy, '2027-01-18');
     const enrolled = await Promise.all([consent(user, MVP_PILOT_V2), consent(user, MVP_PILOT_V2)]);
     let state = enrolled[0];
     assert.deepEqual(state, enrolled[1]);
@@ -134,6 +159,14 @@ try {
     assert.deepEqual((await pool.query('SELECT response FROM mvp_pilot_assignments WHERE user_id=$1 AND position IN (2,3) ORDER BY position', [user])).rows,
       [{response:'unknown'},{response:'skip'}]);
 
+    await pool.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton', [MVP_CATALOG_V2]);
+    const reactivated = await transact(initializeDatabase);
+    assert.deepEqual(reactivated, second);
+    assert.equal((await request('/recommendations', user)).catalogVersion, MVP_CATALOG_V23);
+    assert.deepEqual(await exportMvpFeedback(pool, MVP_PILOT_V2), exported);
+    assert.deepEqual(await request(pilot, user), reflection);
+    assert.deepEqual((await pool.query('SELECT count(*)::int AS places FROM places')).rows, seeded.rows);
+
     if (process.env.MVP_V2_TEST_PYTHON) {
       const directory = await mkdtemp(join(tmpdir(), 'explorexp-v2-test-'));
       const path = join(directory, 'ratings.json');
@@ -147,7 +180,7 @@ try {
     }
     process.env.MVP_PILOT_OPEN = '0';
     await request(pilot, user, 'GET', undefined, 503);
-    console.log('V2: idempotent import (2 runs), V1 resume, 8+7 assignments, locked quiz, 15 responses and 13 exported ratings.');
+    console.log('V2.3: idempotent activation and 325 active features. V2: 15 responses and 13 unchanged historical export rows. V1 resume verified.');
   } finally {
     if (server) await new Promise(resolve=>server.close(resolve));
     await pool.end();

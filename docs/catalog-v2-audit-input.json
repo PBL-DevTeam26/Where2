@@ -1,0 +1,4183 @@
+{
+  "version": "mvp-catalog-v2",
+  "contractVersion": "mvp-features-v2",
+  "verifiedOn": "2026-12-07",
+  "encoderVersion": "mvp-encoder-v2",
+  "places": [
+    {
+      "placeId": "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+      "source": "osm",
+      "sourceId": "node/279472775",
+      "kind": "restaurant",
+      "name": "Amalfi",
+      "latitude": 55.679433,
+      "longitude": 12.575349,
+      "description": "Italiensk restaurant på Gråbrødretorv. Menukortet omfatter pasta og en vegetarisk pastaret med sæsonens grøntsager.",
+      "website": "https://restaurant-amalfi.dk/bestil-bord-restaurant-kobenhavn/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/279472775",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://restaurant-amalfi.dk/bestil-bord-restaurant-kobenhavn/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_italian": {
+          "type": "official",
+          "url": "https://restaurant-amalfi.dk/",
+          "detail": "Restaurantens eget site beskriver italiensk køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://restaurant-amalfi.dk/menu/",
+          "detail": "Det aktuelle officielle menukort har Pasta vegetariana med sæsonens grøntsager.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Gråbrødretorv",
+        "houseNumber": "21",
+        "postcode": "1154",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://restaurant-amalfi.dk/kontakt-restaurant-amalfi/",
+        "detail": "Besøgsadresse: Gråbrødretorv 21, 1154 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://restaurant-amalfi.dk/",
+          "detail": "Restaurantens eget site beskriver italiensk køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://restaurant-amalfi.dk/menu/",
+          "detail": "Det aktuelle officielle menukort har Pasta vegetariana med sæsonens grøntsager.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Restaurant Amalfi"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Vegetarisk pasta på menukortet. Vegansk hovedret er uafklaret."
+      }
+    },
+    {
+      "placeId": "da11fe7f-2115-43a0-8718-179e56962c56",
+      "source": "osm",
+      "sourceId": "node/280790034",
+      "kind": "restaurant",
+      "name": "Ankara City",
+      "latitude": 55.6811269,
+      "longitude": 12.5741096,
+      "description": "Tyrkisk restaurant med buffet i Krystalgade. Buffeten omfatter både varme og kolde retter, salater og brød.",
+      "website": "https://ankaracity.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280790034",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://ankaracity.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_levantine_turkish": {
+          "type": "official",
+          "url": "https://www.ankaracity.dk/",
+          "detail": "Restauranten beskriver sit køkken som tyrkisk.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Krystalgade",
+        "houseNumber": "8–10",
+        "postcode": "1172",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.ankaracity.dk/",
+        "detail": "Besøgsadresse: Krystalgade 8–10, 1172 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.ankaracity.dk/",
+          "detail": "Operatøren beskriver buffeten og dens varme og kolde retter.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Ankara",
+        "Restaurant Ankara"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Buffet.",
+        "diet": "Buffeten markedsføres som vegetarvenlig. En konkret vegetarisk hovedret er uafklaret."
+      }
+    },
+    {
+      "placeId": "917ff402-b0b9-4af2-9475-0645d55abb26",
+      "source": "official",
+      "sourceId": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+      "kind": "restaurant",
+      "name": "Baka d’ Busk",
+      "latitude": 55.687291,
+      "longitude": 12.547807,
+      "address": {
+        "street": "Rantzausgade",
+        "houseNumber": "44",
+        "postcode": "2200",
+        "city": "København N"
+      },
+      "description": "Plantebaseret bistro ved Rantzausgade. Køkkenet skifter retterne efter, hvilke grøntsager der er i sæson.",
+      "website": "https://bakabistro.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340540330",
+        "detail": "OSM-adressepunkt for Rantzausgade 44. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "vetted_secondary",
+        "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+        "detail": "VisitCopenhagen identificerer bistroen på Rantzausgade. Bistroens egen side tilbyder bordbooking.",
+        "checkedOn": "2026-11-26",
+        "status": "reservation"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "absent",
+        "plant_based": "primary",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "absent",
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+          "checkedOn": "2026-12-07",
+          "detail": "Plantebistroens samlede køkkenkoncept er dokumenteret af VisitCopenhagen."
+        },
+        "plant_based": {
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+          "detail": "Den officielle destinationsguide beskriver et plantebaseret bistrokøkken med sæsonråvarer.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "vetted_secondary",
+        "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+        "detail": "Besøgsadresse: Rantzausgade 44, 2200 København N.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.com/copenhagen/planning/baka-d-busk-gdk1134285",
+          "detail": "Den officielle destinationsguide beskriver et plantebaseret bistrokøkken med sæsonråvarer.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Baka d’Busk",
+        "Baka d Busk"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/5961663419",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/5961663419",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Plantebaseret bistro med sæsonretter.",
+        "diet": "Den officielle destinationsguide beskriver et plantebaseret bistrokøkken med sæsonråvarer."
+      }
+    },
+    {
+      "placeId": "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+      "source": "official",
+      "sourceId": "https://www.beyti.dk/menu",
+      "kind": "restaurant",
+      "name": "Beyti, Nørrebro",
+      "latitude": 55.687877,
+      "longitude": 12.560097,
+      "address": {
+        "street": "Blågårdsgade",
+        "houseNumber": "1",
+        "postcode": "2200",
+        "city": "København N"
+      },
+      "description": "Tyrkisk kulgrill på Nørrebro med retter som Adana og shish. Kortet omfatter også pitabrød og retter med falafel.",
+      "website": "https://www.beyti.dk/menu",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340492165",
+        "detail": "OSM-adressepunkt for Blågårdsgade 1. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.beyti.dk/menu",
+        "detail": "Restauranten angiver Blågårdsgade 1 og åbningstider. En separat reservationsvejledning beskriver bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_levantine_turkish": {
+          "type": "official",
+          "url": "https://www.beyti.dk/menu",
+          "detail": "Restaurantens menu har et særskilt kulgrilludvalg med Adana-, Urfa- og shishretter.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.beyti.dk/menu",
+          "checkedOn": "2026-12-07",
+          "detail": "Falafeldurum tilbydes som selvstændigt måltid."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.beyti.dk/menu",
+        "detail": "Besøgsadresse: Blågårdsgade 1, 2200 København N.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.beyti.dk/menu",
+          "detail": "Restaurantens menu har et særskilt kulgrilludvalg med Adana-, Urfa- og shishretter.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Beyti",
+        "Beyti Restaurant",
+        "Beyti Restaurant & Takeaway"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/1192568514",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/1192568514",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Falafeldurum tilbydes som selvstændigt måltid."
+      }
+    },
+    {
+      "placeId": "b05415e7-811f-45db-849c-110eab42baf5",
+      "source": "official",
+      "sourceId": "https://bistroboheme.dk/en/contact/",
+      "kind": "restaurant",
+      "name": "Bistro Boheme",
+      "latitude": 55.687338,
+      "longitude": 12.591448,
+      "address": {
+        "street": "Esplanaden",
+        "houseNumber": "8",
+        "postcode": "1263",
+        "city": "København K"
+      },
+      "description": "Fransk bistro på Esplanaden med klassiske franske retter. Restauranten serverer både frokost og aften.",
+      "website": "https://bistroboheme.dk/en/contact/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340503938",
+        "detail": "OSM-adressepunkt for Esplanaden 8. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://bistroboheme.dk/en/contact/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_french": {
+          "type": "official",
+          "url": "https://bistroboheme.dk/",
+          "detail": "Bistroen præsenterer et fransk køkken.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://bistroboheme.dk/en/contact/",
+        "detail": "Besøgsadresse: Esplanaden 8, 1263 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://bistroboheme.dk/",
+          "detail": "Bistroen præsenterer et fransk køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://bistroboheme.dk/en/contact/",
+          "detail": "Operatøren angiver frokost- og aftenåbning på Esplanaden.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Bistro Bohème"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/894340379",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/894340379",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "À la carte og femretters menu.",
+        "diet": "Vegetarisk selskabsmenu kræver forhåndsaftale. Individuel bestilling er uafklaret."
+      }
+    },
+    {
+      "placeId": "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+      "source": "osm",
+      "sourceId": "node/280679726",
+      "kind": "restaurant",
+      "name": "Deep, Amagerbrogade",
+      "latitude": 55.666871,
+      "longitude": 12.597726,
+      "description": "Indisk restaurant på Amagerbrogade. Menukortet har krydrede karryretter og et særskilt udvalg af vegetariske hovedretter.",
+      "website": "https://deepamager.kongkok.dk/kontakt",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280679726",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://deepamager.kongkok.dk/kontakt",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "primary",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://deepamager.kongkok.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Menukategorien Fisk rummer flere rejeretter med forskellige tilberedninger."
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://deeprestaurant.orderyoyo.com/deep-indisk-restaurant-amagerbrogade-16",
+          "detail": "Filialens menu har vegetariske hovedretter.",
+          "checkedOn": "2026-11-26"
+        },
+        "cuisine_indian": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://deepamager.kongkok.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret indisk køkken."
+        }
+      },
+      "address": {
+        "street": "Amagerbrogade",
+        "houseNumber": "16",
+        "postcode": "2300",
+        "city": "København S"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://deepamager.kongkok.dk/kontakt",
+        "detail": "Besøgsadresse: Amagerbrogade 16, 2300 København S.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://deeprestaurant.orderyoyo.com/deep-indisk-restaurant-amagerbrogade-16",
+          "detail": "Filialens menu har vegetariske hovedretter.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Deep",
+        "Deep Indisk Restaurant",
+        "Deep Indisk"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "primary",
+      "visitDetails": {
+        "diet": "Filialens menu har vegetariske hovedretter."
+      }
+    },
+    {
+      "placeId": "b263e352-217c-43e6-8df6-6a39e3d63069",
+      "source": "official",
+      "sourceId": "https://gethooked.dk/en/restaurant/christianshavn/",
+      "kind": "restaurant",
+      "name": "Hooked, Christianshavn",
+      "latitude": 55.673267,
+      "longitude": 12.589392,
+      "address": {
+        "street": "Torvegade",
+        "houseNumber": "22",
+        "postcode": "1400",
+        "city": "København K"
+      },
+      "description": "Fiskerestauranten på Christianshavn serverer uformelle retter med fisk og skaldyr. Kortet omfatter blandt andet lobster rolls og fish and chips.",
+      "website": "https://gethooked.dk/en/restaurant/christianshavn/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340556303",
+        "detail": "OSM-adressepunkt for Torvegade 22. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://gethooked.dk/en/restaurant/christianshavn/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "type": "official",
+          "url": "https://gethooked.dk/en/restaurant/christianshavn/",
+          "detail": "Filialsiden dokumenterer seafood som køkkenets fokus.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://gethooked.dk/menu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Burgerne kan bestilles med halloumi som vegetarisk hovedmåltid."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://gethooked.dk/en/restaurant/christianshavn/",
+        "detail": "Besøgsadresse: Torvegade 22, 1400 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://gethooked.dk/en/restaurant/christianshavn/",
+          "detail": "Filialen angiver lobster roll og fish and chips på menuen.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Hooked",
+        "Hooked Christianshavn"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/9310728697",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/9310728697",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Burgerne kan bestilles med halloumi som vegetarisk hovedmåltid."
+      }
+    },
+    {
+      "placeId": "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+      "source": "osm",
+      "sourceId": "node/279472282",
+      "kind": "restaurant",
+      "name": "Il Ponte",
+      "latitude": 55.6765807,
+      "longitude": 12.5718891,
+      "description": "Italiensk restaurant i Lavendelstræde. Kortet omfatter blandt andet bruschetta, pastaretter og tiramisu.",
+      "website": "https://www.ilponteitaliano.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/279472282",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.ilponteitaliano.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_italian": {
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/",
+          "detail": "Restaurantens eget site beskriver det italienske køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/menukort/",
+          "checkedOn": "2026-12-07",
+          "detail": "Særskilt fiskesektion med grillet laks og dagens fisk."
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/menukort/",
+          "checkedOn": "2026-12-07",
+          "detail": "Pastahovedretten Fettuccine al Tartufo er beskrevet med svampe og trøffelsauce."
+        }
+      },
+      "address": {
+        "street": "Lavendelstræde",
+        "houseNumber": "6",
+        "postcode": "1462",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "vetted_secondary",
+        "url": "https://spiseliv.dk/ilponte",
+        "detail": "Besøgsadresse: Lavendelstræde 6, 1462 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.ilponteitaliano.dk/",
+          "detail": "Restaurantens eget site beskriver det italienske køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "vetted_secondary",
+          "url": "https://restaurantrating.dk/en/place/restorante-il-ponte-koebenhavn-k/",
+          "detail": "Stedprofilen gennemgår kortet med bruschetta, pastaretter og tiramisu.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Ristorante Il Ponte",
+        "Restorante Il Ponte"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Pastahovedretten Fettuccine al Tartufo er beskrevet med svampe og trøffelsauce."
+      }
+    },
+    {
+      "placeId": "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+      "source": "official",
+      "sourceId": "https://www.kadeau.dk/copenhagen",
+      "kind": "restaurant",
+      "name": "Kadeau København",
+      "latitude": 55.672326,
+      "longitude": 12.58891,
+      "address": {
+        "street": "Wildersgade",
+        "houseNumber": "10B",
+        "postcode": "1408",
+        "city": "København K"
+      },
+      "description": "Kadeau serverer en sæsonmenu med råvarer fra Bornholm. Den skifter mellem friske urter og grøntsager og råvarer, der er konserveret til senere på året.",
+      "website": "https://www.kadeau.dk/copenhagen",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340567177",
+        "detail": "OSM-adressepunkt for Wildersgade 10B. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.kadeau.dk/copenhagen",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "reservation"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_danish_nordic": {
+          "type": "official",
+          "url": "https://www.kadeau.dk/copenhagen",
+          "detail": "Københavnerrestaurantens sæsonmenu bygger på råvarer og konservering fra Bornholm.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.kadeau.dk/copenhagen",
+        "detail": "Besøgsadresse: Wildersgade 10B, 1408 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.kadeau.dk/copenhagen",
+          "detail": "Københavnerrestaurantens sæsonmenu bygger på råvarer og konservering fra Bornholm.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Kadeau"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/2713759585",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/2713759585",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Bornholmsk, sæsonbaseret smagemenu.",
+        "diet": "Vegetarisk tilpasning er uafklaret."
+      }
+    },
+    {
+      "placeId": "aee121b6-24b2-42b5-872f-0015af02a325",
+      "source": "official",
+      "sourceId": "https://konghans.dk/contact/",
+      "kind": "restaurant",
+      "name": "Kong Hans Kælder",
+      "latitude": 55.678774,
+      "longitude": 12.583996,
+      "address": {
+        "street": "Vingårdstræde",
+        "houseNumber": "6",
+        "postcode": "1070",
+        "city": "København K"
+      },
+      "description": "Kong Hans Kælder serverer klassisk fransk mad i et fast menuforløb. Måltidet foregår i restaurantens kælderlokaler i Vingårdstræde.",
+      "website": "https://konghans.dk/contact/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340567729",
+        "detail": "OSM-adressepunkt for Vingårdstræde 6. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://konghans.dk/contact/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "reservation"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_french": {
+          "type": "vetted_secondary",
+          "url": "https://guide.michelin.com/gb/en/capital-region/copenhagen/restaurant/kong-hans-kaelder",
+          "detail": "Michelins redaktion beskriver den klassisk franske madstil.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://konghans.dk/contact/",
+        "detail": "Besøgsadresse: Vingårdstræde 6, 1070 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "vetted_secondary",
+          "url": "https://guide.michelin.com/gb/en/capital-region/copenhagen/restaurant/kong-hans-kaelder",
+          "detail": "Michelins redaktion beskriver den klassisk franske madstil.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://konghans.dk/",
+          "detail": "Operatøren beskriver kælderlokalerne og signaturmenuen.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Kong Hans"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/3887005213",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/3887005213",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Signaturmenu.",
+        "diet": "Det gemte menumateriale dokumenterer ikke en vegetarisk hovedret."
+      }
+    },
+    {
+      "placeId": "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+      "source": "osm",
+      "sourceId": "node/280679974",
+      "kind": "restaurant",
+      "name": "Krogs Fiskerestaurant",
+      "latitude": 55.6777413,
+      "longitude": 12.5785538,
+      "description": "Fiskerestaurant på Gammel Strand med fisk og skaldyr på menuen. Serveringen foregår i huset, hvor restauranten åbnede i 1910.",
+      "website": "https://krogs.dk/da/kontakt",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280679974",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://krogs.dk/da/kontakt",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "type": "official",
+          "url": "https://krogs.dk/da/menu",
+          "detail": "Restaurantens navn og menu dokumenterer fisk og skaldyr som gennemgående fokus.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Gammel Strand",
+        "houseNumber": "38",
+        "postcode": "1202",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://krogs.dk/da/kontakt",
+        "detail": "Besøgsadresse: Gammel Strand 38, 1202 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://krogs.dk/da/menu",
+          "detail": "Restaurantens navn og menu dokumenterer fisk og skaldyr som gennemgående fokus.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://krogs.dk/da/om-os",
+          "detail": "Operatøren beskriver restauranten på samme adresse fra 1910.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Krog's Fiskerestaurant",
+        "Krogs"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Smagemenu og à la carte."
+      }
+    },
+    {
+      "placeId": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+      "source": "official",
+      "sourceId": "https://fiskebaren.dk/en/contact/",
+      "kind": "restaurant",
+      "name": "Kødbyens Fiskebar",
+      "latitude": 55.667878,
+      "longitude": 12.559262,
+      "address": {
+        "street": "Flæsketorvet",
+        "houseNumber": "100",
+        "postcode": "1711",
+        "city": "København V"
+      },
+      "description": "Fiskebaren serverer fisk og skaldyr i Kødbyen. Kortet følger råvarernes sæson og rummer blandt andet østers.",
+      "website": "https://fiskebaren.dk/en/contact/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340504998",
+        "detail": "OSM-adressepunkt for Flæsketorvet 100. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://fiskebaren.dk/en/contact/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "primary",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "type": "official",
+          "url": "https://fiskebaren.dk/en/food-wine/",
+          "detail": "Operatørens madside beskriver et køkken koncentreret om fisk og skaldyr.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://fiskebaren.dk/en/contact/",
+        "detail": "Besøgsadresse: Flæsketorvet 100, 1711 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://fiskebaren.dk/en/food-wine/",
+          "detail": "Operatøren viser eksempler på menuer samt et særskilt afsnit om østers.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Fiskebaren"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/4460697704",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/4460697704",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown"
+    },
+    {
+      "placeId": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+      "source": "osm",
+      "sourceId": "node/280466425",
+      "kind": "restaurant",
+      "name": "L’Education Nationale",
+      "latitude": 55.678228,
+      "longitude": 12.569743,
+      "description": "Fransk bistro i Larsbjørnsstræde. Menukortet tager udgangspunkt i franske bistroretter, og bistroen tilbyder også samlede menuer til selskaber.",
+      "website": "https://www.leducation.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280466425",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.leducation.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_french": {
+          "type": "official",
+          "url": "https://www.leducation.dk/",
+          "detail": "Stedets egen side beskriver en fransk bistro.",
+          "checkedOn": "2026-11-26"
+        },
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.leducation.dk/menu/en/lunch",
+          "checkedOn": "2026-12-07",
+          "detail": "Faste separate afsnit for østers og muslinger med flere serveringer."
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.leducation.dk/menu/en/lunch",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarisk hovedret på det almindelige frokostkort."
+        }
+      },
+      "address": {
+        "street": "Larsbjørnsstræde",
+        "houseNumber": "12",
+        "postcode": "1454",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.leducation.dk/",
+        "detail": "Besøgsadresse: Larsbjørnsstræde 12, 1454 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.leducation.dk/",
+          "detail": "Bistroens side viser det franske menukort og samlede menuer til selskaber.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "L'Education Nationale"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "À la carte til frokost.",
+        "diet": "Vegetarisk hovedret på det almindelige frokostkort."
+      }
+    },
+    {
+      "placeId": "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+      "source": "osm",
+      "sourceId": "node/279474458",
+      "kind": "restaurant",
+      "name": "La Vecchia Signora",
+      "latitude": 55.6809107,
+      "longitude": 12.5824969,
+      "description": "Italiensk pizzeria i Grønnegade. Pizzakortet omfatter blandt andet marinara med tomat og hvidløg.",
+      "website": "https://www.lavecchiasignora.dk/kontakt",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/279474458",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.lavecchiasignora.dk/kontakt",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_italian": {
+          "type": "official",
+          "url": "https://www.lavecchiasignora.dk/menu",
+          "detail": "Menukortet viser pizzeriaets italienske profil.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://www.lavecchiasignora.dk/menu",
+          "detail": "Pizzakortet indeholder marinara uden kød eller fisk.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Grønnegade",
+        "houseNumber": "12–14",
+        "postcode": "1107",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.lavecchiasignora.dk/kontakt",
+        "detail": "Besøgsadresse: Grønnegade 12–14, 1107 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.lavecchiasignora.dk/menu",
+          "detail": "Pizzakortet indeholder marinara uden kød eller fisk.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "La Vecchia Signora"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Pizzakortet indeholder marinara uden kød eller fisk."
+      }
+    },
+    {
+      "placeId": "a1285632-6aba-4f61-aeb9-948ad059d786",
+      "source": "official",
+      "sourceId": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+      "kind": "restaurant",
+      "name": "Les Trois Cochons",
+      "latitude": 55.673686,
+      "longitude": 12.550067,
+      "address": {
+        "street": "Værnedamsvej",
+        "houseNumber": "10",
+        "postcode": "1619",
+        "city": "København V"
+      },
+      "description": "Fransk bistro med retter som oksetatar og moules frites. Restauranten har en menu til deling for større selskaber.",
+      "website": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340568328",
+        "detail": "OSM-adressepunkt for Værnedamsvej 10. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "primary",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_french": {
+          "type": "official",
+          "url": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+          "detail": "Cofoco beskriver et fransk bistromiljø og køkken.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cofoco.dk/da/restaurant/les-trois-cochons",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarmenu offentliggjort for 3. november til 30. december 2026. Gentjek ved menuskift."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+        "detail": "Besøgsadresse: Værnedamsvej 10, 1619 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://cofoco.dk/en/restaurant/les-trois-cochons",
+          "detail": "Kortet viser oksetatar, moules frites og Family Style-menu til større selskaber.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Les Trois Cochons"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/733791085",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/733791085",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Vegetarmenu dokumenteret fra 3. november til 30. december 2026. Tjek menu og besøgsdato."
+      }
+    },
+    {
+      "placeId": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+      "source": "official",
+      "sourceId": "https://levantin.dk/reservations/",
+      "kind": "restaurant",
+      "name": "Levantin",
+      "latitude": 55.672901,
+      "longitude": 12.550179,
+      "address": {
+        "street": "Værnedamsvej",
+        "houseNumber": "2",
+        "postcode": "1619",
+        "city": "København V"
+      },
+      "description": "Levantinsk bistro på Værnedamsvej med en sammensat menu i flere serveringer. Større selskaber kan vælge en særskilt menu til deling.",
+      "website": "https://levantin.dk/reservations/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340568323",
+        "detail": "OSM-adressepunkt for Værnedamsvej 2. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://levantin.dk/reservations/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_levantine_turkish": {
+          "type": "official",
+          "url": "https://levantin.dk/menu/set-menu/",
+          "detail": "Menukortet præsenterer restaurantens levantinske retter.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://levantin.dk/reservations/",
+          "checkedOn": "2026-12-07",
+          "detail": "Restauranten angiver østershattespyd som vegansk hovedret."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://levantin.dk/reservations/",
+        "detail": "Besøgsadresse: Værnedamsvej 2, 1619 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://levantin.dk/menu/set-menu/",
+          "detail": "Operatøren viser en sammensat menu og en særskilt menu til deling for større selskaber.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Restaurant Levantin"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/12950418898",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/12950418898",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Dele- og grillmenu.",
+        "diet": "Østershattespyd er dokumenteret som vegansk hovedret. Tjek den aktuelle menu."
+      }
+    },
+    {
+      "placeId": "352df239-e5a1-45b7-8565-4501101b8fb5",
+      "source": "official",
+      "sourceId": "https://www.mahallecph.dk/",
+      "kind": "restaurant",
+      "name": "Mahalle, Nørrebrogade",
+      "latitude": 55.689385,
+      "longitude": 12.55632,
+      "address": {
+        "street": "Nørrebrogade",
+        "houseNumber": "51",
+        "postcode": "2200",
+        "city": "København N"
+      },
+      "description": "Den libanesiske restaurant på Nørrebrogade serverer mezze og andre retter til deling. Menukortet rummer også vegetariske måltider.",
+      "website": "https://www.mahallecph.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340535878",
+        "detail": "OSM-adressepunkt for Nørrebrogade 51. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.mahallecph.dk/",
+        "detail": "Kædens filialoversigt angiver adressen og linker til denne filials bordbooking.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "primary",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_levantine_turkish": {
+          "type": "official",
+          "url": "https://www.mahallecph.dk/",
+          "detail": "Operatøren beskriver libanesisk køkken og angiver Nørrebrogade 51.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://www.mahallecph.dk/images/Mahalle/Mahalle_UK_2026_2.pdf",
+          "detail": "Operatørens menukort og beskrivelse omfatter vegetariske måltider.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.mahallecph.dk/",
+        "detail": "Besøgsadresse: Nørrebrogade 51, 2200 København N.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.mahallecph.dk/",
+          "detail": "Operatøren beskriver libanesisk køkken og angiver Nørrebrogade 51.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.mahallecph.dk/images/Mahalle/Mahalle_UK_2026_2.pdf",
+          "detail": "Operatørens menukort og beskrivelse omfatter vegetariske måltider.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.mahallecph.dk/images/Mahalle/Mahalle_Menu_norrebro2026b.pdf",
+          "detail": "Filialens kort viser mezze, delevenlige serveringer og vegetariske retter.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Mahalle",
+        "Mahalle Nørrebro",
+        "Mahalle Nørrebrogade"
+      ],
+      "osmAliases": [],
+      "osmSearch": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/#map=19/55.689385/12.556320",
+        "detail": "Filialen står på operatørens bookingside. OSM-søgning og kortudsnit ved Nørrebrogade 51 viste andre virksomheder på adressen og intet sikkert Mahalle-stedobjekt.",
+        "checkedOn": "2026-11-28"
+      },
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Operatørens menukort og beskrivelse omfatter vegetariske måltider."
+      }
+    },
+    {
+      "placeId": "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+      "source": "official",
+      "sourceId": "https://1733.dk/en/resturant-1733-uk/",
+      "kind": "restaurant",
+      "name": "Restaurant 1733",
+      "latitude": 55.676498,
+      "longitude": 12.576302,
+      "address": {
+        "street": "Nybrogade",
+        "houseNumber": "14",
+        "postcode": "1203",
+        "city": "København K"
+      },
+      "description": "Restaurant 1733 serverer dansk frokost ved Nybrogade. Kortet kombinerer smørrebrød med klassiske danske retter.",
+      "website": "https://1733.dk/en/resturant-1733-uk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340534835",
+        "detail": "OSM-adressepunkt for Nybrogade 14. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://1733.dk/en/resturant-1733-uk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_danish_nordic": {
+          "type": "official",
+          "url": "https://1733.dk/en/resturant-1733-uk/",
+          "detail": "Stedet beskriver sin menu som smørrebrød og klassisk dansk mad.",
+          "checkedOn": "2026-11-26"
+        },
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://1733.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Særskilt afsnit om fisk og skaldyr med flere frokostretter."
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://1733.dk/",
+          "checkedOn": "2026-12-07",
+          "detail": "Vegetarisk smørrebrødssektion med bl.a. kartoffel og paneret selleri."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://1733.dk/en/resturant-1733-uk/",
+        "detail": "Besøgsadresse: Nybrogade 14, 1203 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://1733.dk/en/resturant-1733-uk/",
+          "detail": "Stedet beskriver sin menu som smørrebrød og klassisk dansk mad.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "1733"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/5923739188",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/5923739188",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Dansk frokost med smørrebrød.",
+        "diet": "Vegetarisk smørrebrødssektion på frokostkortet."
+      }
+    },
+    {
+      "placeId": "34125a51-a88a-4b2f-b885-95601effe2be",
+      "source": "official",
+      "sourceId": "https://www.restaurantark.dk/",
+      "kind": "restaurant",
+      "name": "Restaurant Ark",
+      "latitude": 55.685244,
+      "longitude": 12.568321,
+      "address": {
+        "street": "Nørre Farimagsgade",
+        "houseNumber": "63",
+        "postcode": "1364",
+        "city": "København K"
+      },
+      "description": "Restaurant Ark serverer en vegansk smagemenu. Retterne serveres i et fast forløb, som ændrer sig med sæsonen.",
+      "website": "https://www.restaurantark.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340536149",
+        "detail": "OSM-adressepunkt for Nørre Farimagsgade 63. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.restaurantark.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "reservation"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "absent",
+        "plant_based": "primary",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "absent",
+          "type": "official",
+          "url": "https://www.restaurantark.dk/eat-1",
+          "checkedOn": "2026-12-07",
+          "detail": "Restaurantens plantebaserede smagemenukoncept udelukker en sektion med fisk eller skaldyr."
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://www.restaurantark.dk/sample-menu",
+          "detail": "Operatøren præsenterer en vegansk menu, og det viste menuforløb støtter kategorien.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.restaurantark.dk/",
+        "detail": "Besøgsadresse: Nørre Farimagsgade 63, 1364 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.restaurantark.dk/sample-menu",
+          "detail": "Operatøren præsenterer en vegansk menu, og det viste menuforløb støtter kategorien.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Ark"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/5677773649",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/5677773649",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Plantebaseret smagemenu.",
+        "diet": "Vegansk menu dokumenteret. Tjek bordbestilling og menu for besøget."
+      }
+    },
+    {
+      "placeId": "2f26c04d-799b-4ac7-99fc-1102932c3671",
+      "source": "osm",
+      "sourceId": "node/280679787",
+      "kind": "restaurant",
+      "name": "Rimini",
+      "latitude": 55.6681934,
+      "longitude": 12.5970916,
+      "description": "Italiensk familierestaurant på Amagerbrogade. Menuen rummer blandt andet pizza og pastaretter.",
+      "website": "https://rimini.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280679787",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://rimini.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "primary",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "unknown",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_italian": {
+          "type": "official",
+          "url": "https://www.rimini.dk/",
+          "detail": "Restauranten præsenterer sig som italiensk.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Amagerbrogade",
+        "houseNumber": "7",
+        "postcode": "2300",
+        "city": "København S"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://rimini.dk/",
+        "detail": "Besøgsadresse: Amagerbrogade 7, 2300 København S.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.rimini.dk/",
+          "detail": "Operatøren angiver pizza, pastaretter og beliggenheden på Amager.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Restaurant Rimini"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "unknown"
+    },
+    {
+      "placeId": "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+      "source": "official",
+      "sourceId": "https://www.restaurantschonnemann.dk/en/",
+      "kind": "restaurant",
+      "name": "Schønnemann",
+      "latitude": 55.682766,
+      "longitude": 12.576084,
+      "address": {
+        "street": "Hauser Plads",
+        "houseNumber": "16",
+        "postcode": "1127",
+        "city": "København K"
+      },
+      "description": "Frokostrestaurant med dansk smørrebrød på Hauser Plads. En særskilt del af kortet er viet til blandt andet laks og hellefisk.",
+      "website": "https://www.restaurantschonnemann.dk/en/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4144449117",
+        "detail": "OSM-adressepunkt for Hauser Plads 16. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.restaurantschonnemann.dk/en/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_danish_nordic": {
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/en/",
+          "detail": "Stedet præsenterer dansk smørrebrød som sin kerneoplevelse.",
+          "checkedOn": "2026-11-26"
+        },
+        "seafood_focus": {
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/en/menukort/salmon-halibut/",
+          "detail": "Operatøren dokumenterer en fast særskilt sektion med røget fisk på frokostkortet.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/menukort/groent-kartofler-jul/",
+          "checkedOn": "2026-12-07",
+          "detail": "Julekortets veganske linsepaté med rugbrød er en selvstændig frokostret. Gentjek efter jul."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.restaurantschonnemann.dk/en/",
+        "detail": "Besøgsadresse: Hauser Plads 16, 1127 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/en/",
+          "detail": "Stedet præsenterer dansk smørrebrød som sin kerneoplevelse.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.restaurantschonnemann.dk/en/menukort/salmon-halibut/",
+          "detail": "Operatøren dokumenterer en fast særskilt sektion med røget fisk på frokostkortet.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Restaurant Schønnemann"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/1628944947",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/1628944947",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "meal": "Smørrebrød og frokost.",
+        "diet": "Julekortet dokumenterer vegansk linsepaté med rugbrød. Tjek besøgsdato og menuperiode."
+      }
+    },
+    {
+      "placeId": "771542cb-59de-4454-ae40-ffb3ab508886",
+      "source": "osm",
+      "sourceId": "node/280790408",
+      "kind": "restaurant",
+      "name": "Shahi",
+      "latitude": 55.6787069,
+      "longitude": 12.5727364,
+      "description": "Indisk restaurant med blandt andet karryretter og retter fra tandoorovnen. Menukortet har en særskilt sektion med vegetariske hovedretter.",
+      "website": "https://shahirestaurant.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/280790408",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://shahirestaurant.dk/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "offered",
+        "plant_based": "offered",
+        "cuisine_indian": "primary",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "seafood_focus": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Eget menuafsnit for skaldyr. Menukortet viser flere hovedretter med kæmperejer."
+        },
+        "plant_based": {
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "detail": "Menukortet har en vegetarisk hovedretssektion.",
+          "checkedOn": "2026-11-26"
+        },
+        "cuisine_indian": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret indisk køkken."
+        }
+      },
+      "address": {
+        "street": "Skindergade",
+        "houseNumber": "42",
+        "postcode": "1159",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.findsmiley.dk/Sider/KontrolRapport.aspx?Virk7011269=",
+        "detail": "Besøgsadresse: Skindergade 42, 1159 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://shahirestaurant.dk/foodmenu/",
+          "detail": "Menukortet har en vegetarisk hovedretssektion.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Shahi Indian Restaurant",
+        "Shahi Indisk Restaurant"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "primary",
+      "visitDetails": {
+        "diet": "Menukortet har en vegetarisk hovedretssektion."
+      }
+    },
+    {
+      "placeId": "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+      "source": "osm",
+      "sourceId": "node/269264421",
+      "kind": "restaurant",
+      "name": "Sticks’n’Sushi, Istedgade",
+      "latitude": 55.6697106,
+      "longitude": 12.5547131,
+      "description": "Den japansk-inspirerede restaurant på Istedgade serverer sushi og grillede spyd. Det er kædens filial på Vesterbro.",
+      "website": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/269264421",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "primary"
+      },
+      "evidence": {
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.sticksnsushi.com/dk/en/restaurants/istedgade/",
+          "checkedOn": "2026-12-07",
+          "detail": "Istedgade-filialen tilbyder vegetarmåltider ved gruppebestilling. Greenkeeper er også fundet på filialens bestillingsmenu."
+        },
+        "cuisine_japanese_inspired": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret japansk inspiration i filialens køkken."
+        }
+      },
+      "address": {
+        "street": "Istedgade",
+        "houseNumber": "62",
+        "postcode": "1650",
+        "city": "København V"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+        "detail": "Besøgsadresse: Istedgade 62, 1650 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.sticksnsushi.com/dk/da/restaurants/istedgade/",
+          "detail": "Filialen beskriver japansk-inspireret sushi og grillede spyd.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Sticks'n'Sushi"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "primary",
+      "visitDetails": {
+        "diet": "Vegetarmåltider ved gruppebestilling. Et vegetarisk alternativ er også dokumenteret på filialens bestillingsmenu. Tjek gruppevilkår og valgt menu."
+      }
+    },
+    {
+      "placeId": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+      "source": "osm",
+      "sourceId": "node/279199290",
+      "kind": "restaurant",
+      "name": "Wagamama, Tivoli",
+      "latitude": 55.6722759,
+      "longitude": 12.5690757,
+      "description": "Den japansk-inspirerede restaurant ved Tivoli serverer nudler, ris- og wokretter. Menukortet markerer vegetariske og veganske muligheder.",
+      "website": "https://www.wagamama.dk/restauranter/kobenhavn/tivoli",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/279199290",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.wagamama.dk/restauranter/kobenhavn/tivoli",
+        "detail": "Filialsiden beskriver adgang fra gaden og fra Tivoli.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "unknown",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "primary"
+      },
+      "evidence": {
+        "plant_based": {
+          "type": "official",
+          "url": "https://www.datocms-assets.com/144403/1791996719-2610-wagamama-main-menu-dk-hr.pdf",
+          "detail": "Det danske menukort markerer veganske og vegetariske varianter.",
+          "checkedOn": "2026-11-26"
+        },
+        "cuisine_japanese_inspired": {
+          "from": "ny feature",
+          "to": "primary",
+          "type": "official",
+          "url": "https://www.wagamama.dk/restauranter/kobenhavn/tivoli",
+          "checkedOn": "2026-12-07",
+          "detail": "Erklæret japansk inspiration i filialens køkken."
+        }
+      },
+      "address": {
+        "street": "Tietgensgade",
+        "houseNumber": "20",
+        "postcode": "1704",
+        "city": "København V"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.wagamama.dk/restauranter/kobenhavn/tivoli",
+        "detail": "Besøgsadresse: Tietgensgade 20, 1704 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.tivoli.dk/mad-og-drikke/wagamama",
+          "detail": "Tivoli dokumenterer japansk-inspirerede asiatiske nudel-, ris- og wokretter.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.datocms-assets.com/144403/1791996719-2610-wagamama-main-menu-dk-hr.pdf",
+          "detail": "Det danske menukort markerer veganske og vegetariske varianter.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Wagamama"
+      ],
+      "osmAliases": [],
+      "v1AsianStatus": "primary",
+      "visitDetails": {
+        "diet": "Det danske menukort markerer veganske og vegetariske varianter."
+      }
+    },
+    {
+      "placeId": "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+      "source": "official",
+      "sourceId": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+      "kind": "restaurant",
+      "name": "Aamanns 1921",
+      "latitude": 55.68021,
+      "longitude": 12.57591,
+      "address": {
+        "street": "Niels Hemmingsens Gade",
+        "houseNumber": "19–21",
+        "postcode": "1153",
+        "city": "København K"
+      },
+      "description": "Aamanns serverer smørrebrød og danske retter. På filialen ved Niels Hemmingsens Gade kan man spise både frokost og middag.",
+      "website": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340533628",
+        "detail": "OSM-adressepunkt for Niels Hemmingsens Gade 19. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+        "detail": "Stedets side dokumenterer denne restaurant og adgang eller mulighed for bordbestilling.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "cuisine_italian": "unknown",
+        "cuisine_danish_nordic": "primary",
+        "cuisine_french": "unknown",
+        "cuisine_levantine_turkish": "unknown",
+        "seafood_focus": "unknown",
+        "plant_based": "offered",
+        "cuisine_indian": "unknown",
+        "cuisine_japanese_inspired": "unknown"
+      },
+      "evidence": {
+        "cuisine_danish_nordic": {
+          "type": "official",
+          "url": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+          "detail": "Operatøren beskriver sit smørrebrød og danske frokost- og middagsretter.",
+          "checkedOn": "2026-11-26"
+        },
+        "plant_based": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://aamanns.dk/en/restaurant/aamanns-1921/?lang=tr",
+          "checkedOn": "2026-12-07",
+          "detail": "1921 oplyser, at en vegetarisk eller vegansk menu kan bestilles. Bordet skal vælge samme menuforløb."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+        "detail": "Besøgsadresse: Niels Hemmingsens Gade 19–21, 1153 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://aamanns.dk/en/restaurant/aamanns-1921/",
+          "detail": "Operatøren beskriver sit smørrebrød og danske frokost- og middagsretter.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Aamanns 1921"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/5120378538",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/5120378538",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "v1AsianStatus": "unknown",
+      "visitDetails": {
+        "diet": "Vegetarisk eller vegansk menu kan bestilles. Bordet skal vælge samme menuforløb."
+      }
+    },
+    {
+      "placeId": "fce531f6-07dc-40d9-bd09-bc06549316d0",
+      "source": "official",
+      "sourceId": "https://www.arken.dk/en/information",
+      "kind": "museum",
+      "name": "ARKEN Museum for Samtidskunst",
+      "latitude": 55.606148,
+      "longitude": 12.386328,
+      "address": {
+        "street": "Skovvej",
+        "houseNumber": "100",
+        "postcode": "2635",
+        "city": "Ishøj"
+      },
+      "description": "Museet i Ishøj viser udstillinger med samtidskunst. Besøgende kan også arbejde med egne kreative projekter i museets værksted.",
+      "website": "https://www.arken.dk/en/information",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340752347",
+        "detail": "OSM-adressepunkt for Skovvej 100. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.arken.dk/en/information",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://www.arken.dk/for-born",
+          "detail": "Museets officielle program dokumenterer samtidskunst som kerne.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://www.arken.dk/for-born",
+          "detail": "Det tilknyttede værksted dokumenterer skabende aktiviteter i åbningstiden.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.arken.dk/en/information",
+        "detail": "Besøgsadresse: Skovvej 100, 2635 Ishøj.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.arken.dk/for-born",
+          "detail": "Det tilknyttede værksted dokumenterer skabende aktiviteter i åbningstiden.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "ARKEN"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/25545183",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/25545183",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Kreativt værksted for børn. Tjek åbningstid og aktivitetskalender."
+      }
+    },
+    {
+      "placeId": "72de128e-c421-4251-9aef-6fe40bddebaa",
+      "source": "osm",
+      "sourceId": "node/4010329494",
+      "kind": "museum",
+      "name": "Børnemuseet",
+      "latitude": 55.6754011,
+      "longitude": 12.5504716,
+      "description": "Kreative værksteder for børn og familier. Man kan blandt andet male og fremstille egne ting med de materialer, værkstedet stiller til rådighed.",
+      "website": "https://boernemuseet.dk/besoeg-os/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4010329494",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://boernemuseet.dk/besoeg-os/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "limited"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "unknown"
+      },
+      "evidence": {
+        "interactive": {
+          "type": "official",
+          "url": "https://boernemuseet.dk/vaerksteder/",
+          "detail": "Stedet er organiseret omkring værksteder med fx maling og fremstilling af genstande.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Svanholmsvej",
+        "houseNumber": "3A",
+        "postcode": "1905",
+        "city": "Frederiksberg C"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://boernemuseet.dk/besoeg-os/",
+        "detail": "Besøgsadresse: Svanholmsvej 3A, 1905 Frederiksberg C.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://boernemuseet.dk/vaerksteder/",
+          "detail": "Stedet er organiseret omkring værksteder med fx maling og fremstilling af genstande.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Børnemuseet"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "activity": "Faste kreative værksteder for børn. Materialer kan koste ekstra."
+      }
+    },
+    {
+      "placeId": "561a712f-4173-4e67-804c-b4689635b311",
+      "source": "official",
+      "sourceId": "https://copenhagencontemporary.org/en/visit",
+      "kind": "museum",
+      "name": "Copenhagen Contemporary",
+      "latitude": 55.693492,
+      "longitude": 12.61368,
+      "address": {
+        "street": "Refshalevej",
+        "houseNumber": "173A",
+        "postcode": "1432",
+        "city": "København K"
+      },
+      "description": "Kunstcentret på Refshaleøen viser samtidskunst, herunder store installationer. Det tilbagevendende CC Studio-program tilbyder kreative værksteder.",
+      "website": "https://copenhagencontemporary.org/en/visit",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340540662",
+        "detail": "OSM-adressepunkt for Refshalevej 173A. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://copenhagencontemporary.org/en/visit",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://copenhagencontemporary.org/en/visit",
+          "detail": "Kunstcentrets program og stedprofil viser nutidig installationskunst.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://copenhagencontemporary.org/en/events",
+          "detail": "Det tilbagevendende CC Studio-program rummer kreative værksteder.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://copenhagencontemporary.org/en/visit",
+        "detail": "Besøgsadresse: Refshalevej 173A, 1432 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://copenhagencontemporary.org/en/visit",
+          "detail": "Kunstcentrets program og stedprofil viser nutidig installationskunst.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://copenhagencontemporary.org/en/events",
+          "detail": "Det tilbagevendende CC Studio-program rummer kreative værksteder.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Copenhagen Contemporary"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/5951744375",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/5951744375",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "CC Studio har kreative værksteder i weekender og ferier."
+      }
+    },
+    {
+      "placeId": "07524f9c-1683-4459-bcd2-61528012002f",
+      "source": "osm",
+      "sourceId": "node/738986844",
+      "kind": "museum",
+      "name": "Dansk Jødisk Museum",
+      "latitude": 55.6743653,
+      "longitude": 12.5823025,
+      "description": "Museet fortæller om cirka 400 års dansk-jødisk liv. Udstillingen tager blandt andet op, hvordan danske jøder oplevede besættelsen og flugten i 1943.",
+      "website": "https://jewmus.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/738986844",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://jewmus.dk/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://www.jewmus.dk/om-museet",
+          "detail": "Museets emne er fire århundreders dansk-jødisk historie.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Proviantpassagen",
+        "houseNumber": "6",
+        "postcode": "1218",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "vetted_secondary",
+        "url": "https://www.visitdenmark.dk/danmark/explore/dansk-joedisk-museum-gdk414481",
+        "detail": "Besøgsadresse: Proviantpassagen 6, 1218 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.jewmus.dk/om-museet",
+          "detail": "Museets emne er fire århundreders dansk-jødisk historie.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Dansk Jødisk Museum"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Dansk-jødisk historie, flugt og forfølgelse."
+      }
+    },
+    {
+      "placeId": "4902d4bf-6818-4181-b0bb-08af3901b100",
+      "source": "osm",
+      "sourceId": "node/1291394245",
+      "kind": "museum",
+      "name": "Davids Samling",
+      "latitude": 55.6842796,
+      "longitude": 12.5823849,
+      "description": "Samlingen viser ældre europæisk kunst. Her kan man blandt andet se nederlandske og franske malerier fra 1600- og 1700-tallet.",
+      "website": "https://www.davidmus.dk/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/1291394245",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.davidmus.dk/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "offered",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_classical": {
+          "type": "official",
+          "url": "https://www.davidmus.dk/aeldre-europaeisk-kunst",
+          "detail": "En hovedsamling viser nederlandske og franske malerier fra 1600- og 1700-tallet.",
+          "checkedOn": "2026-11-26"
+        },
+        "history": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.davidmus.dk/kunst-fra-islams-verden?culture=da-dk",
+          "checkedOn": "2026-12-07",
+          "detail": "Den islamiske samling har et udtrykkeligt kulturhistorisk og historisk-geografisk udstillingsspor."
+        }
+      },
+      "address": {
+        "street": "Kronprinsessegade",
+        "houseNumber": "30–32",
+        "postcode": "1306",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.davidmus.dk/",
+        "detail": "Besøgsadresse: Kronprinsessegade 30–32, 1306 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.davidmus.dk/aeldre-europaeisk-kunst",
+          "detail": "En hovedsamling viser nederlandske og franske malerier fra 1600- og 1700-tallet.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Davids Samling"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Kulturhistorie i den islamiske samling."
+      }
+    },
+    {
+      "placeId": "60ba8e45-319c-4e38-872f-0596360fa580",
+      "source": "official",
+      "sourceId": "https://www.hirschsprung.dk/en/plan-your-visit/visitor-information",
+      "kind": "museum",
+      "name": "Den Hirschsprungske Samling",
+      "latitude": 55.689956,
+      "longitude": 12.577423,
+      "address": {
+        "street": "Stockholmsgade",
+        "houseNumber": "20",
+        "postcode": "2100",
+        "city": "København Ø"
+      },
+      "description": "Museet viser dansk kunst fra 1800-tallet. Samlingen omfatter blandt andet værker fra den danske guldalder.",
+      "website": "https://www.hirschsprung.dk/en/plan-your-visit/visitor-information",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/7188607485",
+        "detail": "OSM-adressepunkt for Stockholmsgade 20. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.hirschsprung.dk/en/plan-your-visit/visitor-information",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_classical": {
+          "type": "official",
+          "url": "https://www.hirschsprung.dk/en/museum/about-the-museum",
+          "detail": "Det officielle museum fokuserer på dansk kunst i det 19. århundrede og Guldaldermaleri.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://www.parkmuseerne.dk/museer/den-hirschsprungske-samling/",
+          "checkedOn": "2026-12-07",
+          "detail": "Aktivitetsark til familier under museumsbesøget."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.hirschsprung.dk/en/plan-your-visit/visitor-information",
+        "detail": "Besøgsadresse: Stockholmsgade 20, 2100 København Ø.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.hirschsprung.dk/en/museum/about-the-museum",
+          "detail": "Det officielle museum fokuserer på dansk kunst i det 19. århundrede og Guldaldermaleri.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "The Hirschsprung Collection"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/25451373",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/25451373",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Aktivitetsark til familier under museumsbesøget."
+      }
+    },
+    {
+      "placeId": "eb144b73-93b8-4e3a-8abf-9bc3be03ec53",
+      "source": "official",
+      "sourceId": "https://enigma.dk/en/visit-enigma",
+      "kind": "museum",
+      "name": "ENIGMA",
+      "latitude": 55.699793,
+      "longitude": 12.57489,
+      "address": {
+        "street": "Øster Allé",
+        "houseNumber": "3",
+        "postcode": "2100",
+        "city": "København Ø"
+      },
+      "description": "Museet følger kommunikationens udvikling fra post til digitale medier. I aktivitetsområderne kan gæster afprøve spil og arbejde med opfindelser.",
+      "website": "https://enigma.dk/en/visit-enigma",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340569126",
+        "detail": "OSM-adressepunkt for Øster Allé 3. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://enigma.dk/en/visit-enigma",
+        "detail": "Museet angiver Øster Allé 3, åbningstider og entré.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://www.enigma.dk/en/experience-enigma",
+          "detail": "De faste udstillinger følger mediernes historie fra blandt andet post til digitale medier.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://www.enigma.dk/en/experience-enigma",
+          "detail": "Særskilte aktivitetsområder lader gæster prøve spil og design.",
+          "checkedOn": "2026-11-26"
+        },
+        "science": {
+          "type": "official",
+          "url": "https://www.enigma.dk/en/experience-enigma",
+          "detail": "De faste udstillinger omfatter kommunikationsteknologi og mediers opfindelser.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://enigma.dk/en/visit-enigma",
+        "detail": "Besøgsadresse: Øster Allé 3, 2100 København Ø.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.enigma.dk/en/experience-enigma",
+          "detail": "De faste udstillinger omfatter kommunikationsteknologi og mediers opfindelser.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "ENIGMA Museum of Communication"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/176714013",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/176714013",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "history": "Kommunikationshistorie.",
+        "activity": "Spil og design i aktivitetsområderne, bl.a. arkadehallen."
+      }
+    },
+    {
+      "placeId": "b96bacb6-ccbf-4efa-bd6c-171b0eb143d6",
+      "source": "osm",
+      "sourceId": "node/4809605098",
+      "kind": "museum",
+      "name": "Experimentarium",
+      "latitude": 55.7267014,
+      "longitude": 12.5800624,
+      "description": "I centrets udstillinger prøver man selv naturvidenskabelige fænomener af. I Bobleriet kan man eksperimentere med sæbebobler og deres former.",
+      "website": "https://www.experimentarium.dk/aabningstider-og-priser/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4809605098",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.experimentarium.dk/aabningstider-og-priser/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "primary"
+      },
+      "evidence": {
+        "interactive": {
+          "type": "official",
+          "url": "https://www.experimentarium.dk/udstillinger/bobleriet/",
+          "detail": "Gæster afprøver selv fænomener i de gennemgående hands-on-udstillinger, fx Bobleriet.",
+          "checkedOn": "2026-11-26"
+        },
+        "science": {
+          "type": "official",
+          "url": "https://www.experimentarium.dk/plan-your-visit",
+          "detail": "Stedets faste program rummer naturvidenskabelige udstillinger, forsøg og demonstrationer.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Tuborg Havnevej",
+        "houseNumber": "7",
+        "postcode": "2900",
+        "city": "Hellerup"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.experimentarium.dk/plan-your-visit",
+        "detail": "Besøgsadresse: Tuborg Havnevej 7, 2900 Hellerup.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.experimentarium.dk/udstillinger/bobleriet/",
+          "detail": "Gæster afprøver selv fænomener i de gennemgående hands-on-udstillinger, fx Bobleriet.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.experimentarium.dk/plan-your-visit",
+          "detail": "Stedets faste program rummer naturvidenskabelige udstillinger, forsøg og demonstrationer.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Experimentarium"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "activity": "Gæster afprøver selv fænomener i de gennemgående hands-on-udstillinger, fx Bobleriet."
+      }
+    },
+    {
+      "placeId": "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+      "source": "official",
+      "sourceId": "https://frihedsmuseet.dk/en/practical-information",
+      "kind": "museum",
+      "name": "Frihedsmuseet",
+      "latitude": 55.688193,
+      "longitude": 12.595873,
+      "address": {
+        "street": "Esplanaden",
+        "houseNumber": "13",
+        "postcode": "1263",
+        "city": "København K"
+      },
+      "description": "Museet fortæller om den danske modstandskamp under besættelsen. Gæster kan blandt andet afprøve kodebrydning og fremstilling af illegale blade.",
+      "website": "https://frihedsmuseet.dk/en/practical-information",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4327808402",
+        "detail": "OSM-adressepunkt for Esplanaden 13. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://frihedsmuseet.dk/en/practical-information",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://frihedsmuseet.dk/en/exhibitions/the-road-to-freedom",
+          "detail": "Den permanente udstilling har besættelsen og modstandskampen som emne.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://frihedsmuseet.dk/en/exhibitions/the-road-to-freedom",
+          "detail": "Gæster kan afprøve kodebrydning og fremstilling af illegale blade.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://frihedsmuseet.dk/en/practical-information",
+        "detail": "Besøgsadresse: Esplanaden 13, 1263 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://frihedsmuseet.dk/en/exhibitions/the-road-to-freedom",
+          "detail": "Gæster kan afprøve kodebrydning og fremstilling af illegale blade.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Museum of Danish Resistance"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/783475006",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/783475006",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "history": "Besættelsen og modstandsbevægelsen.",
+        "activity": "Kodebrydning og fremstilling af illegale blade."
+      }
+    },
+    {
+      "placeId": "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+      "source": "official",
+      "sourceId": "https://glyptoteket.com/visit/opening-hours",
+      "kind": "museum",
+      "name": "Glyptoteket",
+      "latitude": 55.672939,
+      "longitude": 12.57258,
+      "address": {
+        "street": "Dantes Plads",
+        "houseNumber": "7",
+        "postcode": "1556",
+        "city": "København V"
+      },
+      "description": "De faste sale rummer blandt andet dansk og fransk maleri. Antiksamlingerne viser også genstande fra det gamle Egypten.",
+      "website": "https://glyptoteket.com/visit/opening-hours",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340499297",
+        "detail": "OSM-adressepunkt for Dantes Plads 7. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://glyptoteket.com/visit/opening-hours",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "primary",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_classical": {
+          "type": "official",
+          "url": "https://glyptoteket.com/exhibitions/permanent-exhibitions",
+          "detail": "Faste sale viser dansk kunst fra 1780 og fransk kunst fra 1870, herunder maleri.",
+          "checkedOn": "2026-11-26"
+        },
+        "history": {
+          "type": "official",
+          "url": "https://glyptoteket.com/exhibitions/permanent-exhibitions/egyptian-collection",
+          "detail": "De faste antiksamlinger udgør en anden hoveddel med arkæologiske genstande.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://glyptoteket.com/whats-on/experiences-children",
+          "checkedOn": "2026-12-07",
+          "detail": "Glypto Games er museets eget faste aktivitetstilbud for børn og familier."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://glyptoteket.com/visit/opening-hours",
+        "detail": "Besøgsadresse: Dantes Plads 7, 1556 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://glyptoteket.com/exhibitions/permanent-exhibitions",
+          "detail": "Faste sale viser dansk kunst fra 1780 og fransk kunst fra 1870, herunder maleri.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://glyptoteket.com/exhibitions/permanent-exhibitions/egyptian-collection",
+          "detail": "De faste antiksamlinger udgør en anden hoveddel med arkæologiske genstande.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Ny Carlsberg Glyptotek",
+        "Glyptoteket"
+      ],
+      "osmAliases": [
+        {
+          "id": "relation/1322262",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/relation/1322262",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "history": "Antikken.",
+        "activity": "Glypto Games for børn og familier."
+      }
+    },
+    {
+      "placeId": "4fc92aef-de23-4612-848d-fd8afb957a68",
+      "source": "official",
+      "sourceId": "https://kunsthalcharlottenborg.dk/en/visit/",
+      "kind": "museum",
+      "name": "Kunsthal Charlottenborg",
+      "latitude": 55.680077,
+      "longitude": 12.588407,
+      "address": {
+        "street": "Nyhavn",
+        "houseNumber": "2",
+        "postcode": "1051",
+        "city": "København K"
+      },
+      "description": "Kunsthallen ved Nyhavn viser skiftende samtidskunst. Besøget afhænger af udstillingsprogrammet og kan omfatte både danske og internationale kunstnere.",
+      "website": "https://kunsthalcharlottenborg.dk/en/visit/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340535042",
+        "detail": "OSM-adressepunkt for Nyhavn 2. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://kunsthalcharlottenborg.dk/en/visit/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://kunsthalcharlottenborg.dk/da/information/om-os/",
+          "detail": "Kunsthallen angiver samtidskunst som sit hovedformål.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://kunsthalcharlottenborg.dk/en/visit/",
+        "detail": "Besøgsadresse: Nyhavn 2, 1051 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://kunsthalcharlottenborg.dk/da/information/om-os/",
+          "detail": "Kunsthallen angiver samtidskunst som sit hovedformål.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Charlottenborg Kunsthal"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/14184483129",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/14184483129",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "placeId": "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+      "source": "official",
+      "sourceId": "https://cphmuseum.kk.dk/en/visit-us/practical-info",
+      "kind": "museum",
+      "name": "Københavns Museum",
+      "latitude": 55.674265,
+      "longitude": 12.572614,
+      "address": {
+        "street": "Stormgade",
+        "houseNumber": "18",
+        "postcode": "1555",
+        "city": "København V"
+      },
+      "description": "Museet følger Københavns udvikling gennem arkæologiske fund og fortællinger om byen. En særskilt udstilling viser mekanikken i Jens Olsens Verdensur.",
+      "website": "https://cphmuseum.kk.dk/en/visit-us/practical-info",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340550771",
+        "detail": "OSM-adressepunkt for Stormgade 18. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://cphmuseum.kk.dk/en/visit-us/practical-info",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "offered"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/om-museet/udstillinger/samtidskunst-paa-koebenhavns-museum",
+          "checkedOn": "2026-12-07",
+          "detail": "Bestilte samtidskunstværker indgår i den permanente udstilling."
+        },
+        "history": {
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/en/visit-us/current-exhibitions/the-permanent-exhibition",
+          "detail": "Den faste udstilling følger Københavns by- og arkæologihistorie.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/besoeg-os/aktuelle-udstillinger/arkaeologisk-vaerksted?language=da",
+          "checkedOn": "2026-12-07",
+          "detail": "Besøgende kan vaske knogler og sortere fund i Arkæologisk Værksted på udvalgte åbningsdage."
+        },
+        "science": {
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/en/visit-us/current-exhibitions/jens-olsens-world-clock",
+          "detail": "En særskilt museumsopstilling formidler mekanikken i Jens Olsens Verdensur.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://cphmuseum.kk.dk/en/visit-us/practical-info",
+        "detail": "Besøgsadresse: Stormgade 18, 1555 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/en/visit-us/current-exhibitions/the-permanent-exhibition",
+          "detail": "Den faste udstilling følger Københavns by- og arkæologihistorie.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://cphmuseum.kk.dk/en/visit-us/current-exhibitions/jens-olsens-world-clock",
+          "detail": "En særskilt museumsopstilling formidler mekanikken i Jens Olsens Verdensur.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Museum of Copenhagen"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/148223101",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/148223101",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Arkæologisk Værksted for besøgende på udvalgte åbningsdage.",
+        "history": "Den faste udstilling følger Københavns by- og arkæologihistorie."
+      }
+    },
+    {
+      "placeId": "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+      "source": "osm",
+      "sourceId": "node/894315602",
+      "kind": "museum",
+      "name": "Medicinsk Museion",
+      "latitude": 55.6859579,
+      "longitude": 12.5918956,
+      "description": "Museet viser, hvordan læger og forskere har undersøgt menneskekroppen. Udstillingen Det indsamlede menneske bruger historiske samlinger til at fortælle om medicinsk forskning.",
+      "website": "https://www.museion.ku.dk/besoeg/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/894315602",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.museion.ku.dk/besoeg/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "offered",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://www.museion.ku.dk/det-indsamlede-menneske/",
+          "detail": "Den faste udstilling følger de historiske samlinger og ændringer i lægevidenskab gennem tiden.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.museion.ku.dk/boern-og-familier/",
+          "checkedOn": "2026-12-07",
+          "detail": "Familier får materiale i receptionen til selvstændig skattejagt."
+        },
+        "science": {
+          "type": "official",
+          "url": "https://www.museion.ku.dk/det-indsamlede-menneske/",
+          "detail": "Den faste udstilling dokumenterer kroppen som emne i lægevidenskabelig forskning.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Bredgade",
+        "houseNumber": "62",
+        "postcode": "1260",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.museion.ku.dk/besoeg/",
+        "detail": "Besøgsadresse: Bredgade 62, 1260 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.museion.ku.dk/det-indsamlede-menneske/",
+          "detail": "Den faste udstilling dokumenterer kroppen som emne i lægevidenskabelig forskning.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Medicinsk Museion"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Medicinhistorie.",
+        "activity": "Familier kan få materiale til selvstændig skattejagt i receptionen."
+      }
+    },
+    {
+      "placeId": "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+      "source": "official",
+      "sourceId": "https://moicopenhagen.com/en/contact-us",
+      "kind": "museum",
+      "name": "Museum of Illusions, København",
+      "latitude": 55.677159,
+      "longitude": 12.570636,
+      "address": {
+        "street": "Frederiksberggade",
+        "houseNumber": "24",
+        "postcode": "1459",
+        "city": "København K"
+      },
+      "description": "Museet viser optiske illusioner i rum og installationer. Gæsterne kan bevæge sig rundt og afprøve, hvordan det sete ændrer sig med deres perspektiv.",
+      "website": "https://moicopenhagen.com/en/contact-us",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340505762",
+        "detail": "OSM-adressepunkt for Frederiksberggade 24. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://moicopenhagen.com/en/contact-us",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "primary",
+        "science": "offered"
+      },
+      "evidence": {
+        "interactive": {
+          "type": "official",
+          "url": "https://moicopenhagen.com/en/home/",
+          "detail": "Operatøren beskriver optiske rum og installationer, hvor gæstens egen deltagelse er central.",
+          "checkedOn": "2026-11-26"
+        },
+        "science": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://moicopenhagen.com/en/school-visits/",
+          "checkedOn": "2026-12-07",
+          "detail": "Museets optiske installationer formidler lys, perspektiv og refleksion som et gennemgående naturvidenskabeligt tema."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://moicopenhagen.com/en/contact-us",
+        "detail": "Besøgsadresse: Frederiksberggade 24, 1459 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://moicopenhagen.com/en/home/",
+          "detail": "Operatøren beskriver optiske rum og installationer, hvor gæstens egen deltagelse er central.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Museum of Illusions Copenhagen",
+        "Museum of Illusions"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/9090526686",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/9090526686",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Operatøren beskriver optiske rum og installationer, hvor gæstens egen deltagelse er central."
+      }
+    },
+    {
+      "placeId": "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+      "source": "official",
+      "sourceId": "https://nationalmuseet.dk/en/page/for-kids",
+      "kind": "museum",
+      "name": "Nationalmuseet, Prinsens Palæ",
+      "latitude": 55.674495,
+      "longitude": 12.574687,
+      "address": {
+        "street": "Ny Vestergade",
+        "houseNumber": "10",
+        "postcode": "1471",
+        "city": "København K"
+      },
+      "description": "De faste udstillinger i Prinsens Palæ følger Danmark fra forhistorien til nyere tid. I Danmarkshistorier kan besøgende prøve historiske dragter.",
+      "website": "https://nationalmuseet.dk/en/page/for-kids",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340535427",
+        "detail": "OSM-adressepunkt for Ny Vestergade 10. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://nationalmuseet.dk/en/page/for-kids",
+        "detail": "Museet angiver adresse, åbningstider og billetadgang til Prinsens Palæ.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://nationalmuseet.dk/udstillinger",
+          "detail": "Faste udstillinger viser dansk forhistorie og nyere Danmarkshistorie.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://nationalmuseet.dk/en/page/for-kids",
+          "detail": "Museets familieguide beskriver udklædning i Danmarkshistorier 1660–2000. Børnenes Museum er under renovering.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://nationalmuseet.dk/en/page/for-kids",
+        "detail": "Besøgsadresse: Ny Vestergade 10, 1471 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://nationalmuseet.dk/udstillinger",
+          "detail": "Faste udstillinger viser dansk forhistorie og nyere Danmarkshistorie.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://nationalmuseet.dk/en/page/for-kids",
+          "detail": "Museets familieguide beskriver udklædning i Danmarkshistorier 1660–2000. Børnenes Museum er under renovering.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Nationalmuseet",
+        "National Museum of Denmark"
+      ],
+      "osmAliases": [
+        {
+          "id": "relation/1989714",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/relation/1989714",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "history": "Danmarkshistorier 1660–2000.",
+        "activity": "Udklædning i Danmarkshistorier. Børnenes Museum er ifølge katalognoterne lukket til sommer 2027. Tjek den valgte aktivitet."
+      }
+    },
+    {
+      "placeId": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+      "source": "official",
+      "sourceId": "https://nikolajkunsthal.kk.dk/en/visit/plan-your-visit?language=en",
+      "kind": "museum",
+      "name": "Nikolaj Kunsthal",
+      "latitude": 55.678791,
+      "longitude": 12.581474,
+      "address": {
+        "street": "Nikolaj Plads",
+        "houseNumber": "10",
+        "postcode": "1067",
+        "city": "København K"
+      },
+      "description": "Nikolaj Kunsthal viser skiftende udstillinger med samtidskunst. I kunsthallens værksted kan gæster selv arbejde kreativt.",
+      "website": "https://nikolajkunsthal.kk.dk/en/visit/plan-your-visit?language=en",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/736978110",
+        "detail": "OSM-adressepunkt for Nikolaj Plads 10. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://nikolajkunsthal.kk.dk/en/visit/plan-your-visit?language=en",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://nikolajkunsthal.kk.dk/en",
+          "detail": "Det officielle udstillingsprogram dokumenterer et samtidskunstfokus.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "type": "official",
+          "url": "https://nikolajkunsthal.kk.dk/en/visit/art-workshop",
+          "detail": "Kunsthallen tilbyder et særskilt kreativt værksted for besøgende.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://nikolajkunsthal.kk.dk/en/visit/plan-your-visit?language=en",
+        "detail": "Besøgsadresse: Nikolaj Plads 10, 1067 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://nikolajkunsthal.kk.dk/en",
+          "detail": "Det officielle udstillingsprogram dokumenterer et samtidskunstfokus.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://nikolajkunsthal.kk.dk/en/visit/art-workshop",
+          "detail": "Kunsthallen tilbyder et særskilt kreativt værksted for besøgende.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Nikolaj Contemporary Art Center"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/25822596",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/25822596",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Kreativt værksted knyttet til udstillingsperioderne."
+      }
+    },
+    {
+      "placeId": "52a5649e-3608-496d-9062-2019895f6204",
+      "source": "osm",
+      "sourceId": "node/4331285861",
+      "kind": "museum",
+      "name": "Nordatlantens Brygge",
+      "latitude": 55.6775993,
+      "longitude": 12.5966749,
+      "description": "Kulturhuset viser skiftende udstillinger med samtidskunst fra Nordatlanten. Programmet præsenterer blandt andet kunst fra Grønland, Færøerne og Island.",
+      "website": "https://www.nordatlantens.dk/da/om-os/kontakt/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4331285861",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.nordatlantens.dk/da/om-os/kontakt/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "offered",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://www.nordatlantens.dk/da/om-os/information/kunstmuseer-i-k%C3%B8benhavn/",
+          "detail": "Det tilbagevendende udstillingsprogram viser nordatlantisk samtidskunst.",
+          "checkedOn": "2026-11-26"
+        },
+        "history": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.nordatlantens.dk/da/omvisninger/",
+          "checkedOn": "2026-12-07",
+          "detail": "Det faste omvisningstilbud formidler specifikt pakhusets og områdets historie. Tilbuddet gælder omvisning."
+        }
+      },
+      "address": {
+        "street": "Strandgade",
+        "houseNumber": "91",
+        "postcode": "1401",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.nordatlantens.dk/da/om-os/kontakt/",
+        "detail": "Besøgsadresse: Strandgade 91, 1401 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.nordatlantens.dk/da/om-os/information/kunstmuseer-i-k%C3%B8benhavn/",
+          "detail": "Det tilbagevendende udstillingsprogram viser nordatlantisk samtidskunst.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Nordatlantens Brygge"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Pakhusets og områdets historie formidles ved bestilt omvisning."
+      }
+    },
+    {
+      "placeId": "81530ef4-5db6-4224-a6f4-21bdecf85c32",
+      "source": "osm",
+      "sourceId": "node/496564342",
+      "kind": "museum",
+      "name": "Nyboders Mindestuer",
+      "latitude": 55.6873712,
+      "longitude": 12.5880529,
+      "description": "Mindestuerne fortæller om bolig og dagligliv i det historiske Nyboder. Et besøg foregår i et af kvarterets gamle beboelseshuse.",
+      "website": "https://nybodersmindestuer.dk/kontakt/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/496564342",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://nybodersmindestuer.dk/kontakt/",
+        "detail": "Museumsstuen angiver begrænset besøgstid søndag.",
+        "checkedOn": "2026-11-26",
+        "status": "limited"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://nybodersmindestuer.dk/mindestuerne/",
+          "detail": "Den offentlige mindestue viser boliger og hverdagsliv i historiske Nyboder.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Sankt Pauls Gade",
+        "houseNumber": "24",
+        "postcode": "1313",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://nybodersmindestuer.dk/kontakt/",
+        "detail": "Besøgsadresse: Sankt Pauls Gade 24, 1313 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://nybodersmindestuer.dk/mindestuerne/",
+          "detail": "Den offentlige mindestue viser boliger og hverdagsliv i historiske Nyboder.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "vetted_secondary",
+          "url": "https://www.visitdenmark.dk/danmark/explore/nyboder-gdk410757",
+          "detail": "Guiden identificerer bygningen som et gammelt beboelseshus i Nyboder.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Nyboder Mindestuer"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Hverdagsliv og bolig i Nyboder, herunder et rekonstrueret hjem fra 1880’erne."
+      }
+    },
+    {
+      "placeId": "118c4b21-b549-4529-8052-48041916d985",
+      "source": "osm",
+      "sourceId": "node/2473702013",
+      "kind": "museum",
+      "name": "O–Overgaden",
+      "latitude": 55.6724683,
+      "longitude": 12.5901952,
+      "description": "Kunsthallen på Christianshavn viser skiftende samtidskunstudstillinger. Besøget tager udgangspunkt i det aktuelle udstillingsprogram.",
+      "website": "https://overgaden.org/en/visit-contact",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/2473702013",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://overgaden.org/en/visit-contact",
+        "detail": "Kunsthallen angiver besøgstider i udstillingsperioder.",
+        "checkedOn": "2026-11-26",
+        "status": "limited"
+      },
+      "features": {
+        "art_modern": "primary",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "type": "official",
+          "url": "https://www.overgaden.org/da/exhibitions",
+          "detail": "Det løbende udstillingsprogram dokumenterer skiftende samtidskunst.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Overgaden neden Vandet",
+        "houseNumber": "17",
+        "postcode": "1414",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://overgaden.org/en/visit-contact",
+        "detail": "Besøgsadresse: Overgaden neden Vandet 17, 1414 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.overgaden.org/da/exhibitions",
+          "detail": "Det løbende udstillingsprogram dokumenterer skiftende samtidskunst.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Overgaden",
+        "O Overgaden"
+      ],
+      "osmAliases": []
+    },
+    {
+      "placeId": "a64e0c74-54a3-4121-aa1d-485a1d74c893",
+      "source": "official",
+      "sourceId": "https://museumordrupgaard.dk/praktisk-information",
+      "kind": "museum",
+      "name": "Ordrupgaard",
+      "latitude": 55.766836,
+      "longitude": 12.5625,
+      "address": {
+        "street": "Vilvordevej",
+        "houseNumber": "110",
+        "postcode": "2920",
+        "city": "Charlottenlund"
+      },
+      "description": "Museet viser fransk impressionisme og dansk guldalderkunst. De to malerisamlinger kan ses i museets faste udstillinger.",
+      "website": "https://museumordrupgaard.dk/praktisk-information",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340632398",
+        "detail": "OSM-adressepunkt for Vilvordevej 110. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://museumordrupgaard.dk/praktisk-information",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/udstillinger/kunstparken",
+          "checkedOn": "2026-12-07",
+          "detail": "Kunstparken har et særskilt tilgængeligt afsnit med værker af samtidskunstnere."
+        },
+        "art_classical": {
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/faste-udstillinger",
+          "detail": "Den permanente samling omfatter fransk impressionisme og dansk guldalderkunst.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/udstillinger/kunstparken",
+          "checkedOn": "2026-12-07",
+          "detail": "Parkens værker er udviklet til fysisk deltagelse, herunder leg og klatring."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://museumordrupgaard.dk/praktisk-information",
+        "detail": "Besøgsadresse: Vilvordevej 110, 2920 Charlottenlund.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://museumordrupgaard.dk/faste-udstillinger",
+          "detail": "Den permanente samling omfatter fransk impressionisme og dansk guldalderkunst.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Ordrupgaard"
+      ],
+      "osmAliases": [
+        {
+          "id": "node/9084499172",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/node/9084499172",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Fysisk deltagelse, leg og klatring ved værker i Kunstparken."
+      }
+    },
+    {
+      "placeId": "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d",
+      "source": "official",
+      "sourceId": "https://www.planetarium.dk/en/information-and-pricing",
+      "kind": "museum",
+      "name": "Planetarium",
+      "latitude": 55.674495,
+      "longitude": 12.558358,
+      "address": {
+        "street": "Gammel Kongevej",
+        "houseNumber": "10",
+        "postcode": "1610",
+        "city": "København V"
+      },
+      "description": "Planetariums udstillinger handler om astronomi, rummet og rumteknologi. Besøget kan kombineres med en film i kuppelsalen.",
+      "website": "https://www.planetarium.dk/en/information-and-pricing",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/340507860",
+        "detail": "OSM-adressepunkt for Gammel Kongevej 10. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.planetarium.dk/en/information-and-pricing",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "primary"
+      },
+      "evidence": {
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.planetarium.dk/aktiviteter",
+          "checkedOn": "2026-12-07",
+          "detail": "Tilbagevendende værksteder for besøgende i weekender og ferier."
+        },
+        "science": {
+          "type": "official",
+          "url": "https://www.planetarium.dk/udstillinger",
+          "detail": "De officielle udstillinger formidler rum, astronomi og rumteknologi.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.planetarium.dk/en/information-and-pricing",
+        "detail": "Besøgsadresse: Gammel Kongevej 10, 1610 København V.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://www.planetarium.dk/udstillinger",
+          "detail": "De officielle udstillinger formidler rum, astronomi og rumteknologi.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://www.planetarium.dk/en/information-and-pricing",
+          "detail": "Besøgssiden beskriver filmforestillinger i kuppelsalen og adgang til udstillingerne.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Tycho Brahe Planetarium"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/25571340",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/25571340",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Familieværksteder i weekender og ferier."
+      }
+    },
+    {
+      "placeId": "518c80e0-a627-4230-baa7-012d3334da25",
+      "source": "osm",
+      "sourceId": "node/1517820296",
+      "kind": "museum",
+      "name": "Politimuseet",
+      "latitude": 55.6900307,
+      "longitude": 12.5608467,
+      "description": "De faste udstillinger følger dansk politihistorie og politiets arbejdsområder. Man møder blandt andet kriminalsager og genstande fra politiets arbejde.",
+      "website": "https://politi.dk/politimuseet/besoeg/praktisk-information",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/1517820296",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://politi.dk/politimuseet/besoeg/praktisk-information",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://politi.dk/politimuseet/besoeg/faste-udstillinger",
+          "detail": "De faste udstillinger dokumenterer dansk politihistorie og politiets arbejdsområder.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Fælledvej",
+        "houseNumber": "20",
+        "postcode": "2200",
+        "city": "København N"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://politi.dk/politimuseet/besoeg/praktisk-information",
+        "detail": "Besøgsadresse: Fælledvej 20, 2200 København N.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://politi.dk/politimuseet/besoeg/faste-udstillinger",
+          "detail": "De faste udstillinger dokumenterer dansk politihistorie og politiets arbejdsområder.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "Politimuseet"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Politi- og kriminalhistorie.",
+        "activity": "Skoleforløb og afsluttede ferieaktiviteter er ikke en del af almindelig adgang."
+      }
+    },
+    {
+      "placeId": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+      "source": "osm",
+      "sourceId": "node/3867388207",
+      "kind": "museum",
+      "name": "Rosenborg Slot",
+      "latitude": 55.6857558,
+      "longitude": 12.5773221,
+      "description": "På renæssanceslottet kan man se historiske genstande fra det danske kongehus. Skatkammeret udstiller de danske kronjuveler.",
+      "website": "https://denkongeligesamling.dk/rosenborg-slot/planlaeg-dit-besoeg/aabningstider-og-billetpriser/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/3867388207",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://denkongeligesamling.dk/rosenborg-slot/planlaeg-dit-besoeg/aabningstider-og-billetpriser/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "offered",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_classical": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://augustinusfonden.dk/da/nyheder/aabning-af-christian-d-4s-vinterstue-p-rosenborg-slot",
+          "checkedOn": "2026-12-07",
+          "detail": "Den genåbnede Vinterstue fra 1600-tallet har 75 panelmalerier tilgængelige i det historiske rum."
+        },
+        "history": {
+          "type": "official",
+          "url": "https://denkongeligesamling.dk/rosenborg-slot/slottets-historie/kronjuvelerne/",
+          "detail": "Den officielle samling dokumenterer kongehusets historiske smykker og kronjuveler.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Øster Voldgade",
+        "houseNumber": "4A",
+        "postcode": "1350",
+        "city": "København K"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://denkongeligesamling.dk/rosenborg-slot/planlaeg-dit-besoeg/",
+        "detail": "Besøgsadresse: Øster Voldgade 4A, 1350 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://denkongeligesamling.dk/rosenborg-slot/slottets-historie/kronjuvelerne/",
+          "detail": "Den officielle samling dokumenterer kongehusets historiske smykker og kronjuveler.",
+          "checkedOn": "2026-11-26"
+        },
+        {
+          "type": "official",
+          "url": "https://denkongeligesamling.dk/rosenborg-slot/planlaeg-dit-besoeg/",
+          "detail": "Operatøren beskriver renæssanceslottet.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "importNames": [
+        "Kongernes Samling Rosenborg",
+        "Rosenborg"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Historiske panelmalerier fra 1600-tallet i Vinterstuen.",
+        "activity": "Kroneværkstedet er et undervisningsforløb."
+      }
+    },
+    {
+      "placeId": "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+      "source": "official",
+      "sourceId": "https://www.smk.dk/en/",
+      "kind": "museum",
+      "name": "SMK, Statens Museum for Kunst",
+      "latitude": 55.688522,
+      "longitude": 12.578394,
+      "address": {
+        "street": "Sølvgade",
+        "houseNumber": "48–50",
+        "postcode": "1307",
+        "city": "København K"
+      },
+      "description": "Nationalgalleriet viser dansk og international kunst. En af samlingsudstillingerne dækker europæisk kunst fra 1300 til 1800.",
+      "website": "https://www.smk.dk/en/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/7263191896",
+        "detail": "OSM-adressepunkt for Sølvgade 48. Punktet matcher besøgsadressen.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://www.smk.dk/en/",
+        "detail": "SMK angiver hovedmuseets adresse i København og åbningstider.",
+        "checkedOn": "2026-11-26",
+        "status": "public"
+      },
+      "features": {
+        "art_modern": "offered",
+        "art_classical": "primary",
+        "history": "unknown",
+        "interactive": "offered",
+        "science": "unknown"
+      },
+      "evidence": {
+        "art_modern": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "official",
+          "url": "https://www.smk.dk/en/exhibition/danish-and-international-art-after-1900/",
+          "checkedOn": "2026-12-07",
+          "detail": "Fast samlingsudstilling om kunst efter 1900 omfatter eksplicit samtidskunst."
+        },
+        "art_classical": {
+          "type": "vetted_secondary",
+          "url": "https://artmatter.dk/artguide/calendar/europaeisk-kunst-1300-1800-2",
+          "detail": "Samlingsudstillingen om europæisk kunst 1300–1800 viser en væsentlig del af de ældre malerier.",
+          "checkedOn": "2026-11-26"
+        },
+        "interactive": {
+          "from": "unknown",
+          "to": "offered",
+          "type": "vetted_secondary",
+          "url": "https://www.visitcopenhagen.dk/koebenhavn/planlaeg-din-tur/boernenes-vaerksted-paa-smk-gdk1107111",
+          "checkedOn": "2026-12-07",
+          "detail": "Børnenes Værksted lader familier skabe kunst i weekenderne."
+        }
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://www.smk.dk/en/",
+        "detail": "Besøgsadresse: Sølvgade 48–50, 1307 København K.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "vetted_secondary",
+          "url": "https://artmatter.dk/artguide/calendar/europaeisk-kunst-1300-1800-2",
+          "detail": "Samlingsudstillingen om europæisk kunst 1300–1800 viser en væsentlig del af de ældre malerier.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "SMK",
+        "Statens Museum for Kunst",
+        "SMK - Statens Museum for Kunst"
+      ],
+      "osmAliases": [
+        {
+          "id": "way/25451395",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/way/25451395",
+          "detail": "Navngivet stedobjekt kontrolleret mod operatørens filial og det nærliggende adressepunkt.",
+          "checkedOn": "2026-11-28"
+        }
+      ],
+      "visitDetails": {
+        "activity": "Børnenes Værksted for familier i weekender."
+      }
+    },
+    {
+      "placeId": "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+      "source": "osm",
+      "sourceId": "node/4489564921",
+      "kind": "museum",
+      "name": "VILLUM Window Collection",
+      "latitude": 55.741063,
+      "longitude": 12.480218,
+      "description": "Museet følger vinduets udvikling gennem tiden. Udstillingen viser, hvordan materialer, glas og forskellige måder at åbne vinduer på har ændret sig.",
+      "website": "https://villumwindowcollection.com/kontakt/",
+      "contractVersion": "mvp-features-v2",
+      "location": {
+        "type": "osm",
+        "url": "https://www.openstreetmap.org/node/4489564921",
+        "detail": "Eksisterende OSM-stedpunkt genbrugt fra den importerede katalogrække.",
+        "checkedOn": "2026-11-26"
+      },
+      "access": {
+        "type": "official",
+        "url": "https://villumwindowcollection.com/kontakt/",
+        "detail": "Stedets besøgsside dokumenterer offentlig adgang til den angivne adresse.",
+        "checkedOn": "2026-11-26",
+        "status": "limited"
+      },
+      "features": {
+        "art_modern": "unknown",
+        "art_classical": "unknown",
+        "history": "primary",
+        "interactive": "unknown",
+        "science": "offered"
+      },
+      "evidence": {
+        "history": {
+          "type": "official",
+          "url": "https://en.villumwindowcollection.com/exhibitions/the-history-of-the-window/",
+          "detail": "Den faste udstilling er defineret som vinduets historie.",
+          "checkedOn": "2026-11-26"
+        },
+        "science": {
+          "type": "official",
+          "url": "https://en.villumwindowcollection.com/exhibitions/the-history-of-the-window/",
+          "detail": "Den faste udstilling har afsnit om vinduets materialer, mekanik og teknologi.",
+          "checkedOn": "2026-11-26"
+        }
+      },
+      "address": {
+        "street": "Maskinvej",
+        "houseNumber": "4",
+        "postcode": "2860",
+        "city": "Søborg"
+      },
+      "addressEvidence": {
+        "type": "official",
+        "url": "https://villumwindowcollection.com/kontakt/",
+        "detail": "Besøgsadresse: Maskinvej 4, 2860 Søborg.",
+        "checkedOn": "2026-11-28"
+      },
+      "descriptionEvidence": [
+        {
+          "type": "official",
+          "url": "https://en.villumwindowcollection.com/exhibitions/the-history-of-the-window/",
+          "detail": "Den faste udstilling har afsnit om vinduets materialer, mekanik og teknologi.",
+          "checkedOn": "2026-11-26"
+        }
+      ],
+      "importNames": [
+        "VILLUM Window Collection"
+      ],
+      "osmAliases": [],
+      "visitDetails": {
+        "history": "Vinduets historie, materialer og mekanismer."
+      }
+    }
+  ]
+}

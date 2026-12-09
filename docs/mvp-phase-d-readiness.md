@@ -140,7 +140,7 @@ Her er to komplette eksempler fra den isolerede kopi med udskiftede testdeltager
 
 ## Åbning efter godkendelse
 
-1. Kør `npm.cmd run db:migrate` og `npm.cmd run mvp-pilot:prepare` fra `services/api`. Begge kan gentages. Bekræft at den aktive katalogversion er `mvp-catalog-v1`, og at MVP-eksporten er tom før første deltager.
+1. Kør `npm.cmd run db:migrate` og `npm.cmd run mvp-pilot:prepare:v1` fra `services/api`. Begge kan gentages. Bekræft at den aktive katalogversion er `mvp-catalog-v1`, og at MVP-eksporten er tom før første deltager.
 2. Afprøv telefonen mod en isoleret testkopi først. Brug computer og telefon på samme betroede Wi-Fi. Angiv computerens LAN-IP i Expo-konfigurationen, og kontroller `/health` fra telefonen.
 3. Efter godkendelse køres disse kommandoer fra `services/api` i en separat PowerShell-terminal.
 

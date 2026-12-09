@@ -7,6 +7,7 @@ import { mvpPlaceView } from './mvp-catalog.js';
 import { readMvpPilot } from './mvp-pilot-data.js';
 import { buildProfile, publicQuizzes, quizAnswers, selectMvpPilotPlaces, TOTAL } from './mvp-pilot-domain.js';
 import { buildProfileV2, MVP_PILOT_V2, quizStepsV2 } from './mvp-pilot-v2.js';
+import { mvpPilotOpen } from './mvp-config.js';
 
 class MvpPilotError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -96,7 +97,7 @@ export function mvpPilotRouter() {
   const router = Router();
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (process.env.MVP_PILOT_OPEN !== '1') return res.status(503).json({ error: { message: 'MVP-piloten er lukket for deltagelse.' } });
+    if (!mvpPilotOpen()) return res.status(503).json({ error: { message: 'MVP-piloten er lukket for deltagelse.' } });
     next();
   });
   const sendState = async (req, res) => res.json(await state(pool, await requireRun(pool, req.userId), req.userId));

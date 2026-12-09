@@ -88,8 +88,6 @@ try {
         Push-Location $apiDirectory
         try {
             Invoke-Checked 'npm.cmd' @('ci')
-            Invoke-Checked 'npm.cmd' @('run','db:migrate')
-            Invoke-Checked 'npm.cmd' @('run','mvp-pilot:prepare:v2')
         } finally { Pop-Location }
 
         $apiLog = Join-Path ([IO.Path]::GetTempPath()) "explorexp-pilot-v2-$PID.log"
@@ -97,7 +95,7 @@ try {
             WindowStyle = 'Hidden'; PassThru = $true; RedirectStandardOutput = $apiLog; RedirectStandardError = "$apiLog.err" }
         $apiProcess = Start-Process @apiOptions
         $ApiUrl = 'http://{0}:{1}' -f $LanIp, $port
-        $deadline = (Get-Date).AddSeconds(20)
+        $deadline = (Get-Date).AddSeconds(60)
         do {
             $ready = Get-ApiHealth "http://127.0.0.1:$port"
             if (!$ready -and !$apiProcess.HasExited) { Start-Sleep -Milliseconds 250 }

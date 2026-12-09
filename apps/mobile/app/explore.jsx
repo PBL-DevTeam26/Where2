@@ -19,7 +19,7 @@ export default function Explore(){
  const [pilotPlace, setPilotPlace] = useState(null);
  const usingCatalog = source === 'mvp_catalog';
  useFocusEffect(useCallback(()=>{
-  if(process.env.EXPO_PUBLIC_MVP_PILOT !== '1')return;
+  if((process.env.EXPO_PUBLIC_MVP_PILOT ?? '1') !== '1')return;
   let active=true;
   setPilotPlace(null);
   request('/api/v1/mvp-pilot').then(state=>{if(active)setPilotPlace(state.nextPlace ?? null)})

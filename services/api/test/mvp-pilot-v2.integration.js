@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, readFile, readdir, unlink, writeFile, rmdir } from 'node:fs/promises';
+import { mkdtemp, unlink, writeFile, rmdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import 'dotenv/config';
@@ -19,23 +19,18 @@ try {
   await admin.query('CREATE DATABASE ' + target);
   url.pathname = '/' + target;
   process.env.DATABASE_URL = url.href;
-  process.env.MVP_PILOT_OPEN = '1';
-  process.env.MVP_CATALOG_ENABLED = '1';
+  delete process.env.MVP_PILOT_OPEN;
+  delete process.env.MVP_CATALOG_ENABLED;
   const { pool } = await import('../src/db.js');
   const { createApp } = await import('../src/app.js');
   const { transact } = await import('../src/pilot.js');
-  const { prepareMvpPilot, prepareMvpPilotV2, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
+  const { prepareMvpPilot, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
+  const { initializeDatabase } = await import('../src/migrations.js');
   const { MVP_PILOT_V2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
   let server;
   try {
     assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
-    const migrations = new URL('../../../database/migrations/', import.meta.url);
-    for (const file of (await readdir(migrations)).filter(file => file.endsWith('.sql')).sort()) {
-      await pool.query(await readFile(new URL(file, migrations), 'utf8'));
-    }
-    const migration = new URL('006_mvp_pilot_v2.sql', migrations);
-    await pool.query(await readFile(migration, 'utf8'));
-    const first = await transact(prepareMvpPilotV2);
+    const first = await transact(initializeDatabase);
     const seeded = await pool.query('SELECT count(*)::int AS places FROM places');
     assert.equal(seeded.rows[0].places, 50);
     await transact(async db => {
@@ -63,7 +58,7 @@ try {
     const previous = await consent(v1User, 'mvp-pilot-v1');
     assert.equal(previous.quizzes.length, 4);
 
-    const second = await transact(prepareMvpPilotV2);
+    const second = await transact(initializeDatabase);
     assert.deepEqual([first.catalogInserted, first.inserted, second.catalogInserted, second.inserted], [true, true, false, false]);
     const catalogs = await pool.query('SELECT version,count(*)::int AS places FROM pilot_places GROUP BY version ORDER BY version');
     assert.deepEqual(catalogs.rows, [{version:'mvp-catalog-v1',places:50}, {version:'mvp-catalog-v2',places:50}]);
@@ -74,6 +69,9 @@ try {
 
     const user = await newUser();
     assert.equal((await request(pilot, user)).version, MVP_PILOT_V2);
+    const places = await request('/places', user);
+    assert.equal(places.length, 50);
+    assert.ok(places.every(place => place.contractVersion === 'mvp-features-v2'));
     const enrolled = await Promise.all([consent(user, MVP_PILOT_V2), consent(user, MVP_PILOT_V2)]);
     let state = enrolled[0];
     assert.deepEqual(state, enrolled[1]);

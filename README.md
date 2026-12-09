@@ -2,6 +2,8 @@
 
 ## Start Pilot V2 i Expo Go
 
+Pilot V2 er standard for nye forløb. API’et klargør selv V2 ved opstart. Deltagere med et eksisterende V1-forløb kan genoptage det.
+
 På Windows med Node.js 22.13+ og Docker Desktop: Start Docker Desktop, åbn PowerShell i projektmappen, og kør:
 
 ```powershell
@@ -17,6 +19,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start-pilot-v2.ps1 -ApiUrl
 ```
 
 Ved forbindelsesfejl kan du teste den viste API-adresse med `/health` i telefonens browser. Du kan vælge computerens Wi-Fi-adresse eksplicit med `-LanIp` efter den lokale startkommando.
+
+Sæt `MVP_PILOT_OPEN=0` i API’ets `.env` og genstart API’et direkte for at lukke for besvarelser.
 
 <details>
 <summary>Tidligere M1-opstart, ML-baseline og projektinfo</summary>
@@ -48,6 +52,8 @@ npm.cmd ci
 npm.cmd run db:migrate
 npm.cmd run db:seed
 npm.cmd test
+$env:MVP_CATALOG_ENABLED = '0'
+$env:MVP_PILOT_OPEN = '0'
 npm.cmd run dev
 ```
 
@@ -66,6 +72,7 @@ Edit `.env`: replace `192.168.1.100` with your PC's actual local IPv4 address (`
 
 ```powershell
 npm.cmd ci
+$env:EXPO_PUBLIC_MVP_PILOT = '0'
 npm.cmd run start -- --clear
 ```
 

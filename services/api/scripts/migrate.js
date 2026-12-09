@@ -1,10 +1,10 @@
-import { readFile, readdir } from 'node:fs/promises';
 import { pool } from '../src/db.js';
-const directory = new URL('../../../database/migrations/', import.meta.url);
+import { migrate } from '../src/migrations.js';
+import { transact } from '../src/pilot.js';
+
 try {
- for (const name of (await readdir(directory)).filter(name=>/^\d+.*\.sql$/.test(name)).sort()) {
-  await pool.query(await readFile(new URL(name, directory), 'utf8'));
-  console.log(`Migration ${name} applied.`);
- }
+  await transact(migrate);
+  console.log('Database migrations applied.');
+} finally {
+  await pool.end();
 }
-finally { await pool.end(); }

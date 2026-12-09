@@ -20,6 +20,7 @@
     "catalog:activate": "node scripts/mvp-catalog.js activate",
     "catalog:test:copy": "node test/mvp-copy.integration.js",
     "mvp-pilot:prepare": "node scripts/prepare-mvp-pilot.js",
+    "mvp-pilot:prepare:v1": "node scripts/prepare-mvp-pilot.js --v1",
     "mvp-pilot:prepare:v2": "node scripts/prepare-mvp-pilot.js --v2",
     "mvp-pilot:test:copy": "node test/mvp-pilot.integration.js",
     "ml:export": "node scripts/export-feedback.js",

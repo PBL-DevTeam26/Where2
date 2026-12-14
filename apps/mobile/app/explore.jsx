@@ -11,13 +11,19 @@ import {PlaceCard} from '../src/PlaceCard';
 import {Action,ErrorText,useTheme} from '../src/ui';
 export default function Explore(){
  const {s,colors,mode}=useTheme();
- const [survey,setSurvey]=useState([]),[items,setItems]=useState([]),[source,setSource]=useState(''),[error,setError]=useState(''),[note,setNote]=useState('');
+ const [survey,setSurvey]=useState([]),[recommendations,setRecommendations]=useState(null),[error,setError]=useState(''),[note,setNote]=useState('');
  const [expandedIds, setExpandedIds] = useState(() => new Set());
  const [ratedIds, setRatedIds] = useState(() => new Set());
  const [pinnedId, setPinnedId] = useState(null);
  const [expandedSurveyId, setExpandedSurveyId] = useState(null);
  const [pilotPlace, setPilotPlace] = useState(null);
- const usingCatalog = source === 'mvp_catalog';
+ const items = recommendations?.items ?? [];
+ const source = recommendations?.source;
+ const usingCatalog = Boolean(recommendations?.catalogVersion);
+ const profileStatus = recommendations?.profileStatus;
+ const rankingLabel = source === 'trained_model' ? 'Personlige anbefalinger · rangering med ML' :
+   source === 'preference_match' ? 'Personlige anbefalinger · regelbaseret reserve' :
+   usingCatalog ? 'MVP-katalog' : source === 'baseline' ? 'Regelbaserede anbefalinger' : '';
  useFocusEffect(useCallback(()=>{
   if((process.env.EXPO_PUBLIC_MVP_PILOT ?? '1') !== '1')return;
   let active=true;
@@ -28,7 +34,17 @@ export default function Explore(){
  },[]));
  useEffect(()=>{setExpandedSurveyId(survey[0]?.id ?? null)},[survey[0]?.id]);
  useEffect(()=>{let active=true;request('/api/v1/survey').then(rows=>{if(active)setSurvey(rows)}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
- useEffect(()=>{let active=true;request('/api/v1/recommendations').then(r=>{if(active){setItems(r.items);setSource(r.source)}}).catch(e=>{if(active)setError(e.message)});return()=>{active=false}},[]);
+ useFocusEffect(useCallback(()=>{
+  let active=true;
+  request('/api/v1/recommendations').then(r=>{
+   if(active){
+    setRecommendations(r);
+    setNearby(previous=>previous && r.catalogVersion
+     ? {...previous,places:findNearbyPlaces(r.items,previous.origin)} : previous);
+   }
+  }).catch(e=>{if(active)setError(e.message)});
+  return()=>{active=false};
+ },[]));
  const feedbackScroll=useRef(null);
 
  const [nearby,setNearby]=useState(null);
@@ -88,7 +104,7 @@ export default function Explore(){
   try {
    const coordinates = await getCurrentCoordinates();
    if (locationRequest.current !== token) return;
-   const places = await request('/api/v1/places');
+   const places = usingCatalog ? items : await request('/api/v1/places');
    if (locationRequest.current !== token) return;
    setNearby({origin:coordinates, places:findNearbyPlaces(places,coordinates)});
    setPinnedId(null);
@@ -148,7 +164,9 @@ export default function Explore(){
   const expanded = expandedIds.has(place.id);
   const summary = nearby
    ? `${formatDistance(place.distanceKm)} fra dig`
-   : place.contractVersion ? 'MVP-katalog' : `Matchscore ${Math.round(place.matchScore * 100)} / 100`;
+   : place.dietaryMatch === 'documented_catalog' ? 'Vegetarisk mulighed dokumenteret i kataloget'
+   : place.contractVersion || source === 'trained_model' ? (place.kind === 'museum' ? 'Museum' : 'Restaurant')
+   : `Matchscore ${Math.round(place.matchScore * 100)} / 100`;
   return (
    <PlaceCard key={place.id} title={place.name} summary={summary}
     expanded={expanded} onToggle={() => setCardExpanded(place.id, !expanded)}>
@@ -165,8 +183,14 @@ export default function Explore(){
  return <View style={s.screen}>
   <View style={{padding:16,gap:6}}>
    <Text style={s.heading}>{nearby ? 'I nærheden' : 'Udforsk København'}</Text>
-   <Text style={s.subtitle}>{nearby ? `Inden for ${NEARBY_RADIUS_KM} km · Afstand i fugleflugt` : usingCatalog ? 'MVP-katalog' : `Rangering: ${source==='trained_model'?'Trænet ML-model':'Regelbaseret baseline (ikke trænet)'}`}</Text>
-   <Action title={locating ? 'Finder steder i nærheden…' : nearby ? 'Vis anbefalinger' : 'Brug min placering'} onPress={toggleNearby} disabled={locating}/>
+   <Text style={s.subtitle}>{nearby ? `Inden for ${NEARBY_RADIUS_KM} km · Afstand i fugleflugt` : rankingLabel}</Text>
+   {!nearby && profileStatus === 'incomplete' &&
+    <Action title="Svar på quizzen for at få personlige anbefalinger" onPress={()=>router.push('/quiz/preferences')}/>}
+   {!nearby && profileStatus === 'no_signals' &&
+    <Text style={s.subtitle}>Dine svar giver ikke grundlag for personlig rangering.</Text>}
+   {recommendations?.vegetarianRequired &&
+    <Text style={s.subtitle}>Kun restauranter med vegetarisk mulighed dokumenteret i kataloget vises. Tjek den aktuelle menu før besøget.</Text>}
+   <Action title={locating ? 'Finder steder i nærheden…' : nearby ? 'Vis anbefalinger' : 'Brug min placering'} onPress={toggleNearby} disabled={locating || !recommendations}/>
    {pilotPlace?<Action title="Fortsæt stedvurdering" onPress={()=>router.push('/mvp-pilot')}/>:null}
    <ErrorText message={locationError}/>
    <ErrorText message={error}/>

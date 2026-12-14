@@ -9,7 +9,7 @@ import { Action, ErrorText, Loading, Page, Panel, useTheme } from './ui';
 const minimumRatingInterval = 450;
 const ratingLabels = ['Slet ikke', 'Lidt', 'Noget', 'Meget', 'Rigtig meget'];
 
-export function PilotFlow({ path, mvp = false }) {
+export function PilotFlow({ path, mvp = false, preferences = false }) {
   const { s, colors } = useTheme();
   const write = (route, method, data) => request(path + route, { method, body: JSON.stringify(data) });
   const [state, setState] = useState(null);
@@ -40,11 +40,11 @@ export function PilotFlow({ path, mvp = false }) {
 
   useEffect(() => { run(() => request(path)); }, []);
 
-  const ordinal = state?.ratingScale === 'ordinal-v2';
+  const ordinal = preferences || state?.ratingScale === 'ordinal-v2';
   let content;
   if (!state) {
     content = busy ? <Loading /> : <Action title="Prøv igen" onPress={() => run(() => request(path))} />;
-  } else if (!state.consented) {
+  } else if (!preferences && !state.consented) {
     content = <Panel>
       <Text style={s.title}>Information og samtykke</Text>
       <Text style={s.subtitle}>{state.consent}</Text>
@@ -73,6 +73,13 @@ export function PilotFlow({ path, mvp = false }) {
           answers: quiz.questions.map(question => ({ questionId: question.id, optionId: choices[question.id] })),
         }))} />
     </>;
+  } else if (preferences) {
+    content = <Panel>
+      <Text style={s.title}>Din præferencequiz er gemt</Text>
+      {state.profileStatus === 'no_signals' &&
+        <Text style={s.subtitle}>Dine svar giver ikke grundlag for personlig rangering. Du kan stadig udforske kataloget.</Text>}
+      <Action title="Udforsk steder" onPress={() => router.replace('/explore')} />
+    </Panel>;
   } else if (!state.nextPlace && state.reflection?.choices.length && !state.reflection.saved) {
     content = <Panel>
       <Text style={s.title}>Vælg et sted, du gav en høj eller lav vurdering</Text>

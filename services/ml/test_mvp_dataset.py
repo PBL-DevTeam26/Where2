@@ -193,3 +193,42 @@ class MvpDatasetTests(unittest.TestCase):
         fit.assert_not_called()
         self.assertTrue(all(fold['status'] == 'undefined_training_class_missing' for fold in report['per_user']))
         self.assertIsNone(report['models']['majority']['roc_auc'])
+
+    def test_primary_report_aligns_oof_predictions_and_excludes_rule_from_classification(self):
+        rows = [dict(row, rating=rating, label=rating) for group, values in enumerate(([1, 4], [2, 5], [3, 5]))
+                for row, rating in zip(self.rows[group * 15:group * 15 + 2], values, strict=True)]
+
+        def fake_models(x_train, y_train, groups, x_test, *, weighted):
+            self.assertFalse(weighted)
+            self.assertEqual(len(set(groups)), 2)
+            self.assertEqual(len(y_train), 4)
+            return {name: {'scores': np.array([0.5, 0.75]), 'importance': np.ones(122),
+                           'inner_user': groups[0]} for name in MVP_MODELS}
+
+        with patch('evaluate.fit_fold_models', side_effect=fake_models), patch('evaluate.version', return_value='test'):
+            report = evaluate_mvp(rows, preference_match=True)
+        self.assertEqual(len(report['out_of_fold']), len(rows))
+        for fold in report['per_user']:
+            self.assertNotIn(fold['user'], fold['training_users'])
+            self.assertIn(fold['models']['mlp']['inner_validation_user'], fold['training_users'])
+            predictions = [row for row in report['out_of_fold'] if row['user'] == fold['user']]
+            self.assertEqual([row['classes']['logistic'] for row in predictions], [0, 1])
+            self.assertTrue(all('preference_match' in row['scores'] and 'preference_match' not in row['classes']
+                                for row in predictions))
+            self.assertNotIn('accuracy', fold['models']['preference_match'])
+        self.assertNotIn('accuracy', report['models']['preference_match'])
+        self.assertEqual(report['per_round']['2']['preference_match']['ranking_observations'], len(rows))
+
+    def test_preference_match_formula(self):
+        from preference_match import preference_match_score
+
+        profile = {'features': {'like': 2, 'dislike': -1, 'other_kind': 2}, 'interest': {'restaurant': 3}}
+        self.assertEqual(preference_match_score(profile, {'like': 'primary', 'dislike': 'primary'},
+                                                'restaurant'), 5 / 6)
+        self.assertEqual(preference_match_score(profile, {'like': 'primary', 'dislike': 'absent'},
+                                                'restaurant'), 7 / 6)
+        self.assertEqual(preference_match_score(profile, {'like': 'offered', 'dislike': 'offered'},
+                                                'restaurant'), 5 / 6)
+        self.assertEqual(preference_match_score(profile, {'like': 'unknown', 'dislike': 'absent'},
+                                                'restaurant'), 0.5)
+        self.assertEqual(preference_match_score(profile, {'missing': 'primary'}, 'museum'), 0.0)

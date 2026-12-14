@@ -34,6 +34,7 @@ function Screens() {
         }}>
           <Stack.Screen name="index" options={{title: `ExploreXP · Person ${person.number}`}}/>
           <Stack.Screen name="quiz/index" options={{title: 'Quizpakker'}}/>
+          <Stack.Screen name="quiz/preferences" options={{title: 'Præferencequiz'}}/>
           <Stack.Screen name="quiz/[id]" options={{title: 'Quiz'}}/>
           <Stack.Screen name="explore" options={{title: 'Udforsk kortet'}}/>
           <Stack.Screen name="profile" options={{title: `Person ${person.number} · Min profil`}}/>

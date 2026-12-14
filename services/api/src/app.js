@@ -5,6 +5,8 @@ import { calculateBaseline, validateQuizAnswers, quizLevel } from './domain.js';
 import { pilotRouter } from './pilot.js';
 import { mvpPilotRouter } from './mvp-pilot.js';
 import { activeMvpPlaces } from './mvp-catalog.js';
+import { mvpPreferenceRouter } from './mvp-preferences.js';
+import { fetchPrediction, rankMvpCatalog } from './mvp-recommendations.js';
 
 const PLACE_FIELDS = `SELECT p.id,p.name,p.kind,p.latitude,p.longitude,p.description,p.raw_tags,
  COALESCE(jsonb_object_agg(pf.feature_code,pf.weight) FILTER (WHERE pf.feature_code IS NOT NULL),'{}'::jsonb) AS features
@@ -43,6 +45,7 @@ export function createApp() {
  });
  app.use('/api/v1/pilot-2', pilotRouter());
  app.use('/api/v1/mvp-pilot', mvpPilotRouter());
+ app.use('/api/v1/preference-profile', mvpPreferenceRouter());
  app.get('/api/v1/quizzes',async(req,res,next)=>{
   try {
    const r=await pool.query(`SELECT q.id,q.title,q.description,q.domain,q.xp_reward AS "xpReward",
@@ -117,8 +120,9 @@ export function createApp() {
  });
  app.get('/api/v1/recommendations',async(req,res,next)=>{
   try{
+   res.set('Cache-Control', 'no-store');
    const catalog=await activeMvpPlaces(pool);
-   if(catalog)return res.json({source:'mvp_catalog',catalogVersion:catalog.version,items:catalog.items});
+   if(catalog)return res.json(await rankMvpCatalog(pool, req.userId, catalog));
    const [pr,pf]=await Promise.all([
      pool.query('SELECT feature_code,score FROM user_preferences WHERE user_id=$1',[req.userId]),
      pool.query(`${PLACE_FIELDS} ORDER BY p.name LIMIT 100`)
@@ -126,20 +130,13 @@ export function createApp() {
    const prefs=Object.fromEntries(pr.rows.map(x=>[x.feature_code,Number(x.score)]));
    let items=pf.rows.map(place=>({...place,matchScore:calculateBaseline(prefs,place.features),feedback:null}));
    let source='baseline';
-   try{
-    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),2000);
-    try{
-     const response=await fetch(`${process.env.ML_URL ?? 'http://localhost:8101'}/predict`,{
-      method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
-      body:JSON.stringify({preferences:prefs,places:items.map(p=>({id:p.id,features:p.features}))})});
-     if(response.ok){const result=await response.json();
-       if(result.scores && result.source==='trained_model'){
-         const scores=new Map(result.scores.map(r=>[r.id,r.score]));
-         items=items.map(p=>({...p,matchScore:scores.has(p.id)?scores.get(p.id):p.matchScore}));source='trained_model';
-       }
+   const result=await fetchPrediction({preferences:prefs,places:items.map(p=>({id:p.id,features:p.features}))});
+   if(Array.isArray(result?.scores) && result.source==='trained_model'){
+     const scores=new Map(result.scores.filter(r=>r && Number.isFinite(r.score)).map(r=>[r.id,r.score]));
+     if(items.length && items.every(p=>scores.has(p.id))){
+       items=items.map(p=>({...p,matchScore:scores.get(p.id)}));source='trained_model';
      }
-    }finally{clearTimeout(timeout)}
-   }catch{} // Unavailable ML service explicitly falls back to baseline.
+   }
    items.sort((a,b)=>b.matchScore-a.matchScore);
    res.json({source,items:items.slice(0,30)});
   }catch(e){next(e)}

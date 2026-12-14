@@ -31,6 +31,7 @@ const skipped = { id: 'skip', label: 'Spring over' };
 const interest = scale(['Slet ikke', 'Lidt', 'Noget', 'Meget', 'Rigtig meget'], 0);
 const preference = scale(['Meget mindre tilbøjelig', 'Lidt mindre tilbøjelig', 'Ingen forskel',
   'Lidt mere tilbøjelig', 'Meget mere tilbøjelig'], -2);
+export const requiresVegetarianMeal = answer => answer === 'no';
 
 export function quizStepsV2(definition, recorded) {
   const steps = [];
@@ -89,7 +90,7 @@ export function buildProfileV2(definition, recorded) {
       } else if (question.id.startsWith('priority_')) {
         profile.priorities[question.id.slice('priority_'.length)] = answer;
       } else if (question.id === 'requires_vegetarian_meal') {
-        if (answer === 'no') profile.vegetarianRequirement = 'required';
+        if (requiresVegetarianMeal(answer)) profile.vegetarianRequirement = 'required';
       } else if (Number.isInteger(option.value)) {
         profile.features[question.id] = option.value;
       }

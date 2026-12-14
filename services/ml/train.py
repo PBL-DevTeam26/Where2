@@ -12,8 +12,10 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.exceptions import ConvergenceWarning
-from evaluate import evaluate_baseline
+from evaluate import evaluate_baseline, evaluate_mvp
 from features import CODES, samples
+from mvp_dataset import MANIFEST_PATH, json_bytes, sha256
+from validate_mvp_export import check_feature_catalogs
 
 ROOT=Path(__file__).resolve().parent
 ARTIFACT=ROOT/'artifacts/model.joblib'
@@ -65,13 +67,55 @@ def train_demo(rows):
     META.write_text(json.dumps(result,indent=2))
     return result
 
+def run_mvp_evaluation(path, *, strategy, round_number, weighted, k):
+    data = path.read_bytes()
+    checksum = sha256(data)
+    manifest = json.loads(MANIFEST_PATH.read_bytes())
+    dataset_version = next((name for name, release in manifest['datasets'].items() if release['sha256'] == checksum), None)
+    release_path = path.with_name('manifest.json')
+    if release_path.is_file():
+        releases = json.loads(release_path.read_bytes())['datasets'].values()
+        release = next((item for item in releases if item['file'] == path.name), None)
+        if release is not None:
+            if release['sha256'] != checksum:
+                raise ValueError('Dataset checksum disagrees with the release manifest')
+            dataset_version = release['dataset_version']
+    rows = json.loads(data)
+    if round_number is not None:
+        rows = [row for row in rows if row['round'] == round_number]
+    check_feature_catalogs(rows, manifest)
+    metrics = evaluate_mvp(rows, strategy, weighted=weighted, k=k)
+    metrics['dataset'].update(source_sha256=checksum, dataset_version=dataset_version, selected_round=round_number)
+    tag = f"strategy-{strategy.lower()}-{'weighted' if weighted else 'unweighted'}-k{k}"
+    report = ROOT / 'artifacts/ml-02' / checksum / f'{tag}-round-{round_number or "all"}.json'
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_bytes(json_bytes(metrics))
+    return metrics, report
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     source=parser.add_mutually_exclusive_group()
     source.add_argument('--demo',action='store_true',help='Train only on synthetic demonstration data')
     source.add_argument('--input',type=Path,help='Real feedback JSON exported by ml:export')
+    parser.add_argument('--mvp-v2', action='store_true', help='Run ML-02 on an ordinal MVP V2 dataset')
+    parser.add_argument('--strategy', choices=('A', 'B'), help='Binary label strategy (default: A)')
+    parser.add_argument('--round', type=int, choices=(2, 3), help='Evaluate only the selected collection round')
+    parser.add_argument('--weighted', action='store_true', help='Apply fold-local class weights to fitted classifiers')
+    parser.add_argument('--ranking-k', type=int, help='Cutoff for Precision@K and NDCG@K (default: 5)')
     args=parser.parse_args()
-    if args.demo:
+    if args.mvp_v2:
+        if not args.input:
+            parser.error('--mvp-v2 requires --input')
+        try:
+            _, report = run_mvp_evaluation(args.input, strategy=args.strategy or 'A', round_number=args.round,
+                                           weighted=args.weighted, k=5 if args.ranking_k is None else args.ranking_k)
+        except (OSError, ValueError, KeyError) as error:
+            parser.exit(1, f'{error}\n')
+        print(f'ML-02 evaluation written to {report}')
+    elif any(value is not None for value in (args.strategy, args.round, args.ranking_k)) or args.weighted:
+        parser.error('ML-02 evaluation options require --mvp-v2')
+    elif args.demo:
         print(json.dumps(train_demo(make_synthetic_demo()), indent=2))
         print('WARNING: Synthetic demo metrics are NOT evidence of real recommendation quality.')
     else:

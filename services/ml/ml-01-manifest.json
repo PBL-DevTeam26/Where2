@@ -1,0 +1,61 @@
+{
+  "catalogs": {
+    "mvp-catalog-v2": {
+      "file": "mvp-catalog-v2.json",
+      "sha256": "52d658447122e1c69c3b61d25781860e04e66ceafdd4d48c7789615557a5317c"
+    },
+    "mvp-catalog-v2.3-exam-2026-12-09": {
+      "file": "mvp-catalog-v2.3-exam-2026-12-09.json",
+      "sha256": "153e928b73b4289284bfb26e19289b8272ac3162a804dbce7bed6d202d60fc80"
+    }
+  },
+  "contract_version": "mvp-features-v2",
+  "datasets": {
+    "explorexp-pilot-v2-2026-12-09-catalog-v2.3-v1": {
+      "catalog_version": "mvp-catalog-v2.3-exam-2026-12-09",
+      "derived_from": "explorexp-pilot-v2-2026-12-09-v1",
+      "encoding_sha256": "c6218ed99237cc9300d5e8cd4263bb3c157257d52961be0583993b241a5def4e",
+      "sha256": "f74391380e09ac4d87c4d9b8b687462a2f6c52a251abfa2ff1bc0967b1739d5a"
+    },
+    "explorexp-pilot-v2-2026-12-09-v1": {
+      "catalog_version": "mvp-catalog-v2",
+      "encoding_sha256": "5c3e65da99341c56fbc1081e1c8d4d05ba443a47eeb151d94809ff5311e448c4",
+      "sha256": "86f84f4e1368f8ce89dd9d36234afdd4852ee49e8c03cdcf8f4130e28edf3a04"
+    }
+  },
+  "encoder_version": "mvp-encoder-v2",
+  "expected": {
+    "class_counts": {
+      "A": {
+        "negative": 91,
+        "observations": 150,
+        "positive": 59
+      },
+      "B": {
+        "negative": 32,
+        "observations": 91,
+        "positive": 59
+      }
+    },
+    "input_fields": 122,
+    "pilot_version": "explorexp-pilot-2026-12-07-v2",
+    "places": 50,
+    "profile_version": "mvp-quiz-profile-v2",
+    "quiz_version": "mvp-quiz-v2",
+    "ratings": {
+      "1": 2,
+      "2": 30,
+      "3": 59,
+      "4": 42,
+      "5": 17
+    },
+    "round": 2,
+    "rows": 150,
+    "users": 10
+  },
+  "feature_contract": {
+    "file": "mvp-feature-contract-v2.json",
+    "sha256": "8867614b696d8995f2be3a00a92fb4c0f9c0f3f69393a97d0b7bb97665d28434"
+  },
+  "rating_catalog_version": "mvp-catalog-v2"
+}

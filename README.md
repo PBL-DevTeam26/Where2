@@ -2,7 +2,7 @@
 
 ## Start Pilot V2 i Expo Go
 
-Pilot V2 er standard for nye forløb. API’et klargør selv V2 ved opstart. Deltagere med et eksisterende V1-forløb kan genoptage det.
+Pilot V2 har 30 deltagerpladser fordelt på to låste indsamlingsrunder. Når de første 10 pladser er taget, får nye deltagere tildelt katalog v2.3. Eksisterende deltagere fortsætter på deres egen runde og deres eget katalog. [Opfølgning, samlet eksport og ML-02](docs/ml-02-training-evaluation.md)
 
 På Windows med Node.js 22.13+ og Docker Desktop: Start Docker Desktop, åbn PowerShell i projektmappen, og kør:
 

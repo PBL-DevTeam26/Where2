@@ -6,14 +6,14 @@ import { transact } from './pilot.js';
 import { mvpPlaceView } from './mvp-catalog.js';
 import { readMvpPilot } from './mvp-pilot-data.js';
 import { buildProfile, publicQuizzes, quizAnswers, selectMvpPilotPlaces, TOTAL } from './mvp-pilot-domain.js';
-import { buildProfileV2, MVP_PILOT_V2, quizStepsV2 } from './mvp-pilot-v2.js';
+import { buildProfileV2, ORDINAL_PILOTS, quizStepsV2 } from './mvp-pilot-v2.js';
 import { mvpPilotOpen } from './mvp-config.js';
 
 class MvpPilotError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 
-const isV2 = run => run.version === MVP_PILOT_V2;
+const isV2 = run => ORDINAL_PILOTS.includes(run.version);
 
 async function requireRun(db, userId, lock = false) {
   const run = await readMvpPilot(db, lock, userId);
@@ -107,7 +107,7 @@ export function mvpPilotRouter() {
     if (req.body?.accepted !== true) throw new MvpPilotError(400, 'Bekræft samtykke til den viste pilotversion.');
     await transact(async db => {
       // Serialize slot selection and keep the active release stable during enrollment.
-      await db.query('SELECT version FROM mvp_catalog_state WHERE singleton FOR SHARE');
+      await db.query('SELECT version FROM mvp_catalog_state WHERE singleton FOR UPDATE');
       const run = await requireRun(db, req.userId, true);
       if (req.body.version !== run.version) throw new MvpPilotError(409, 'Pilotversionen er ændret. Åbn piloten igen.');
       if (await getParticipant(db, run, req.userId)) return;

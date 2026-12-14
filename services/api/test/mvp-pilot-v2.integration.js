@@ -27,7 +27,8 @@ try {
   const { prepareMvpPilot, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
   const { initializeDatabase } = await import('../src/migrations.js');
   const { MVP_CATALOG_V2, MVP_CATALOG_V23, readMvpCatalog } = await import('../src/mvp-catalog.js');
-  const { MVP_PILOT_V2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
+  const { MVP_PILOT_V2, MVP_PILOT_V23, ORDINAL_PILOTS, pilotDefinitionV2, pilotDefinitionV23 } =
+    await import('../src/mvp-pilot-v2.js');
   let server;
   try {
     assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
@@ -167,11 +168,64 @@ try {
     assert.deepEqual(await request(pilot, user), reflection);
     assert.deepEqual((await pool.query('SELECT count(*)::int AS places FROM places')).rows, seeded.rows);
 
+    const fillRatings = async (id, progress, expectedIds, featuresById) => {
+      while (!progress.nextPlace) {
+        const quiz = progress.quizzes.find(item => !progress.completedQuizIds.includes(item.id));
+        progress = await answer(id, quiz, {});
+      }
+      for (const [index, placeId] of expectedIds.entries()) {
+        assert.equal(progress.nextPlace.id, placeId);
+        assert.deepEqual(progress.nextPlace.features, featuresById.get(placeId));
+        progress = await request(pilot + '/ratings/' + (index + 1), id, 'PUT', { response:'rated', rating:index % 5 + 1 });
+      }
+      assert.equal(progress.answered, 15);
+      assert.equal(progress.nextPlace, null);
+    };
+    const historicFeatures = new Map(historicPlaces.map(place => [place.place_id, place.features]));
+    const examFeatures = new Map(examPlaces.map(place => [place.place_id, place.features]));
+    for (const ids of Object.values(pilotDefinitionV2.assignments).slice(1)) {
+      const id = await newUser();
+      await fillRatings(id, await consent(id, MVP_PILOT_V2), ids, historicFeatures);
+    }
+    const beforeFollowup = await exportMvpFeedback(pool, MVP_PILOT_V2);
+    assert.equal(beforeFollowup.length, 148); // One historical test user skipped two places.
+    const firstNewUser = await newUser();
+    assert.equal((await request(pilot, firstNewUser)).catalogVersion, MVP_CATALOG_V23);
+    await request(pilot + '/consent', firstNewUser, 'POST', { accepted:true, version:MVP_PILOT_V2 }, 409);
+    for (const slot of [null, 'P10', 'P31']) {
+      await assert.rejects(pool.query('INSERT INTO mvp_pilot_participants(version,user_id,slot) VALUES($1,$2,$3)',
+        [MVP_PILOT_V23, firstNewUser, slot]), { code:'23514' });
+    }
+    for (const [index, ids] of Object.values(pilotDefinitionV23.assignments).entries()) {
+      const id = index === 0 ? firstNewUser : await newUser();
+      const progress = await consent(id, MVP_PILOT_V23);
+      assert.equal(progress.round, 3);
+      await fillRatings(id, progress, ids, examFeatures);
+    }
+    const extra = await newUser();
+    await request(pilot + '/consent', extra, 'POST', { accepted:true, version:MVP_PILOT_V23 }, 409);
+    const allocated = (await pool.query(`SELECT version,count(*)::int AS slots FROM mvp_pilot_participants
+      WHERE version=ANY($1) GROUP BY version ORDER BY version`, [ORDINAL_PILOTS])).rows;
+    assert.deepEqual(allocated, [{ version:MVP_PILOT_V23, slots:20 }, { version:MVP_PILOT_V2, slots:10 }]
+      .sort((a,b) => a.version < b.version ? -1 : 1));
+    const newCoverage = (await pool.query(`SELECT place_id,count(*)::int AS n FROM mvp_pilot_assignments
+      WHERE version=$1 GROUP BY place_id`, [MVP_PILOT_V23])).rows;
+    assert.equal(newCoverage.length, 50);
+    assert.equal(newCoverage.reduce((total,row) => total + row.n, 0), 300);
+    assert.ok(newCoverage.every(row => row.n >= 5 && row.n <= 7));
+    assert.deepEqual(await transact(initializeDatabase), second); // Replaying migration supports saved round 3 ratings.
+    const combined = await exportMvpFeedback(pool, ORDINAL_PILOTS);
+    assert.equal(combined.length, 448);
+    assert.equal(new Set(combined.map(row => row.user_id)).size, 30);
+    assert.deepEqual(combined.filter(row => row.round === 2), beforeFollowup);
+    assert.ok(combined.filter(row => row.round === 3).every(row => row.catalog_version === MVP_CATALOG_V23));
+    assert.deepEqual(await request(pilot, user), reflection);
+
     if (process.env.MVP_V2_TEST_PYTHON) {
       const directory = await mkdtemp(join(tmpdir(), 'explorexp-v2-test-'));
       const path = join(directory, 'ratings.json');
       try {
-        await writeFile(path, JSON.stringify(exported), 'utf8');
+        await writeFile(path, JSON.stringify(combined), 'utf8');
         execFileSync(process.env.MVP_V2_TEST_PYTHON, ['-B', '../ml/validate_mvp_export.py', path], { stdio:'inherit' });
       } finally {
         await unlink(path);
@@ -180,7 +234,7 @@ try {
     }
     process.env.MVP_PILOT_OPEN = '0';
     await request(pilot, user, 'GET', undefined, 503);
-    console.log('V2.3: idempotent activation and 325 active features. V2: 15 responses and 13 unchanged historical export rows. V1 resume verified.');
+    console.log('30 ordinal participants, 450 assignments, 448 exported numeric ratings, and original round preserved.');
   } finally {
     if (server) await new Promise(resolve=>server.close(resolve));
     await pool.end();

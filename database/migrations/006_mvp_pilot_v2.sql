@@ -1,8 +1,14 @@
 
 BEGIN;
 
-ALTER TABLE mvp_pilot_participants ADD COLUMN IF NOT EXISTS slot text
- CHECK (slot ~ '^P(0[1-9]|10)$');
+-- Startup replays this migration, so both ordinal rounds must pass on every run.
+ALTER TABLE mvp_pilot_participants ADD COLUMN IF NOT EXISTS slot text;
+ALTER TABLE mvp_pilot_participants DROP CONSTRAINT IF EXISTS mvp_pilot_participants_slot_check;
+ALTER TABLE mvp_pilot_participants ADD CONSTRAINT mvp_pilot_participants_slot_check CHECK (
+  (version NOT IN ('explorexp-pilot-2026-12-07-v2','explorexp-pilot-v2.3-round-3') AND slot IS NULL) OR
+  (version = 'explorexp-pilot-2026-12-07-v2' AND slot IS NOT NULL AND slot ~ '^P(0[1-9]|10)$') OR
+  (version = 'explorexp-pilot-v2.3-round-3' AND slot IS NOT NULL AND slot ~ '^P(1[1-9]|2[0-9]|30)$')
+);
 CREATE UNIQUE INDEX IF NOT EXISTS mvp_pilot_slot_unique ON mvp_pilot_participants(version,slot) WHERE slot IS NOT NULL;
 
 ALTER TABLE mvp_pilot_assignments ADD COLUMN IF NOT EXISTS rating smallint;
@@ -16,8 +22,8 @@ ALTER TABLE mvp_pilot_assignments ADD CONSTRAINT mvp_pilot_assignments_rating_v2
      AND jsonb_typeof(preferences) = 'object' AND profile_as_of IS NOT NULL AND profile_as_of < rated_at
      AND ((response IN ('yes','no') AND rating IS NULL) OR (response = 'rated' AND rating IS NOT NULL AND rating BETWEEN 1 AND 5))))
   AND (response IS NULL OR
-    (version = 'explorexp-pilot-2026-12-07-v2' AND response IN ('rated','unknown','skip')) OR
-    (version <> 'explorexp-pilot-2026-12-07-v2' AND response IN ('yes','no','skip')))
+    (version IN ('explorexp-pilot-2026-12-07-v2','explorexp-pilot-v2.3-round-3') AND response IN ('rated','unknown','skip')) OR
+    (version NOT IN ('explorexp-pilot-2026-12-07-v2','explorexp-pilot-v2.3-round-3') AND response IN ('yes','no','skip')))
 );
 
 CREATE TABLE IF NOT EXISTS mvp_pilot_reflections (

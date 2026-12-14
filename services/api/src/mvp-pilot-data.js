@@ -3,7 +3,19 @@ import { readFile } from 'node:fs/promises';
 import { fileDigest, MVP_CATALOG, MVP_CATALOG_V2, MVP_CATALOG_V23, readMvpCatalog, sealMvpCatalog } from './mvp-catalog.js';
 import { buildProfile, MVP_PILOT, pilotDefinition, quizAnswers, selectMvpPilotPlaces,
   validateMvpPilotDefinition } from './mvp-pilot-domain.js';
-import { buildProfileV2, MVP_PILOT_V2, pilotDefinitionV2, quizStepsV2, validateAssignments } from './mvp-pilot-v2.js';
+import { buildProfileV2, MVP_PILOT_V2, MVP_PILOT_V23, ORDINAL_PILOTS, pilotDefinitionV2, pilotDefinitionV23,
+  quizStepsV2, validateAssignments } from './mvp-pilot-v2.js';
+
+async function sealRun(db, version, specification, catalogSha256) {
+  const definition = { ...specification, catalogSha256 };
+  const inserted = await db.query(`INSERT INTO mvp_pilot_runs(version,catalog_version,definition)
+    VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, [version, definition.catalogVersion, definition]);
+  const { rows: [run] } = await db.query('SELECT catalog_version,definition FROM mvp_pilot_runs WHERE version=$1', [version]);
+  if (run?.catalog_version !== definition.catalogVersion || !isDeepStrictEqual(run.definition, definition)) {
+    throw new Error('Pilot run differs from the locked definition: ' + version);
+  }
+  return Boolean(inserted.rowCount);
+}
 
 export async function prepareMvpPilot(db) {
   validateMvpPilotDefinition();
@@ -72,11 +84,7 @@ export async function prepareMvpPilotV2(db) {
   const { rows } = await readMvpCatalog(db, MVP_CATALOG_V2);
   if (rows.some(row => originals.get(row.place_id)?.name !== row.name)) throw new Error('V2 place ID changed');
   validateAssignments(pilotDefinitionV2, rows);
-  const definition = { ...pilotDefinitionV2, catalogSha256: sealed.sha256 };
-  const inserted = await db.query(`INSERT INTO mvp_pilot_runs(version,catalog_version,definition)
-    VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, [MVP_PILOT_V2, MVP_CATALOG_V2, definition]);
-  const { rows: [run] } = await db.query('SELECT definition FROM mvp_pilot_runs WHERE version=$1', [MVP_PILOT_V2]);
-  if (!isDeepStrictEqual(run?.definition, definition)) throw new Error('V2 pilot run differs from the locked definition');
+  const inserted = await sealRun(db, MVP_PILOT_V2, pilotDefinitionV2, sealed.sha256);
 
   const examSource = await readFile(new URL(`../../../database/seeds/${MVP_CATALOG_V23}.json`, import.meta.url));
   const { places: examChanges, ...examMetadata } = JSON.parse(examSource);
@@ -90,19 +98,26 @@ export async function prepareMvpPilotV2(db) {
     return { ...snapshot, placeId, features, evidence };
   });
   const exam = await sealMvpCatalog(db, { ...examMetadata, places: examPlaces }, fileDigest(examSource));
+  validateAssignments(pilotDefinitionV23, examPlaces.map(place => ({ place_id:place.placeId, kind:place.kind })));
+  const followupInserted = await sealRun(db, MVP_PILOT_V23, pilotDefinitionV23, exam.sha256);
   await db.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton AND version IS DISTINCT FROM $1', [MVP_CATALOG_V23]);
-  return { version: MVP_PILOT_V2, catalogVersion: MVP_CATALOG_V23, catalogInserted: exam.inserted, inserted: Boolean(inserted.rowCount) };
+  return { version: MVP_PILOT_V2, catalogVersion: MVP_CATALOG_V23, catalogInserted: exam.inserted, inserted, followupInserted };
 }
 
 export async function readMvpPilot(db, lock = false, userId = null) {
   const { rows: [run] } = await db.query(`SELECT r.* FROM mvp_pilot_runs r
     JOIN pilot_versions c ON c.id=r.catalog_version
     CROSS JOIN mvp_catalog_state s
-    WHERE s.singleton AND r.version IN ($1,$2) AND c.definition->>'sha256'=r.definition->>'catalogSha256'
-      AND (r.catalog_version=CASE WHEN s.version=$4 THEN $5 ELSE s.version END OR EXISTS (
-        SELECT FROM mvp_pilot_participants p WHERE p.version=r.version AND p.user_id=$3))
-    ORDER BY EXISTS (SELECT FROM mvp_pilot_participants p WHERE p.version=r.version AND p.user_id=$3) DESC
-    LIMIT 1 ${lock ? 'FOR UPDATE OF r' : ''}`, [MVP_PILOT, MVP_PILOT_V2, userId, MVP_CATALOG_V23, MVP_CATALOG_V2]);
+    CROSS JOIN LATERAL (SELECT EXISTS (
+      SELECT FROM mvp_pilot_participants p WHERE p.version=r.version AND p.user_id=$2) AS enrolled,
+      r.version=$3 AND s.version=$4 AND
+        (SELECT count(*) FROM mvp_pilot_participants p WHERE p.version=r.version AND p.slot IS NOT NULL) < $5
+        AS original_slot_open) choice
+    WHERE s.singleton AND r.version=ANY($1) AND c.definition->>'sha256'=r.definition->>'catalogSha256'
+      AND (choice.enrolled OR choice.original_slot_open OR r.catalog_version=s.version)
+    ORDER BY choice.enrolled DESC, choice.original_slot_open DESC, r.version
+    LIMIT 1 ${lock ? 'FOR UPDATE OF r' : ''}`, [[MVP_PILOT, ...ORDINAL_PILOTS], userId, MVP_PILOT_V2,
+    MVP_CATALOG_V23, Object.keys(pilotDefinitionV2.assignments).length]);
   return run;
 }
 
@@ -115,7 +130,11 @@ function reconstructProfile(quizzes, recorded) {
 }
 
 export async function exportMvpFeedback(db, version = MVP_PILOT) {
-  const v2 = version === MVP_PILOT_V2;
+  const versions = Array.isArray(version) ? version : [version];
+  const v2 = versions.every(id => ORDINAL_PILOTS.includes(id));
+  if (!versions.length || (!v2 && (versions.length !== 1 || versions[0] !== MVP_PILOT))) {
+    throw new Error('Select only compatible MVP pilot versions');
+  }
   const { rows } = await db.query(`SELECT a.user_id,a.place_id,p.kind,${v2 ? 'a.rating AS label' : "a.response='yes' AS label"},
     a.preferences,p.features AS place_features,p.name AS place_name,a.version AS pilot_version,
     a.catalog_version,a.position,
@@ -128,8 +147,8 @@ export async function exportMvpFeedback(db, version = MVP_PILOT) {
     FROM mvp_pilot_assignments a JOIN mvp_pilot_runs r USING (version,catalog_version)
     JOIN mvp_pilot_participants u USING (version,user_id)
     JOIN pilot_places p ON (p.version,p.place_id)=(a.catalog_version,a.place_id)
-    WHERE a.version=$1 AND a.response=ANY($2) ORDER BY a.user_id,a.position`,
-  [version, v2 ? ['rated'] : ['yes', 'no']]);
+    WHERE a.version=ANY($1) AND a.response=ANY($2) ORDER BY a.version,a.user_id,a.position`,
+  [versions, v2 ? ['rated'] : ['yes', 'no']]);
   return rows.map(({ quiz_answers, run_definition, ...row }) => {
     const reconstructed = v2 ? buildProfileV2(run_definition, quiz_answers) : reconstructProfile(run_definition.quizzes, quiz_answers);
     if (v2 && (quizStepsV2(run_definition, quiz_answers).length !== Object.keys(quiz_answers).length ||

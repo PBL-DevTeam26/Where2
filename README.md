@@ -86,15 +86,17 @@ npm.cmd run start -- --go --lan --port 8081
 
 ## Test
 
-Kør fra projektets rod efter installationen. Python-testene bruger det virtuelle miljø fra trin 2.
+Kør fra projektets rod efter installationen. Disse kommandoer tester API, mobilapp, modelpakke og featurekodning med de installerede pakker.
 
 ```powershell
 npm.cmd --prefix services/api test
 npm.cmd --prefix apps/mobile test
 Push-Location services/ml
-./.venv/Scripts/python.exe -B -m unittest discover -v
+./.venv/Scripts/python.exe -B -m unittest tests.test_production_model tests.test_mvp_features -v
 Pop-Location
 ```
+
+Den [fulde Python-testserie](services/ml/README.md#kontrol) kræver også TensorFlow til en historisk modelsammenligning.
 
 ### Tidligere verifikation og manuel afprøvning
 

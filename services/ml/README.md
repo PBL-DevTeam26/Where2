@@ -24,4 +24,13 @@ De 30 syntetiske profiler gav 450 vurderinger. På de vurderede steder opnåede 
 
 ## Kontrol
 
-Kør [testkommandoerne](../../README.md#test) fra projektets rod. [Modeltesten](tests/test_production_model.py) kontrollerer bl.a. checksums og sammenligner de 122 felter på alle 450 observationer. De oprindelige filnavne og versionsnumre gør det muligt at følge modellen tilbage til dens træningsdata.
+Kør [testkommandoerne](../../README.md#test) fra projektets rod. [Modeltesten](tests/test_production_model.py) kontrollerer bl.a. checksums og sammenligner de 122 felter på alle 450 observationer.
+
+Den fulde testserie omfatter også historiske forsøg med TensorFlow. Brug et separat Python 3.13-miljø. Kør fra `services/ml` i PowerShell med Python 3.13 installeret.
+
+```powershell
+py -3.13 -m venv "$env:TEMP\where2-ml-tests"
+$python = "$env:TEMP\where2-ml-tests\Scripts\python.exe"
+& $python -m pip install -r requirements-serving.txt -r requirements-baseline.txt
+& $python -B -m unittest discover -v
+```

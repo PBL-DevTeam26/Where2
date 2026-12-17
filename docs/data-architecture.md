@@ -1,4 +1,18 @@
-# ExploreXP · Data architecture
+# Where2 · Dataflow i MVP v2
+
+## Fra quiz til kort
+
+1. **Profil.** [Mobilappen](../apps/mobile/src/participants.js) gemmer brugerens ID lokalt. API'et bruger databaseinstansens ID til at skelne mellem installationer.
+2. **Quiz.** [Profilruterne](../services/api/src/mvp-preferences.js) gemmer delvise svar i `mvp_preference_profiles`. Hver afsluttet quizdel giver 100 XP én gang via `xp_events`. Ved 200 XP når brugeren level 2.
+3. **Katalog.** [Bootstrap](../services/api/src/mvp-catalog-bootstrap.js) klargør 25 restauranter og 25 museer. En ny installation behøver ingen pilotbrugere eller historiske vurderinger.
+4. **Rangering.** [Express](../services/api/src/mvp-recommendations.js) bruger den gemte profil og stedernes egenskaber til at hente scorer fra [Flask](../services/ml/app.py). Resultatet angiver `trained_model` eller, hvis modellen er utilgængelig, `preference_match`.
+5. **Kort.** [Udforsk](../apps/mobile/app/explore.jsx) viser stederne på kortet og i en liste. Med placeringstilladelse kan appen også vise steder i nærheden.
+
+[ML-guide](../services/ml/README.md) · [Installation](../README.md)
+
+## Historisk datamodel fra M1
+
+Nedenstående beskriver den tidligere quiz og pilotindsamling. Se ovenfor for de tabeller og funktioner, som den aktuelle brugeroplevelse bygger på.
 
 ## Primary entities
 

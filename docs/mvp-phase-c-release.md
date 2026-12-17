@@ -1,4 +1,4 @@
-# ExploreXP · Fase C-release
+# Where2 · Fase C-release
 
 **Publiceret lokalt 28. november 2026. Aktiv reference i PostgreSQL er `mvp-catalog-v1`. Tidligere reference var `NULL`.**
 

@@ -1,4 +1,4 @@
-# ExploreXP · Fase B · Kandidat- og featureundersøgelse
+# Where2 · Fase B · Kandidat- og featureundersøgelse
 
 **Til godkendelse.** Anbefalingen er **12 aktive features og et udvalg på 25 restauranter og 25 museer**. Alle 50 har mindst ét dokumenteret hovedfokus i den foreslåede kontrakt. De 12 features, udvalget og en række praktiske verifikationer er beslutningsgrundlaget før implementering.
 
@@ -41,7 +41,7 @@ Tidsvægtning, udløb efter 365 dage og 75/25-blandingen står som forskningsfor
 
 ## 3. Anbefalet udvalg
 
-Geografisk ligger stederne i København og omegn. Der er valgt konkrete filialer, og kataloget rummer både almindelige måltider, fiskekøkkener, plantebaserede restauranter og restauranter med længere serveringsforløb. Museumsgruppen dækker samlinger, kunsthaller, historiske museer, formidling af videnskab og aktivitetsbaserede oplevelser. Af de 50 anbefalede steder er 22 allerede i ExploreXP (11 restauranter og 11 museer). Se matrixen for præsentationstekst og rollebelæg pr. sted.
+Geografisk ligger stederne i København og omegn. Der er valgt konkrete filialer, og kataloget rummer både almindelige måltider, fiskekøkkener, plantebaserede restauranter og restauranter med længere serveringsforløb. Museumsgruppen dækker samlinger, kunsthaller, historiske museer, formidling af videnskab og aktivitetsbaserede oplevelser. Af de 50 anbefalede steder er 22 allerede i Where2 (11 restauranter og 11 museer). Se matrixen for præsentationstekst og rollebelæg pr. sted.
 
 ### 25 restauranter
 
@@ -154,7 +154,7 @@ Metoden gav alle syv primære restaurantdimensioner og alle fem primære museums
 
 **Afklar før kataloget låses.**
 
-- **Lokation og adgang.** For de 28 anbefalede steder uden for den nuværende ExploreXP-database skal et stabilt eksternt ID og præcise koordinater kontrolleres. Bekræft filial, adgang og sæsonprogram for de udvalgte steder. Nyboders Mindestuer har begrænset adgang. Cisternerne er placeret i reserve, fordi operatøren angiver 30. november som sidste åbningsdag i 2026. Nordatlantens Brygge har samme primære feature og indgår i stedet. Ved udskiftning bruges en dokumenteret reserve, og hele dæknings- og eksponeringskontrollen gentages. [Nyboders Mindestuer](https://nybodersmindestuer.dk/mindestuerne/) · [Cisternerne](https://frederiksbergmuseerne.dk/en/cisternerne/)
+- **Lokation og adgang.** For de 28 anbefalede steder uden for den nuværende Where2-database skal et stabilt eksternt ID og præcise koordinater kontrolleres. Bekræft filial, adgang og sæsonprogram for de udvalgte steder. Nyboders Mindestuer har begrænset adgang. Cisternerne er placeret i reserve, fordi operatøren angiver 30. november som sidste åbningsdag i 2026. Nordatlantens Brygge har samme primære feature og indgår i stedet. Ved udskiftning bruges en dokumenteret reserve, og hele dæknings- og eksponeringskontrollen gentages. [Nyboders Mindestuer](https://nybodersmindestuer.dk/mindestuerne/) · [Cisternerne](https://frederiksbergmuseerne.dk/en/cisternerne/)
 - **To smalle dækninger.** Fisk og skaldyr afhænger af ét dokumenteret supplerende tilbud for at nå fire. Levantinsk/tyrkisk er lige på minimum i udvalget. Kontrollér menukilder ved publicering, og behold dokumenterede erstatningskandidater. Registrér eventuelle tab af evidens som afvigelser, og beregn dækningen igen ved enhver udskiftning.
 - **Omfang og evidens.** Det foreløbige udvalg dækker relevante mønstre, men afbilder fx steak, balkanmad og arkitekturmuseer utilstrækkeligt. Disse steder kan forblive kandidater til en senere kontrakt. De manglende eksplicitte fravær gør det desuden umuligt at vurdere modellens reaktion på reelle forskelle mellem fravær og ukendt med denne matrix alene. Brug den første kontrollerede samling til at måle dette, før klassificeringens omfang udvides.
 - **Primær effekt og generalisering.** Der er endnu ingen supervision efter denne kontrakt. Mål særskilt forskellen mellem en transparent matchregel og en trænet model på holdt-ude brugere og steder. Gruppér dubletter og tæt beslægtede filialer. Rapportér kilder, masker og resultater pr. stedtype, så dokumentationsgrad ikke forveksles med brugerpræference.

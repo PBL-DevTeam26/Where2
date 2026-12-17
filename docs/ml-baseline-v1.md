@@ -1,4 +1,4 @@
-# ExploreXP M1 · ML Baseline v1
+# Where2 M1 · ML Baseline v1
 
 ## 1. Problem
 

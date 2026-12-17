@@ -1,4 +1,4 @@
-# ExploreXP · MVP Data Foundation
+# Where2 · MVP Data Foundation
 
 **Fase A · design til godkendelse.** Anbefalingen er én fælles featurekontrakt med otte dimensioner, en separat profil pr. bruger og én fælles model. Kataloget og modellen får hver deres version. Derfor kan et nyt sted publiceres eller en bruger ændre præferencer, mens den samme model fortsat bruges.
 

@@ -1,4 +1,4 @@
-# ExploreXP · Kandidatmatrix for fase B
+# Where2 · Kandidatmatrix for fase B
 
 Kildescreening den 26. november 2026. Geografisk afgrænsning er Storkøbenhavn, med museums- og udstillingssteder fra blandt andet Hellerup, Søborg, Charlottenlund og Ishøj.
 

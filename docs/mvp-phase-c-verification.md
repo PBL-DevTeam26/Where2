@@ -1,4 +1,4 @@
-# ExploreXP · Fase C · verifikation af mvp-catalog-v1
+# Where2 · Fase C · verifikation af mvp-catalog-v1
 
 Denne rapport dokumenterer verifikationen før release-forberedelsen. Se den opdaterede katalogfil og [releaseprotokollen](mvp-phase-c-release.md) for de publicerede beskrivelser, adresser og kontrolsummer.
 

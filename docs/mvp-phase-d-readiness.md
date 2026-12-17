@@ -1,4 +1,4 @@
-# ExploreXP · Fase D · MVP Pilot Readiness
+# Where2 · Fase D · MVP Pilot Readiness
 
 **28. november 2026 · Klargjort til godkendelse. Deltagelse er lukket.**
 

@@ -1,8 +1,18 @@
-# ExploreXP
+# Where2
 
-ExploreXP hjælper brugeren med at opdage restauranter og museer i København. Præferencequizzen opbygger en profil, **Profil** viser fremdrift og XP, og **Udforsk** viser personlige anbefalinger på et kort.
+Where2 hjælper brugeren med at opdage restauranter og museer i København. Præferencequizzen opbygger en profil, **Profil** viser fremdrift og XP, og **Udforsk** viser personlige anbefalinger på et kort.
 
 Appen bruger React Native med Expo til web og Android. Express håndterer quiz, profiler og anbefalinger med PostgreSQL og pgvector. Flask rangerer stederne med den medfølgende scikit-learn-model, der kombinerer StandardScaler og logistisk regression med en fast 122-felts inputkontrakt. Træningsgrundlaget består af **30 syntetiske brugerprofiler og 450 stedvurderinger**. [Model og træningsevidens](docs/ml-release-evidence.md)
+
+## Find rundt
+
+| Hvis du vil … | Start her |
+|---|---|
+| Starte appen | [Installation på Windows](#installation-på-windows) |
+| Følge et quizsvar fra skærm til anbefaling | [Dataflow](docs/data-architecture.md) · [Expo](apps/mobile/app/) · [Express](services/api/src/) |
+| Se hvordan databasen oprettes | [Migrationer](database/migrations/) · [Katalog og quiz](database/seeds/) |
+| Undersøge modellen og dens resultater | [ML-guide](services/ml/README.md) · [Fagligt materiale](#fagligt-materiale) |
+| Kontrollere installationen | [Test](#test) |
 
 ## Installation på Windows
 
@@ -10,7 +20,7 @@ Brug Git, Docker Desktop med Compose, Node.js og Python 3.14. RC-05 blev verific
 
 ### 1. Klon repositoryet og start PostgreSQL
 
-Start Docker Desktop, og klon projektet i PowerShell.
+Start Docker Desktop. Har du allerede projektet, så åbn PowerShell i projektmappen og kør kun Docker-kommandoen. Klonekommandoen henter den udgivne version før cleanup 2.
 
 ```powershell
 git clone --branch release/exam-cleanup https://github.com/PBL-DevTeam26/Personal-Brain-Library-PBL.git
@@ -18,7 +28,7 @@ cd Personal-Brain-Library-PBL
 docker compose -p explorexp up -d --wait db
 ```
 
-Compose opretter et lokalt volume og gør PostgreSQL tilgængelig på `127.0.0.1:55433`.
+Compose gør PostgreSQL tilgængelig på `127.0.0.1:55433`. Behold projektnavnet `explorexp`, så Docker finder den samme database ved næste start. Ældre navne findes også i gemte profilnøgler, Androids pakke-ID og versionsstyrede ML-filer.
 
 Brug `--branch v1.0.0-exam` i klonekommandoen for at hente den fastlåste afleveringsversion.
 
@@ -74,7 +84,19 @@ npm.cmd run start -- --go --lan --port 8081
 
 Åbn `http://<computerens-LAN-IP>:3101/health` på telefonen. Når den viser `status: ok`, scan QR-koden fra Metro i Expo Go. Ved timeout skal netværket tillade trafik mellem enheder og adgang til port 3101 og 8081 på computeren.
 
-## Verificeret aflevering
+## Test
+
+Kør fra projektets rod efter installationen. Python-testene bruger det virtuelle miljø fra trin 2.
+
+```powershell
+npm.cmd --prefix services/api test
+npm.cmd --prefix apps/mobile test
+Push-Location services/ml
+./.venv/Scripts/python.exe -B -m unittest discover -v
+Pop-Location
+```
+
+### Tidligere verifikation og manuel afprøvning
 
 RC-05 er godkendt for clean install, automatiseret Expo Web og manuel test i Expo Go på en fysisk Android-enhed. Den verificerede applikationsrevision er `6df180a603f530a5fa78d486bd5dd46106ea6c58`. Den automatiserede verifikation omfattede 29 API-tests, 10 mobiltests, 33 Python-tests og fem integrationsforløb. PostgreSQL, Express og Flask blev genstartet med bevarede profiler og quizfremskridt.
 

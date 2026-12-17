@@ -1,4 +1,4 @@
-# ML-05 · ExploreXP i Google Colab
+# ML-05 · Where2 i Google Colab
 
 [ExploreXP_Exam.ipynb](../ExploreXP_Exam.ipynb) følger et undervisningsforløb med data, forklaring, kode og figurer. Hvert træningseksempel bruger ét brugerfold. Modeltabeller, følsomhed og robusthed bruger de gemte ML-03-resultater. De to live-eksempler indlæser det originale ML-04-artefakt.
 

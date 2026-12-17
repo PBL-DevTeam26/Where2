@@ -1,4 +1,4 @@
-# ExploreXP M1 · Pilot 2-readiness
+# Where2 M1 · Pilot 2-readiness
 
 Historisk rapport om Pilot 2. Den aktive MVP startes via [README](../README.md).
 

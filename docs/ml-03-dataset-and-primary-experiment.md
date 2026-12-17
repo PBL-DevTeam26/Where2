@@ -1,17 +1,13 @@
 # ML-03A og ML-03B
 
-## Reproducer kørslen
+## Grundlag for forsøget
 
-Brug det fastlåste Python-miljø fra `services/ml/requirements-baseline.txt`. Kør først den eksisterende eksport fra `services/api`.
+Den oprindelige eksport ligger i [feedback-ml-03-source.json](../services/ml/data/feedback-ml-03-source.json). En tom MVP-database indeholder ingen pilotbesvarelser. Brug den medfølgende eksport og det fastlåste miljø fra `requirements-baseline.txt` ved gennemgang af forsøget.
 
-```powershell
-npm.cmd run ml:export -- --mvp-v2-all ../ml/data/feedback-ml-03-source.json
-```
-
-Kør derefter fra `services/ml`. Stien til pilotoversigten peger på projektets private arkiv.
+Følgende historiske kommandoer fra `services/ml` beskriver, hvordan forsøget blev kørt. De er ikke en del af installationen.
 
 ```powershell
-$provenance = 'C:/Users/mega-/Documents/ChatGPT/EKS26 - React + ML/ExploreXP - 30 pilotbesvarelser.json'
+$provenance = 'data/pilot-v2-releases/explorexp-pilot-v2-4c76358bc55fc0b8/ExploreXP - 30 pilotbesvarelser.json'
 $freeze = python -B ml03.py freeze data/feedback-ml-03-source.json --provenance $provenance
 python -B ml03.py primary (Split-Path -Parent $freeze)
 ```

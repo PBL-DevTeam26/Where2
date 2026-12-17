@@ -1,29 +1,96 @@
 # ExploreXP
 
-## Start MVP v2 fra et nyt clone
+ExploreXP hjælper brugeren med at opdage restauranter og museer i København. Præferencequizzen opbygger en profil, **Profil** viser fremdrift og XP, og **Udforsk** viser personlige anbefalinger på et kort.
 
-Brug Docker med Compose, Node.js 22.13+ og Python 3.14 til serving. Kør trinnene fra repositoryets rod i PowerShell. Lad API, ML og Expo køre i hver sin terminal.
+Appen bruger React Native med Expo til web og Android. Express håndterer quiz, profiler og anbefalinger med PostgreSQL og pgvector. Flask rangerer stederne med den medfølgende scikit-learn-model, der kombinerer StandardScaler og logistisk regression med en fast 122-felts inputkontrakt. Træningsgrundlaget består af **30 syntetiske brugerprofiler og 450 stedvurderinger**. [Model og træningsevidens](docs/ml-release-evidence.md)
 
-1. **PostgreSQL.** Kør `docker compose -p explorexp up -d --wait db`. Compose opretter et lokalt volume og binder PostgreSQL til `127.0.0.1:55433`. API'et bruger Compose-konfigurationen som standard.
-2. **ML.** Kør `cd services/ml`, `python -m venv .venv`, `./.venv/Scripts/python.exe -m pip install -r requirements-serving.txt` og `./.venv/Scripts/python.exe app.py`. Flask indlæser den trænede model fra Git. På `http://127.0.0.1:8101/health` skal `mode` være `mvp_v2` og `ready` være `true`.
-3. **API.** Kør `cd services/api`, `npm.cmd ci` og `npm.cmd start`. API'et initialiserer databasen automatisk med katalog v2.3. Den samme bootstrap kan køres separat med `npm.cmd run db:bootstrap`. API'et svarer på `http://127.0.0.1:3101/health`.
-4. **Expo.** Kør `cd apps/mobile`, `Copy-Item .env.example .env`, `npm.cmd ci` og `npm.cmd run start -- --web` på samme computer. Brug computerens LAN-adresse i `.env` og `npm.cmd run start` til Expo Go på telefonen. Installation af pakker og visning af baggrundskortet bruger internetadgang.
+## Installation på Windows
 
-Åbn **Quiz**, gennemfør de to dele og se fremdrift i **Profil**. **Udforsk** viser ML-rangerede anbefalinger, når svarene giver præferencesignaler. Historiske træningsdata ligger separat fra applikationsdatabasen. [Model og træningsevidens](docs/ml-release-evidence.md)
+Brug Git, Docker Desktop med Compose, Node.js og Python 3.14. RC-05 blev verificeret med Node.js 24.20.0, npm 11.8.0, Python 3.14.7, Docker 29.9.3 og Compose v5.7.0. Internetadgang bruges til at hente images og pakker og til at vise kortfliser.
 
-## API i MVP v2
+### 1. Klon repositoryet og start PostgreSQL
 
-- `GET /health` og `GET /api/v1/instance`
-- `POST /api/v1/demo-users`
-- `GET /api/v1/preference-profile` og `PUT /api/v1/preference-profile/quizzes/:id`
-- `GET /api/v1/me/progress`, `GET /api/v1/places` og `GET /api/v1/recommendations`
+Start Docker Desktop, og klon projektet i PowerShell.
 
-Quiz, profil, steder og anbefalinger bruger `X-Explore-User` med brugerens lokale demo-ID. Brug appen på et betroet netværk. Demoidentiteten giver ingen produktionsautentifikation.
+```powershell
+git clone --branch release/exam-cleanup https://github.com/PBL-DevTeam26/Personal-Brain-Library-PBL.git
+cd Personal-Brain-Library-PBL
+docker compose -p explorexp up -d --wait db
+```
 
-## Historik og tests
+Compose opretter et lokalt volume og gør PostgreSQL tilgængelig på `127.0.0.1:55433`.
 
-De fire M1-quizpakker bevares i databasen som historiske seeds. Pilotens registrering og ratingflow bruges af tests med separate databaser. [ML-baseline](docs/ml-baseline-v1.md) · [Pilot 2](docs/pilot-2-readiness.md) · [MVP-pilot](docs/mvp-phase-d-readiness.md)
+Brug `--branch v1.0.0-exam` i klonekommandoen for at hente den fastlåste afleveringsversion.
 
-Kør `npm.cmd test` fra både `services/api` og `apps/mobile`. Kør `python -m unittest -v test_production_model` fra `services/ml` med serving-afhængighederne installeret for at kontrollere modelpakken og datagrundlaget.
+### 2. Start ML-servicen
 
-React Native og Expo bruger Express til quiz, profil og anbefalinger. Express læser PostgreSQL med pgvector og kalder Flask til rangering. Kortet viser stedkataloget med baggrundskort fra OpenStreetMap.
+Kør kommandoerne i en ny PowerShell-terminal fra repositoryets rod.
+
+```powershell
+cd services/ml
+python -m venv .venv
+./.venv/Scripts/python.exe -m pip install -r requirements-serving.txt
+./.venv/Scripts/python.exe app.py
+```
+
+Flask indlæser den trænede model fra repositoryet. Kontrollér `ready: true`, `mode: mvp_v2` og modelversion `explorexp-lr-v2.3-4c76358bc55fc0b8-v1`. [ML-health](http://127.0.0.1:8101/health)
+
+### 3. Start API'et og initialisér databasen
+
+Kør kommandoerne i en ny PowerShell-terminal fra repositoryets rod.
+
+```powershell
+cd services/api
+npm.cmd ci
+npm.cmd start
+```
+
+Opstarten anvender migrations, klargør katalog v2.3 med 50 steder og gør v2-quizzen tilgængelig. Bootstrap kan gentages med samme resultat og opretter ingen pilotrunder eller pilotbrugere. Kør `npm.cmd run db:bootstrap` fra `services/api` for at initialisere databasen separat. Lokal opstart bruger standarderne for Compose og Flask. [API-health](http://127.0.0.1:3101/health) · [API-konfiguration](services/api/.env.example)
+
+### 4. Start Expo Web eller Expo Go
+
+Kør kommandoerne i en ny PowerShell-terminal fra repositoryets rod.
+
+```powershell
+cd apps/mobile
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+npm.cmd ci
+```
+
+**Web på samme computer.** Behold `EXPO_PUBLIC_API_BASE_URL=http://127.0.0.1:3101` i `.env`, og start Expo Web.
+
+```powershell
+npm.cmd run start -- --web
+```
+
+Åbn den webadresse, Metro viser, normalt [http://localhost:8081](http://localhost:8081).
+
+**Fysisk Android.** Brug Expo Go med SDK 58. Forbind telefon og computer til samme betroede Wi-Fi, find computerens IPv4-adresse med `ipconfig`, og stop Metro fra webstarten med Ctrl+C, hvis den kører. Erstat pladsholderen med computerens LAN-IP, og start Expo Go fra terminalen.
+
+```powershell
+$env:EXPO_PUBLIC_API_BASE_URL = 'http://<computerens-LAN-IP>:3101'
+npm.cmd run start -- --go --lan --port 8081
+```
+
+Åbn `http://<computerens-LAN-IP>:3101/health` på telefonen. Når den viser `status: ok`, scan QR-koden fra Metro i Expo Go. Ved timeout skal netværket tillade trafik mellem enheder og adgang til port 3101 og 8081 på computeren.
+
+## Verificeret aflevering
+
+RC-05 er godkendt for clean install, automatiseret Expo Web og manuel test i Expo Go på en fysisk Android-enhed. Den verificerede applikationsrevision er `6df180a603f530a5fa78d486bd5dd46106ea6c58`. Den automatiserede verifikation omfattede 29 API-tests, 10 mobiltests, 33 Python-tests og fem integrationsforløb. PostgreSQL, Express og Flask blev genstartet med bevarede profiler og quizfremskridt.
+
+Prøv **Quiz** med en ny profil ved 0 XP og level 1. Gem første del, luk appen, og genoptag fra **Profil**. Begge gennemførte dele giver 200 XP og level 2. I **Udforsk** kan du se ML-rangeringen, åbne et sted på kortet og prøve både at afvise og at tillade placering.
+
+## Kendte begrænsninger
+
+- Appen er en lokal demo med enhedsbaserede bruger-ID'er uden produktionsautentifikation. Brug et betroet netværk.
+- Kataloget dækker 50 steder i København. Kortfliser afhænger af OpenStreetMap, og visning af steder i nærheden kræver placeringstilladelse.
+- Anbefalingerne er evalueret på syntetiske profiler. Ved utilgængelig Flask bruger appen den regelbaserede rangering `preference_match`.
+- Npm-auditen i RC-05 havde tre moderate poster knyttet til `minimatch` i Expo-værktøjskæden.
+
+## Fagligt materiale
+
+- [Dataarkitektur](docs/data-architecture.md) og [valg af model og serving](docs/ml-04-model-selection-and-serving.md)
+- [Personaoversigt](services/ml/data/pilot-v2-releases/explorexp-pilot-v2-4c76358bc55fc0b8/testpersoner-og-profiler.md)
+- [Oprindelige vurderinger](services/ml/data/pilot-v2-releases/explorexp-pilot-v2-4c76358bc55fc0b8/original.json) og [harmoniseret træningsdatasæt](services/ml/data/pilot-v2-releases/explorexp-pilot-v2-4c76358bc55fc0b8/harmonized-v2.3.json)
+- [Primær evaluering](docs/ml-03-dataset-and-primary-experiment.md), [evalueringsresultater](services/ml/artifacts/ml-03b/6e22a09c9688ffdb/metrics.json) og [følsomhedsanalyse](docs/ml-03-sensitivity-and-model-analysis.md)
+- [Modelmetadata](services/ml/artifacts/production/explorexp-lr-v2.3-4c76358bc55fc0b8-v1/manifest.json) og [dataproveniens](services/ml/data/pilot-v2-releases/explorexp-pilot-v2-4c76358bc55fc0b8/ml-03a.json)

@@ -11,7 +11,7 @@ import pg from 'pg';
 
 const database = new URL(process.env.DATABASE_URL);
 if (!['localhost', '127.0.0.1'].includes(database.hostname)) throw new Error('Use local PostgreSQL for this test');
-const name = 'explorexp_mvp_ml_test_' + randomUUID().replaceAll('-', '').slice(0, 12);
+const name = 'where2_mvp_ml_test_' + randomUUID().replaceAll('-', '').slice(0, 12);
 database.pathname = '/postgres';
 const admin = new pg.Client({ connectionString: database.href });
 const python = process.env.MVP_TEST_PYTHON ?? 'python';

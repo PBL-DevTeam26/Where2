@@ -11,7 +11,7 @@ import pg from 'pg';
 
 const url = new URL(process.env.DATABASE_URL);
 if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Use local PostgreSQL for the isolated V2 test');
-const target = 'explorexp_mvp_v2_test_' + randomUUID().replaceAll('-', '').slice(0, 12);
+const target = 'where2_mvp_v2_test_' + randomUUID().replaceAll('-', '').slice(0, 12);
 url.pathname = '/postgres';
 const admin = new pg.Client({ connectionString: url.href });
 await admin.connect();
@@ -225,7 +225,7 @@ try {
     assert.deepEqual(await request(pilot, user), reflection);
 
     if (process.env.MVP_V2_TEST_PYTHON) {
-      const directory = await mkdtemp(join(tmpdir(), 'explorexp-v2-test-'));
+      const directory = await mkdtemp(join(tmpdir(), 'where2-v2-test-'));
       const path = join(directory, 'ratings.json');
       try {
         await writeFile(path, JSON.stringify(combined), 'utf8');

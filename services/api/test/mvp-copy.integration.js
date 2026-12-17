@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import 'dotenv/config';
 
 const target = process.env.MVP_COPY_DB || '';
-if (!/^explorexp_mvp_copy_[a-f0-9]+$/.test(target)) throw new Error('Set MVP_COPY_DB to a verified disposable PostgreSQL copy');
+if (!/^where2_mvp_copy_[a-f0-9]+$/.test(target)) throw new Error('Set MVP_COPY_DB to a verified disposable PostgreSQL copy');
 const url = new URL(process.env.DATABASE_URL);
 if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Expected the local Docker PostgreSQL instance');
 url.pathname = '/' + target;

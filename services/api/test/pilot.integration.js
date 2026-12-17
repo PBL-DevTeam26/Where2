@@ -11,7 +11,7 @@ const url = new URL(process.env.DATABASE_URL);
 if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Use local PostgreSQL for this test');
 const admin = new pg.Client({ connectionString: url.href });
 // Only this newly created database receives test profiles, ratings and mutations.
-const name = 'explorexp_pilot2_test_' + randomBytes(6).toString('hex');
+const name = 'where2_pilot2_test_' + randomBytes(6).toString('hex');
 let created = false;
 let pool;
 let server;

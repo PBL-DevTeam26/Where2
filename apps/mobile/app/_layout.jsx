@@ -32,7 +32,7 @@ function Screens() {
             </Pressable>
           ),
         }}>
-          <Stack.Screen name="index" options={{title: `ExploreXP · Person ${person.number}`}}/>
+          <Stack.Screen name="index" options={{title: `Where2 · Person ${person.number}`}}/>
           <Stack.Screen name="quiz/index" options={{title: 'Præferencequiz'}}/>
           <Stack.Screen name="quiz/preferences" options={{title: 'Præferencequiz'}}/>
           <Stack.Screen name="explore" options={{title: 'Udforsk kortet'}}/>

@@ -5,7 +5,7 @@ import 'dotenv/config';
 
 const target = process.env.MVP_COPY_DB ?? '';
 const url = new URL(process.env.DATABASE_URL);
-if (!/^explorexp_mvp_copy_[a-f0-9]+$/.test(target) || !['localhost', '127.0.0.1'].includes(url.hostname)) {
+if (!/^where2_mvp_copy_[a-f0-9]+$/.test(target) || !['localhost', '127.0.0.1'].includes(url.hostname)) {
   throw new Error('Use a verified disposable copy of the local Docker database');
 }
 url.pathname = '/' + target;

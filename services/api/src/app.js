@@ -11,7 +11,7 @@ export function createApp() {
  const app=express();
  app.use(cors()); // Local demo only. Configure origin and authentication before production.
  app.use(express.json({limit:'64kb'}));
- app.get('/health',(_req,res)=>res.json({status:'ok',service:'explorexp-api'}));
+ app.get('/health',(_req,res)=>res.json({status:'ok',service:'where2-api'}));
  app.get('/api/v1/instance',async(_req,res,next)=>{
   try{
    const r=await pool.query('SELECT id FROM app_instance WHERE singleton=true');

@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "ExploreXP",
-    "slug": "explorexp",
-    "scheme": "explorexp",
+    "name": "Where2",
+    "slug": "where2",
+    "scheme": "where2",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "plugins": [
       "expo-router",
       ["expo-location", {
-        "locationWhenInUsePermission": "ExploreXP bruger din placering til at vise steder i nærheden.",
+        "locationWhenInUsePermission": "Where2 bruger din placering til at vise steder i nærheden.",
         "locationAlwaysAndWhenInUsePermission": false,
         "locationAlwaysPermission": false,
         "motionUsagePermission": false

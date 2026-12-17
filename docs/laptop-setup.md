@@ -9,9 +9,9 @@ PC og laptop bruger hver sin lokale PostgreSQL-database og Docker-volumen. GitHu
 Installer Git, Node.js 22.13+ og Docker Desktop. Start Docker Desktop.
 
 ```powershell
-git clone --branch feat/explorexp-m1 https://github.com/PBL-DevTeam26/Personal-Brain-Library-PBL.git
-cd Personal-Brain-Library-PBL
-docker compose -p explorexp-m1 up -d --wait db
+git clone --branch feat/explorexp-m1 https://github.com/PBL-DevTeam26/where2.git
+cd where2
+docker compose -p where2 up -d --wait db
 cd services/api
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm.cmd ci
@@ -20,7 +20,7 @@ npm.cmd run db:seed
 npm.cmd run dev
 ```
 
-Brug det samme Compose-projektnavn `explorexp-m1` ved senere opstarter. Laptoppen bruger sin egen volumen, også selv om navnet er det samme som på PC'en. Hvis port 55433 allerede er optaget på laptoppen, stop og undersøg hvilken lokal database der bruger den; slet ikke dens volumen for at frigøre porten.
+Brug det samme Compose-projektnavn `where2` ved senere opstarter. Laptoppen bruger sin egen volumen, også selv om navnet er det samme som på PC'en. Hvis port 55433 allerede er optaget på laptoppen, stop og undersøg hvilken lokal database der bruger den; slet ikke dens volumen for at frigøre porten.
 
 Kontrollér API'et på `http://localhost:3101/health`. Kør `npm.cmd run places:import` fra `services/api` i en anden terminal for at fylde kortet med OSM-steder. Du kan bruge quizzerne, mens Overpass er utilgængelig.
 

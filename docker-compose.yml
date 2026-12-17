@@ -1,18 +1,19 @@
+name: where2
 services:
   db:
     image: pgvector/pgvector:0.8.7-pg17-trixie
     environment:
-      POSTGRES_DB: explorexp
-      POSTGRES_USER: explorexp
-      POSTGRES_PASSWORD: explorexp_local_only
+      POSTGRES_DB: where2
+      POSTGRES_USER: where2
+      POSTGRES_PASSWORD: where2_local_only
     ports:
       - "127.0.0.1:55433:5432"
     volumes:
-      - explorexp_pgdata:/var/lib/postgresql/data
+      - where2_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U explorexp -d explorexp"]
+      test: ["CMD-SHELL", "pg_isready -U where2 -d where2"]
       interval: 5s
       timeout: 3s
       retries: 15
 volumes:
-  explorexp_pgdata:
+  where2_pgdata:

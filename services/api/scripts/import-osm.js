@@ -8,7 +8,7 @@ const catalog = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-cat
 const bbox='55.62,12.47,55.75,12.67';
 const q=`[out:json][timeout:60];(nwr["amenity"="restaurant"](${bbox});nwr["tourism"="museum"](${bbox}););out center;`;
 const endpoint=process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
-const userAgent='Where2/0.1 (educational Copenhagen restaurant and museum map import; +https://github.com/PBL-DevTeam26/Personal-Brain-Library-PBL)';
+const userAgent='Where2/0.1 (educational Copenhagen restaurant and museum map import; +https://github.com/PBL-DevTeam26/where2)';
 const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),70000);
 const tagFeatures=(kind,tags)=>{
   const f=osmTagFeatures(kind,tags);

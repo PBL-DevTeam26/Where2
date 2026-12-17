@@ -20,15 +20,15 @@ Brug Git, Docker Desktop med Compose, Node.js og Python 3.14. RC-05 blev verific
 
 ### 1. Klon repositoryet og start PostgreSQL
 
-Start Docker Desktop. Har du allerede projektet, så åbn PowerShell i projektmappen og kør kun Docker-kommandoen. Klonekommandoen henter den udgivne version før cleanup 2.
+Start Docker Desktop. Har du allerede projektet, så åbn PowerShell i projektmappen og kør kun Docker-kommandoen.
 
 ```powershell
-git clone --branch release/exam-cleanup https://github.com/PBL-DevTeam26/Personal-Brain-Library-PBL.git
-cd Personal-Brain-Library-PBL
-docker compose -p explorexp up -d --wait db
+git clone --branch release/final-polish https://github.com/PBL-DevTeam26/where2.git
+cd where2
+docker compose -p where2 up -d --wait db
 ```
 
-Compose gør PostgreSQL tilgængelig på `127.0.0.1:55433`. Behold projektnavnet `explorexp`, så Docker finder den samme database ved næste start. Ældre navne findes også i gemte profilnøgler, Androids pakke-ID og versionsstyrede ML-filer.
+Compose starter databasen `where2` på `127.0.0.1:55433`. Data gemmes i volumenet `where2_where2_pgdata`. Ved næste opstart kan du køre `docker compose up -d --wait db` fra projektmappen.
 
 Brug `--branch v1.0.0-exam` i klonekommandoen for at hente den fastlåste afleveringsversion.
 

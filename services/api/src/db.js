@@ -2,7 +2,7 @@ import 'dotenv/config';
 import pg from 'pg';
 
 // Public local defaults match docker-compose.yml. DATABASE_URL overrides them.
-const localDatabaseUrl = 'postgres://explorexp:explorexp_local_only@127.0.0.1:55433/explorexp';
+const localDatabaseUrl = 'postgres://where2:where2_local_only@127.0.0.1:55433/where2';
 export const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL || localDatabaseUrl });
 
 export async function transact(action) {

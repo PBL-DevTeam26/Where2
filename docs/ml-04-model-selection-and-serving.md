@@ -24,7 +24,7 @@ python -B app.py
 
 Porten er som standard 8101. Flask eksponerer modelversionen på `/health` og accepterer op til 100 steder i en v2-batch på `/predict`. Deployment skal bruge samme biblioteksversioner som bundle-manifestet og placere det betroede artefakt på Flask-værten. Projektets Flask-startkommando og Express-identitet er til den eksisterende lokale projektopsætning.
 
-Start Express med projektets sædvanlige PostgreSQL-konfiguration og `ML_URL` sat til Flask. Express anvender migration 007 ved opstart. Almindelige brugere svarer på den eksisterende v2-quiz via **Præferencequiz til anbefalinger** i mobilappen. Svarene gemmes adskilt fra pilotdata under `/api/v1/preference-profile`. En færdig profil med signaler kan give anbefalinger med det samme uden ratings eller pilottilmelding.
+Start Express med projektets sædvanlige PostgreSQL-konfiguration og `ML_URL` sat til Flask. Express anvender migration 007 ved opstart. Åbn **Quiz** i mobilappen. Svarene gemmes under `/api/v1/preference-profile`, og en færdig profil med signaler giver personlige anbefalinger. Flask serverer v2-kontrakten. De historiske modeller kan stadig evalueres med trænings- og evalueringskoden.
 
 `/api/v1/recommendations` returnerer `trained_model`, `preference_match` eller `mvp_catalog` for MVP-kataloget. En ufuldstændig eller inkompatibel ML-batch udløser fallback for hele listen. Rangering bruger faldende score og fast sted-ID som tie-breaker. Appen viser kilden og rækkefølgen. Ved eksplicit vegetarisk krav indgår kun restauranter med `primary` eller `offered` for `plant_based`. Andre stedtyper påvirkes ikke af kostkravet. Katalogets dokumentation gælder stedets tilbud. Brugeren henvises til den aktuelle menu før besøget.
 

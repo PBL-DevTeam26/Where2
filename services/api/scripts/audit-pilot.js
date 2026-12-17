@@ -70,7 +70,7 @@ try {
   const verified = catalog.filter(place => Object.keys(place.features).length > 0 && Object.keys(place.features).every(code =>
     typeof place.evidence?.[code]?.detail === 'string' && /^https:\/\//.test(place.evidence[code].url))).length;
   console.log(JSON.stringify({ status: errors.length ? 'BLOCKED' : 'READY', pilot: PILOT,
-    recruitmentOpen: process.env.PILOT2_OPEN === '1', byKind, verified, catalogSize: catalog.length,
+    byKind, verified, catalogSize: catalog.length,
     verifiedShare: catalog.length ? verified / catalog.length : 0, responses,
     positiveShare: labels.length ? responses.positive / labels.length : null,
     targetNewParticipants: 10, enrolled: participants.length,

@@ -1,11 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Router } from 'express';
-import { pool, transact } from './db.js';
-export { transact } from './db.js';
-import { pilotCatalog } from './pilot-data.js';
+import { pool, transact } from '../../src/db.js';
+import { pilotCatalog } from '../../src/pilot-data.js';
 import {
   PILOT, TOTAL, catalogProblems, definition, preferenceProfile, quizAnswers, selectPilotPlaces,
-} from './pilot-domain.js';
+} from '../../src/pilot-domain.js';
 
 class PilotError extends Error {
   constructor(status, message) {
@@ -14,11 +13,7 @@ class PilotError extends Error {
   }
 }
 
-export function pilotIsOpen() {
-  return process.env.PILOT2_OPEN === '1';
-}
-
-export async function getDefinition(db) {
+async function getDefinition(db) {
   const { rows: [row] } = await db.query('SELECT definition FROM pilot_versions WHERE id=$1', [PILOT]);
   if (!isDeepStrictEqual(row?.definition, definition)) throw new PilotError(503, 'Pilotversionen er ikke klargjort.');
   return row.definition;
@@ -56,11 +51,11 @@ async function state(db, config, userId) {
     nextPlace: next ? { position: next.position, name: next.name, kind: next.kind, description: next.description } : null };
 }
 
-export function pilotRouter() {
+export function pilotRouter(isOpen) {
   const router = Router();
   router.use((req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (!pilotIsOpen()) return res.status(503).json({ error: { message: 'Pilot 2 er ikke åbnet for deltagelse.' } });
+    if (!isOpen()) return res.status(503).json({ error: { message: 'Pilot 2 er ikke åbnet for deltagelse.' } });
     next();
   });
 

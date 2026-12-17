@@ -11,7 +11,6 @@
     "db:seed": "node scripts/seed.js",
     "places:import": "node scripts/import-osm.js",
     "places:backfill-osm-features": "node scripts/backfill-osm-features.js",
-    "pilot:prepare": "node scripts/prepare-pilot.js",
     "pilot:audit": "node scripts/audit-pilot.js",
     "pilot:test:e2e": "node test/pilot.integration.js",
     "catalog:validate": "node scripts/mvp-catalog.js validate",
@@ -20,9 +19,6 @@
     "catalog:audit": "node scripts/mvp-catalog.js audit",
     "catalog:activate": "node scripts/mvp-catalog.js activate",
     "catalog:test:copy": "node test/mvp-copy.integration.js",
-    "mvp-pilot:prepare": "node scripts/prepare-mvp-pilot.js",
-    "mvp-pilot:prepare:v1": "node scripts/prepare-mvp-pilot.js --v1",
-    "mvp-pilot:prepare:v2": "node scripts/prepare-mvp-pilot.js --v2",
     "mvp-pilot:test:copy": "node test/mvp-pilot.integration.js",
     "ml:export": "node scripts/export-feedback.js",
     "test": "node --test test/*.test.js"

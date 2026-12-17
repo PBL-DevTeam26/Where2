@@ -1,8 +1,8 @@
 # Pilotopfølgning og ML-02
 
-## Åbn piloten for de næste 20 deltagere
+## Historisk pilotforløb
 
-Genstart API’et på værtsmaskinen fra den opdaterede checkout og brug den eksisterende pilotdatabase. På Windows starter `start-pilot-v2.ps1` API og Expo med pilotflowet åbent. Deltagerne scanner værtens Expo-QR i Expo Go på samme netværk, vælger **Åbn MVP-piloten** og giver samtykke. Brug én ny deltageridentitet pr. testperson. Deltagere med et eksisterende forløb genoptager det med samme identitet.
+Ved pilotens åbning brugte værtsmaskinen den daværende pilotdatabase og et særskilt startscript. Deltagerne åbnede pilotruten i Expo Go og gav samtykke. Den aktive MVP bruger nu præferencequizzen fra piloten. Se [MVP-opstart](../README.md) og de [bevarede træningsdata](ml-release-evidence.md).
 
 Den første runde beholder pladser P01–P10 og katalog `mvp-catalog-v2`. Efter de første 10 tilmeldinger optager API’et nye deltagere på P11–P30 i `explorexp-pilot-v2.3-round-3`, der har sit eget låste katalog-snapshot. Grænsen gælder tilmeldinger, så en ufuldstændig deltager beholder sin plads. Målet er 450 numeriske ratings. `Ved ikke` og `Spring over` afslutter den pågældende tildeling uden at give en numerisk rating.
 
@@ -10,7 +10,7 @@ Runde 3 har 15 forskellige steder pr. person med otte restauranter og syv museer
 
 ## Eksport og versionering
 
-Kør fra `services/api`:
+Kør fra `services/api` mod en eksisterende historisk database med vurderinger:
 
 ```powershell
 npm.cmd run ml:export -- --mvp-v2-all

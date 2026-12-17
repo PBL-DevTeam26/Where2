@@ -138,26 +138,6 @@ Her er to komplette eksempler fra den isolerede kopi med udskiftede testdeltager
 - Kun gemte quizpakker og vurderinger synkroniseres. Ugemte valg på en åben quizside kan mistes ved genstart. Pilotens demoidentitet er et pseudonymt UUID gemt lokalt på enheden. Brug et kontrolleret forsøgsnetværk, og bevar enhedens profil ved genoptagelse.
 - Fordelingen måler tildelinger. Deltagere, der stopper undervejs, kan ændre den faktiske eksponering og labelbalance. 10 deltagere giver højst 150 svar, og skips reducerer antallet af træningsrækker.
 
-## Åbning efter godkendelse
+## Historisk åbning af piloten
 
-1. Kør `npm.cmd run db:migrate` og `npm.cmd run mvp-pilot:prepare:v1` fra `services/api`. Begge kan gentages. Bekræft at den aktive katalogversion er `mvp-catalog-v1`, og at MVP-eksporten er tom før første deltager.
-2. Afprøv telefonen mod en isoleret testkopi først. Brug computer og telefon på samme betroede Wi-Fi. Angiv computerens LAN-IP i Expo-konfigurationen, og kontroller `/health` fra telefonen.
-3. Efter godkendelse køres disse kommandoer fra `services/api` i en separat PowerShell-terminal.
-
-   ```powershell
-   $env:MVP_PILOT_OPEN = '1'
-   $env:PILOT2_OPEN = '0'
-   npm.cmd start
-   ```
-
-4. Kør disse kommandoer fra `apps/mobile` i en anden terminal. Erstat `<computerens-LAN-IP>` med computerens IPv4-adresse på samme netværk som telefonen. Åbn appen i Expo Go, og vælg **Åbn MVP-piloten**.
-
-   ```powershell
-   $env:EXPO_PUBLIC_MVP_PILOT = '1'
-   $env:EXPO_PUBLIC_PILOT2 = '0'
-   $env:EXPO_PUBLIC_API_BASE_URL = 'http://<computerens-LAN-IP>:3101'
-   npx.cmd expo start --lan --clear
-   ```
-
-5. Opret en separat profil for hver deltager via **Opret profil til næste deltager**. Genoptagelse bruger den samme profil. Efter runden sættes `MVP_PILOT_OPEN=0`, og API’et genstartes før en privat eksport. Brug version, runde og antal validerede labels i indsamlingsloggen.
-
+Den oprindelige åbning brugte katalog v1, særskilt pilotklargøring og en Expo-rute til samtykke og stedvurderinger. Det automatiserede historiske forløb er bevaret i [pilotens test mod en disponibel databasekopi](../services/api/test/mvp-pilot.integration.js). Den aktive app startes via [README](../README.md).

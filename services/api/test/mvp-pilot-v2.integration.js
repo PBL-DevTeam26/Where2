@@ -19,11 +19,9 @@ try {
   await admin.query('CREATE DATABASE ' + target);
   url.pathname = '/' + target;
   process.env.DATABASE_URL = url.href;
-  delete process.env.MVP_PILOT_OPEN;
-  delete process.env.MVP_CATALOG_ENABLED;
   const { pool } = await import('../src/db.js');
-  const { createApp } = await import('../src/app.js');
-  const { transact } = await import('../src/pilot.js');
+  const { createHistoricalApp } = await import('./fixtures/historical-app.js');
+  const { transact } = await import('../src/db.js');
   const { prepareMvpPilot, prepareMvpPilotV2, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
   const { migrate } = await import('../src/migrations.js');
   const initializePilotDatabase = async db => {
@@ -34,6 +32,7 @@ try {
   const { MVP_PILOT_V2, MVP_PILOT_V23, ORDINAL_PILOTS, pilotDefinitionV2, pilotDefinitionV23 } =
     await import('../src/mvp-pilot-v2.js');
   let server;
+  const settings = { mvpPilotOpen: true };
   try {
     assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
     const first = await transact(initializePilotDatabase);
@@ -44,7 +43,7 @@ try {
       await prepareMvpPilot(db);
     });
 
-    server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
+    server = createHistoricalApp(settings).listen(0, '127.0.0.1');
     await once(server, 'listening');
     const base = 'http://127.0.0.1:' + server.address().port + '/api/v1';
     const pilot = '/mvp-pilot';
@@ -236,7 +235,7 @@ try {
         await rmdir(directory);
       }
     }
-    process.env.MVP_PILOT_OPEN = '0';
+    settings.mvpPilotOpen = false;
     await request(pilot, user, 'GET', undefined, 503);
     console.log('30 ordinal participants, 450 assignments, 448 exported numeric ratings, and original round preserved.');
   } finally {

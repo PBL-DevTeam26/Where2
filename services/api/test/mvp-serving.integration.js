@@ -34,8 +34,6 @@ try {
   created = true;
   database.pathname = '/' + name;
   process.env.DATABASE_URL = database.href;
-  process.env.MVP_PILOT_OPEN = '1';
-  process.env.MVP_CATALOG_ENABLED = '0';
 
   flask = spawn(python, ['-B', '-u', '-c', [
     'from app import app',
@@ -124,8 +122,16 @@ try {
   assert.equal(health.mvp_model_version, 'explorexp-lr-v2.3-4c76358bc55fc0b8-v1');
   for (const path of ['/quizzes', '/pilot-2', '/mvp-pilot', '/survey']) {
     await request(path, restaurant, 'GET', undefined, 404);
+    await request(path, '', 'GET', undefined, 404);
   }
+  for (const pilot of ['/pilot-2', '/mvp-pilot']) {
+    await request(pilot + '/consent', '', 'POST', { accepted: true }, 404);
+    await request(pilot + '/quizzes/restaurant', restaurant, 'PUT', { answers: [] }, 404);
+    await request(pilot + '/ratings/1', restaurant, 'PUT', { rating: 5 }, 404);
+  }
+  await request('/mvp-pilot/reflection', restaurant, 'PUT', {}, 404);
   await request('/places/example/feedback', restaurant, 'POST', { interested: true }, 404);
+  await request('/me/progress', '', 'GET', undefined, 401);
   await pool.query('INSERT INTO xp_events(user_id,event_key,amount) VALUES($1,$2,$3)',
     [restaurant, 'quiz:legacy-test', 400]);
   assert.deepEqual(await request(progress, restaurant), {
@@ -136,6 +142,7 @@ try {
   assert.equal(initial.catalogVersion, 'mvp-catalog-v2.3-exam-2026-12-09');
   assert.equal(initial.profileStatus, 'incomplete');
   assert.equal(initial.items.length, 50);
+  assert.deepEqual(await request('/places', restaurant), initial.items);
   assert.ok(initial.items.every(place => place.matchScore === undefined));
 
   async function fill(user, choices, onSave) {

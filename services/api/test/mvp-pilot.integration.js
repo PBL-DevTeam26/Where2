@@ -10,13 +10,14 @@ if (!/^explorexp_mvp_copy_[a-f0-9]+$/.test(target) || !['localhost', '127.0.0.1'
 }
 url.pathname = '/' + target;
 process.env.DATABASE_URL = url.href;
-process.env.MVP_PILOT_OPEN = '0';
+const settings = { mvpPilotOpen: false };
 const { pool } = await import('../src/db.js');
-const { createApp } = await import('../src/app.js');
+const { createHistoricalApp } = await import('./fixtures/historical-app.js');
 const { exportMvpFeedback, prepareMvpPilot } = await import('../src/mvp-pilot-data.js');
 const { MVP_PILOT, positiveCodes, vectorKey } = await import('../src/mvp-pilot-domain.js');
-const { transact } = await import('../src/pilot.js');
-const migration = await readFile(new URL('../../../database/migrations/005_mvp_pilot.sql', import.meta.url), 'utf8');
+const { transact } = await import('../src/db.js');
+const migrations = await Promise.all(['005_mvp_pilot.sql', '006_mvp_pilot_v2.sql'].map(file =>
+  readFile(new URL('../../../database/migrations/' + file, import.meta.url), 'utf8')));
 const fingerprint = async () => {
   const results = [];
   for (const table of ['pilot_versions','pilot_places','pilot_participants','pilot_assignments','pilot1_feedback_archive',
@@ -29,7 +30,7 @@ const fingerprint = async () => {
 };
 
 assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
-const server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
+const server = createHistoricalApp(settings).listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = 'http://127.0.0.1:' + server.address().port + '/api/v1';
 const request = async (path, user, method = 'GET', body, expected = 200) => {
@@ -46,14 +47,13 @@ const demo = '00000000-0000-4000-8000-000000000001';
 try {
   const legacy = await fingerprint();
   assert.equal(legacy[4].count, 75);
-  await pool.query(migration);
-  await pool.query(migration);
+  for (const migration of [...migrations, ...migrations]) await pool.query(migration);
   assert.equal((await transact(prepareMvpPilot)).inserted, true);
   assert.equal((await transact(prepareMvpPilot)).inserted, false);
   assert.deepEqual(await exportMvpFeedback(pool), []);
   await request(pilot, demo, 'GET', undefined, 503);
   await request(pilot + '/consent', demo, 'POST', consent, 503);
-  process.env.MVP_PILOT_OPEN = '1';
+  settings.mvpPilotOpen = true;
   const people = [];
   for (let i = 0; i < 10; i++) {
     const { userId } = await request('/demo-users', demo, 'POST', {}, 201);
@@ -135,7 +135,7 @@ try {
   assert.deepEqual(rows, await exportMvpFeedback(pool));
   assert(rows.every(row => row.profile_as_of < row.rated_at && row.position !== 2));
   assert.deepEqual(await fingerprint(), legacy);
-  process.env.MVP_PILOT_OPEN = '0';
+  settings.mvpPilotOpen = false;
   await request(pilot, people[0], 'GET', undefined, 503);
   // Explicit test-only export is kept under the ignored artifacts directory.
   if (process.env.MVP_COPY_EXPORT === '1') {

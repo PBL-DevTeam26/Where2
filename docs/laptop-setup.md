@@ -1,5 +1,7 @@
 # Start på en anden computer
 
+Denne vejledning beskriver M1-opstarten og dens oprindelige profilskifte. Brug [README](../README.md) til at installere den afleverede MVP v2.
+
 PC og laptop bruger hver sin lokale PostgreSQL-database og Docker-volumen. GitHub indeholder kode og seeddata, ikke personernes svar eller de importerede OSM-steder. En ny laptop får derfor et tomt datasæt. Eksisterende svar skal overføres med en separat databasebackup, hvis de skal bruges dér.
 
 ## Første start på laptop (PowerShell)

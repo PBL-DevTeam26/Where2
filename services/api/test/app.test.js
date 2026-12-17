@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createApp } from '../src/app.js';
 import { pool } from '../src/db.js';
+import { createHistoricalApp } from './fixtures/historical-app.js';
 
 const userId = '00000000-0000-4000-8000-000000000001';
 const result = (rows) => ({ rows, rowCount: rows.length });
 
-async function withApi(t, queries, run) {
+async function withApi(t, queries, run, app = createHistoricalApp()) {
  const queue = [...queries];
  t.mock.method(pool, 'query', async (sql, params) => {
   if (sql === 'SELECT id FROM users WHERE id=$1') {
@@ -20,7 +21,7 @@ async function withApi(t, queries, run) {
   assert.deepEqual(params, expected.params);
   return result(expected.rows);
  });
- const server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
+ const server = app.listen(0, '127.0.0.1');
  await once(server, 'listening');
  try {
   await run(async (path, options = {}) => {
@@ -38,7 +39,7 @@ async function withApi(t, queries, run) {
 test('Database identity is available before user authentication',async t=>{
  await withApi(t,[{sql:/SELECT id FROM app_instance/,params:undefined,rows:[{id:'database-1'}]}],async request=>{
   assert.deepEqual(await request('/instance'),{status:200,body:{instanceId:'database-1'}});
- });
+ }, createApp());
 });
 
 test('Quiz list uses the authenticated user and returns completion state', async t => {
@@ -62,12 +63,6 @@ test('Progress uses the authenticated user for XP, preferences and completed qui
 });
 
 test('Recommendations use the authenticated user and preserve baseline fallback', async t => {
- const configuredCatalog = process.env.MVP_CATALOG_ENABLED;
- process.env.MVP_CATALOG_ENABLED = '0';
- t.after(() => {
-  if (configuredCatalog === undefined) delete process.env.MVP_CATALOG_ENABLED;
-  else process.env.MVP_CATALOG_ENABLED = configuredCatalog;
- });
  t.mock.method(globalThis, 'fetch', globalThis.fetch);
  const httpFetch = globalThis.fetch;
  t.mock.method(globalThis, 'fetch', async (url, options) => {
@@ -82,7 +77,7 @@ test('Recommendations use the authenticated user and preserve baseline fallback'
   assert.deepEqual(await request('/recommendations'), { status: 200, body: {
    source: 'baseline', items: [{ ...place, matchScore: 1, feedback: null }]
   }});
- });
+ }, createHistoricalApp({ catalogEnabled: false }));
 });
 
 test('Quiz detail still groups questions and options', async t => {

@@ -1,7 +1,6 @@
 import json
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 import numpy as np
 
@@ -10,14 +9,6 @@ from mvp_features import (
     CONTRACT_V2, CONTRACT_VERSION, ENCODER_VERSION, FEATURES, INPUT_NAMES, INPUT_NAMES_V2,
     mvp_training_samples, mvp_vector, mvp_vector_v2,
 )
-
-
-class FakeModel:
-    classes_ = [0, 1]
-
-    def predict_proba(self, rows):
-        self.input = np.asarray(rows)
-        return np.asarray([[0.4, 0.6] for _ in rows])
 
 
 class MvpFeatureTests(unittest.TestCase):
@@ -41,7 +32,7 @@ class MvpFeatureTests(unittest.TestCase):
         self.assertNotEqual(mvp_vector({}, self.place, 'restaurant')[start+1],
                             mvp_vector({code: 0}, self.place, 'restaurant')[start+1])
 
-    def test_inference_matches_training_encoder_and_rejects_legacy_contract(self):
+    def test_historical_training_encoder_is_preserved_and_serving_requires_v2(self):
         sample = {'user_id': 'user', 'place_id': 'new-place', 'contract_version': CONTRACT_VERSION,
                   'encoder_version': ENCODER_VERSION, 'label': True, 'kind': 'restaurant',
                   'profile_as_of': '2026-01-01T00:00:00Z', 'rated_at': '2026-01-01T00:00:01Z',
@@ -50,15 +41,11 @@ class MvpFeatureTests(unittest.TestCase):
         self.assertEqual(list(y), [1])
         self.assertEqual(list(users), ['user'])
         self.assertEqual(list(places), ['new-place'])
-        model = FakeModel()
+        np.testing.assert_array_equal(x[0], mvp_vector(sample['preferences'], self.place, 'restaurant'))
         metadata = {key: sample[key] for key in ('contract_version', 'encoder_version')}
         body = {**metadata, 'preferences': sample['preferences'],
                 'places': [{'id': 'new-place', 'kind': 'restaurant', 'features': self.place}]}
-        with patch.object(inference, 'MODEL', model), patch.object(inference, 'META', {**metadata, 'input_features': INPUT_NAMES}):
-            client = inference.app.test_client()
-            self.assertEqual(client.post('/predict', json=body).status_code, 200)
-            np.testing.assert_array_equal(x, model.input)
-            self.assertEqual(client.post('/predict', json={**body, 'encoder_version': 'old'}).status_code, 409)
+        self.assertEqual(inference.app.test_client().post('/predict', json=body).status_code, 409)
         with self.assertRaises(ValueError):
             mvp_training_samples([{**sample, 'profile_as_of': sample['rated_at']}])
         with self.assertRaises(ValueError):

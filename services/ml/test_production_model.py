@@ -37,6 +37,10 @@ class ProductionEncoderTests(unittest.TestCase):
                        'encoder_version': 'unsupported'}
             self.assertEqual(service.app.test_client().post('/predict', json=payload).status_code, 409)
 
+    def test_serving_does_not_accept_legacy_prediction_payloads(self):
+        response = service.app.test_client().post('/predict', json={'preferences': {}, 'places': []})
+        self.assertEqual(response.status_code, 409)
+
 
 class ProductionBundleTests(unittest.TestCase):
     def setUp(self):

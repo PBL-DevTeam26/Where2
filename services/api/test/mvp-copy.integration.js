@@ -13,10 +13,9 @@ const url = new URL(process.env.DATABASE_URL);
 if (!['localhost', '127.0.0.1'].includes(url.hostname)) throw new Error('Expected the local Docker PostgreSQL instance');
 url.pathname = '/' + target;
 process.env.DATABASE_URL = url.href;
-process.env.MVP_CATALOG_ENABLED = '1';
 
 const { pool } = await import('../src/db.js');
-const { createApp } = await import('../src/app.js');
+const { createHistoricalApp } = await import('./fixtures/historical-app.js');
 const { exportFeedback, preparePilot } = await import('../src/pilot-data.js');
 const { MVP_CATALOG, activateMvpRelease, auditMvpRelease, fileDigest, readMvpCatalog, sealMvpCatalog } = await import('../src/mvp-catalog.js');
 const manifestBytes = await readFile(new URL('../../../database/seeds/mvp-catalog-v1.json', import.meta.url));
@@ -108,7 +107,7 @@ try {
   await assert.rejects(client.query(`INSERT INTO pilot_places SELECT * FROM pilot_places WHERE version=$1 LIMIT 1`, [MVP_CATALOG]), /cannot receive/);
   await assert.rejects(client.query("UPDATE mvp_catalog_state SET version='pilot-2-v1'"), /sealed catalog/);
 
-  server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
+  server = createHistoricalApp().listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = `http://127.0.0.1:${server.address().port}/api/v1`;
   const headers = { 'X-Explore-User': '00000000-0000-4000-8000-000000000001', 'Content-Type': 'application/json' };

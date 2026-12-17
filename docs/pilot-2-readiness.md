@@ -1,5 +1,7 @@
 # ExploreXP M1 · Pilot 2-readiness
 
+Historisk rapport om Pilot 2. Den aktive MVP startes via [README](../README.md).
+
 **READY til kontrolleret Pilot 2.** Data-audit, isoleret API/DB-flow og hele deltagerforløbet i Expo Go på en Android-emulator er bestået. Indsamlingen er lukket. Gennemfør telefon- og netværkskontrollen nedenfor ved opsætning til de første deltagere.
 
 ## 1. Quiz- og feature-audit
@@ -83,12 +85,11 @@ Hver deltager får 8 restauranter og 7 museer. Seks fælles steder giver sammenl
 
 ## 5. Klargøring og audit
 
-Kør fra `services/api` med Docker PostgreSQL og stederne fra ExploreXP. På en database med historiske vurderinger skal den eksisterende OSM-backfill være udført **før** migrationen, så Pilot 1-arkivet bruger baseline-dækningen.
+Kommandoerne nedenfor gælder eksisterende historiske databaser, hvor Pilot 2 allerede er klargjort. På en database med historiske vurderinger skal den eksisterende OSM-backfill være udført **før** migrationen, så Pilot 1-arkivet bruger baseline-dækningen.
 
 ```powershell
 npm.cmd run places:backfill-osm-features
 npm.cmd run db:migrate
-npm.cmd run pilot:prepare
 npm.cmd run pilot:audit
 npm.cmd run pilot:test:e2e
 npm.cmd run ml:export -- ../ml/artifacts/pilot-1-archive.json
@@ -103,12 +104,7 @@ Det isolerede E2E-forløb brugte to testprofiler i en midlertidig PostgreSQL-dat
 
 De 18 API-tests, 10 mobiltests og 6 Python-tests for preprocessing og målinger bestod. Den eksisterende Python-test, der fitter modeller, blev sprunget over i den lokale readiness-kørsel. Android-bundlet blev bygget, og Expo Go med SDK 58 blev prøvet på en Android API 35-emulator med isoleret testdata. En testprofil gennemførte samtykke, alle quizzer, præferencevisning, alle tre svarmuligheder og slutskærmen efter 15 steder. Efter en tvangslukning fortsatte appen på det samme fjerde sted. På en ny testprofil rykkede et hurtigt dobbelttryk præcis ét sted frem. Den fysiske deltagertelefon var ikke tilsluttet.
 
-På den fysiske testtelefon skal forsøgslederen gennemføre følgende på en **isoleret testdatabase** før rekruttering:
-
-1. Kør `$env:PILOT_PREVIEW_HOST='0.0.0.0'` og `npm.cmd run pilot:test:e2e -- --preview` fra `services/api` på et betroet netværk. Kommandoen åbner Pilot 2 på port 3312 i en midlertidig testdatabase. Sæt `EXPO_PUBLIC_PILOT2=1` og `EXPO_PUBLIC_API_BASE_URL=http://<laptop-IP>:3312` i separat Expo-terminal, og åbn appen i Expo Go på samme netværk. [Expo Go til SDK 58](https://expo.dev/go?device=true&platform=android&sdkVersion=58)
-2. Opret en ny person. Kontrollér samtykket, gem mindst ét neutralt svar og ét eksplicit fravalg, og bekræft profilen efter alle fire quizzer.
-3. Gem *Interesseret*, *Ikke interesseret* og *Ved ikke / spring over*. Kontrollér, at visningen er læsbar og viser stedets beskrivelse uden score. Prøv et dobbelttryk og luk appen undervejs. Genåbn og kontrollér næste position. Gennemfør alle 15 steder og se slutskærmen.
-4. Tryk Enter i test-API-terminalen for at få audit-resumé og automatisk oprydning. Kontrollér, at oversprungne steder kun tæller som skip. Kør audit igen på den faktiske database. Sæt først `PILOT2_OPEN=1` og genstart det faktiske API, når telefonprøven og auditten er bestået. Skift derefter Expo tilbage til det faktiske API's LAN-adresse.
+Den daværende plan for en fysisk test omfattede samtykke, quizgenoptagelse og alle tre svarmuligheder over 15 tildelinger. Det bevarede API-testforløb køres med `npm.cmd run pilot:test:e2e` i en midlertidig lokal database.
 
 ## 7. Kort vejledning til deltagerne
 

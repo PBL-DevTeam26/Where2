@@ -28,7 +28,7 @@ async function connectionRequest(path,options={}){
 function getParticipants(){
  if(!participantsPromise)participantsPromise=(async()=>{
   const response=await connectionRequest('/api/v1/instance');
-  if(!response.ok)throw new Error('Kunne ikke identificere databasen. Kør npm run db:migrate på API-projektet.');
+  if(!response.ok)throw new Error('Kunne ikke identificere databasen. Kør npm run db:bootstrap på API-projektet.');
   const {instanceId}=await response.json();
   if(typeof instanceId!=='string'||!instanceId)throw new Error('Databasen mangler en gyldig identifikation');
   return createParticipantStore({storage,createUser,instanceId,scope:'mvp_v2'});

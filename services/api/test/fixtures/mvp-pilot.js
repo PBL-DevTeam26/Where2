@@ -1,12 +1,11 @@
 
 import { isDeepStrictEqual } from 'node:util';
 import { Router } from 'express';
-import { pool, transact } from './db.js';
-import { mvpPlaceView } from './mvp-catalog.js';
-import { readMvpPilot } from './mvp-pilot-data.js';
-import { buildProfile, publicQuizzes, quizAnswers, selectMvpPilotPlaces, TOTAL } from './mvp-pilot-domain.js';
-import { buildProfileV2, ORDINAL_PILOTS, quizStepsV2 } from './mvp-pilot-v2.js';
-import { mvpPilotOpen } from './mvp-config.js';
+import { pool, transact } from '../../src/db.js';
+import { mvpPlaceView } from '../../src/mvp-catalog.js';
+import { readMvpPilot } from '../../src/mvp-pilot-data.js';
+import { buildProfile, publicQuizzes, quizAnswers, selectMvpPilotPlaces, TOTAL } from '../../src/mvp-pilot-domain.js';
+import { buildProfileV2, ORDINAL_PILOTS, quizStepsV2 } from '../../src/mvp-pilot-v2.js';
 
 class MvpPilotError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -65,7 +64,7 @@ async function state(db, run, userId) {
   return { ...summary, preferences: v2 ? person.preferences.features : person.preferences, total: TOTAL,
     answered: rows.filter(row => row.response !== null).length, reflection,
     nextPlace: next ? { id: next.place_id, position: next.position, ...mvpPlaceView(next.mvp_snapshot),
-      features: next.features, contractVersion: next.mvp_snapshot.contractVersion,
+      features: v2 ? next.features : undefined, contractVersion: next.mvp_snapshot.contractVersion,
       dietaryMatch: v2 ? dietaryMatch(next.mvp_snapshot, person.preferences) : undefined } : null };
 }
 
@@ -92,11 +91,11 @@ function readRating(run, body) {
   return null;
 }
 
-export function mvpPilotRouter() {
+export function mvpPilotRouter(isOpen) {
   const router = Router();
   router.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (!mvpPilotOpen()) return res.status(503).json({ error: { message: 'MVP-piloten er lukket for deltagelse.' } });
+    if (!isOpen()) return res.status(503).json({ error: { message: 'MVP-piloten er lukket for deltagelse.' } });
     next();
   });
   const sendState = async (req, res) => res.json(await state(pool, await requireRun(pool, req.userId), req.userId));

@@ -12,6 +12,12 @@ export function validateQuizAnswers(questions, submitted) {
   return true;
 }
 
+export function quizAnswers(quiz, input) {
+  if (!validateQuizAnswers(quiz.questions, input)) return null;
+  const selected = new Map(input.map(answer => [answer.questionId, answer.optionId]));
+  return Object.fromEntries(quiz.questions.map(question => [question.id, selected.get(question.id)]));
+}
+
 export function calculateBaseline(preferences, placeFeatures) {
   const known = Object.entries(preferences).filter(([_, value]) => typeof value === 'number' && value !== 0);
   if (!known.length) return 0.5;

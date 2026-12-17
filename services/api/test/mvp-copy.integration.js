@@ -108,7 +108,7 @@ try {
   await assert.rejects(client.query(`INSERT INTO pilot_places SELECT * FROM pilot_places WHERE version=$1 LIMIT 1`, [MVP_CATALOG]), /cannot receive/);
   await assert.rejects(client.query("UPDATE mvp_catalog_state SET version='pilot-2-v1'"), /sealed catalog/);
 
-  server = createApp().listen(0, '127.0.0.1');
+  server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
   await once(server, 'listening');
   const origin = `http://127.0.0.1:${server.address().port}/api/v1`;
   const headers = { 'X-Explore-User': '00000000-0000-4000-8000-000000000001', 'Content-Type': 'application/json' };

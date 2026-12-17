@@ -29,7 +29,7 @@ const fingerprint = async () => {
 };
 
 assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
-const server = createApp().listen(0, '127.0.0.1');
+const server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = 'http://127.0.0.1:' + server.address().port + '/api/v1';
 const request = async (path, user, method = 'GET', body, expected = 200) => {

@@ -1,6 +1,5 @@
-import React from 'react';
-import { PilotFlow } from '../../src/PilotFlow';
+import { Redirect } from 'expo-router';
 
-export default function PreferenceQuiz() {
-  return <PilotFlow path="/api/v1/preference-profile" preferences />;
+export default function PreferenceQuizLink() {
+  return <Redirect href="/quiz" />;
 }

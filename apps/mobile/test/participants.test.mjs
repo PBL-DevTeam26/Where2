@@ -39,8 +39,9 @@ test('First installation creates person 1 only once across concurrent requests',
  assert.deepEqual(a,b);assert.equal(a.number,1);assert.equal(f.count,1);
 });
 
-test('API requests use the active person after creation and preserve person 1',async t=>{
+test('MVP API creates a fresh identity, keeps it on restart and leaves legacy identities intact',async t=>{
  const f=fixture();
+ f.data.set('explorexp_people_desktop-db',JSON.stringify({currentId:'legacy-db-person',people:[{id:'legacy-db-person',number:1}]}));
  const token='__explorexpParticipantTest';
  globalThis[token]=f;
  t.after(()=>delete globalThis[token]);
@@ -50,17 +51,24 @@ test('API requests use the active person after creation and preserve person 1',a
  let apiSource=await readFile(new URL('../src/api.js',import.meta.url),'utf8');
  apiSource=apiSource.replace("'./storage'",JSON.stringify(storageUrl)).replace("'./participants'",JSON.stringify(participantsUrl)).replace("process.env.EXPO_PUBLIC_API_BASE_URL","'http://test.invalid'");
  const headers=[];
+ const userIds=['mvp-person-1','mvp-person-2'];
  t.mock.method(globalThis,'fetch',async(url,options)=>{
   if(url.endsWith('/instance'))return {ok:true,json:async()=>({instanceId:'desktop-db'})};
-  if(url.endsWith('/demo-users'))return {ok:true,json:async()=>({userId:'second-person'})};
+  if(url.endsWith('/demo-users')){
+   assert.ok(userIds.length);
+   return {ok:true,json:async()=>({userId:userIds.shift()})};
+  }
   headers.push(options.headers['X-Explore-User']);return {ok:true,json:async()=>({})};
  });
  const api=await import(moduleUrl(apiSource));
  await api.request('/api/v1/me/progress');
  assert.equal((await api.createNextPerson()).number,2);
- await api.request('/api/v1/quizzes');
- assert.deepEqual(headers,['original-person','original-person','second-person']);
- assert.equal(JSON.parse(f.data.get('explorexp_people_desktop-db')).people[0].id,'original-person');
+ await api.request('/api/v1/preference-profile');
+ assert.deepEqual(headers,['mvp-person-1','mvp-person-2']);
+ const restarted=createParticipantStore({...f,instanceId:'desktop-db',scope:'mvp_v2'});
+ assert.deepEqual(await restarted.getCurrent(),{id:'mvp-person-2',number:2,total:2});
+ assert.equal(JSON.parse(f.data.get('explorexp_people_desktop-db')).people[0].id,'legacy-db-person');
+ assert.equal(f.data.get('explorexp_demo_user'),'original-person');
 });
 
 test('Two databases keep separate people and switching back restores the original',async()=>{

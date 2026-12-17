@@ -61,7 +61,7 @@ try {
   assert.equal(health.mode, 'mvp_v2', JSON.stringify(health));
   const { createApp } = await import('../src/app.js');
   ({ pool } = await import('../src/db.js'));
-  const { transact } = await import('../src/pilot.js');
+  const { transact } = await import('../src/db.js');
   const { initializeDatabase } = await import('../src/migrations.js');
   const { buildProfileV2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
   await transact(initializeDatabase);
@@ -91,8 +91,20 @@ try {
   const noSignals = await newUser();
   const endpoint = '/preference-profile';
   const recommendation = '/recommendations';
+  const progress = '/me/progress';
+  assert.equal(health.mvp_model_version, 'explorexp-lr-v2.3-4c76358bc55fc0b8-v1');
+  for (const path of ['/quizzes', '/pilot-2', '/mvp-pilot', '/survey']) {
+    await request(path, restaurant, 'GET', undefined, 404);
+  }
+  await request('/places/example/feedback', restaurant, 'POST', { interested: true }, 404);
+  await pool.query('INSERT INTO xp_events(user_id,event_key,amount) VALUES($1,$2,$3)',
+    [restaurant, 'quiz:legacy-test', 400]);
+  assert.deepEqual(await request(progress, restaurant), {
+    xp: 0, level: 1, completedRounds: 0, completedQuizIds: [], profileStatus: 'incomplete', preferences: [],
+  });
   const initial = await request(recommendation, restaurant);
   assert.equal(initial.source, 'mvp_catalog');
+  assert.equal(initial.catalogVersion, 'mvp-catalog-v2.3-exam-2026-12-09');
   assert.equal(initial.profileStatus, 'incomplete');
   assert.equal(initial.items.length, 50);
   assert.ok(initial.items.every(place => place.matchScore === undefined));
@@ -105,21 +117,54 @@ try {
       const payload = { answers: step.questions.map(question => ({
         questionId: question.id, optionId: choices[question.id] ?? 'skip',
       })) };
-      state = await request(endpoint + '/quizzes/' + step.id, user, 'PUT', payload);
-      assert.deepEqual(await request(endpoint + '/quizzes/' + step.id, user, 'PUT', payload), state);
+      const path = endpoint + '/quizzes/' + step.id;
+      const [first, retry] = await Promise.all([
+        request(path, user, 'PUT', payload),
+        request(path, user, 'PUT', payload),
+      ]);
+      state = first;
+      assert.deepEqual(retry, state);
+      assert.deepEqual(await request(endpoint, user), state);
       if (onSave) await onSave(step.id);
     }
     return state.profileStatus;
   }
   assert.equal(await fill(restaurant, { interest_restaurant: '4', interest_museum: '0',
-    cuisine_italian: '2', art_modern: '-2', history: '-2' }), 'ready');
+    cuisine_italian: '2', art_modern: '-2', history: '-2' }, async step => {
+    if (step === 'restaurant') {
+      const partial = await request(progress, restaurant);
+      assert.equal(partial.xp, 100);
+      assert.equal(partial.level, 1);
+      assert.equal(partial.completedRounds, 1);
+      assert.deepEqual(partial.completedQuizIds, ['restaurant']);
+      assert.deepEqual(partial.preferences.map(({ code, score }) => [code, score]),
+        [['interest_restaurant', 4], ['cuisine_italian', 2]]);
+      assert.equal(partial.profileStatus, 'incomplete');
+      assert.equal((await request(progress, museum)).xp, 0);
+    }
+  }), 'ready');
+  const complete = await request(progress, restaurant);
+  assert.equal(complete.xp, 200);
+  assert.equal(complete.level, 2);
+  assert.equal(complete.completedRounds, 2);
+  assert.deepEqual(complete.completedQuizIds, ['restaurant', 'museum']);
+  assert.equal(complete.profileStatus, 'ready');
+  assert.equal(complete.preferences.find(({ code }) => code === 'interest_museum').score, 0);
   assert.equal(await fill(museum, { interest_restaurant: '0', interest_museum: '4',
     cuisine_italian: '-2', art_modern: '2', history: '1' }), 'ready');
   const compatible = result => assert.ok(result.items.every(place => place.kind !== 'restaurant' ||
     (['offered', 'primary'].includes(place.features.plant_based) && place.dietaryMatch === 'documented_catalog')));
   assert.equal(await fill(vegetarian, { interest_restaurant: '4', plant_based: '2', requires_vegetarian_meal: 'no' },
     async step => {
+      if (step === 'restaurant') {
+        const partial = await request(progress, vegetarian);
+        assert.equal(partial.xp, 0);
+        assert.equal(partial.completedRounds, 0);
+      }
       if (step === 'restaurant-followup') {
+        const partialProgress = await request(progress, vegetarian);
+        assert.equal(partialProgress.xp, 100);
+        assert.equal(partialProgress.completedRounds, 1);
         const partial = await request(recommendation, vegetarian);
         assert.equal(partial.source, 'mvp_catalog');
         assert.equal(partial.profileStatus, 'incomplete');
@@ -128,6 +173,7 @@ try {
     }), 'ready');
   assert.equal(await fill(noSignals, {}), 'no_signals');
   assert.equal((await request(recommendation, noSignals)).source, 'mvp_catalog');
+  assert.equal((await request(progress, noSignals)).xp, 200);
   const a = await request(recommendation, restaurant);
   const b = await request(recommendation, museum);
   const c = await request(recommendation, vegetarian);
@@ -147,6 +193,13 @@ try {
     (SELECT count(*)::int FROM mvp_pilot_assignments) AS assignments,
     (SELECT count(*)::int FROM place_feedback) AS feedback`);
   assert.deepEqual(rows[0], { pilot: 0, assignments: 0, feedback: 0 });
+  const { rows: xpEvents } = await pool.query(
+    'SELECT event_key,amount FROM xp_events WHERE user_id=$1 ORDER BY event_key', [restaurant]);
+  assert.deepEqual(xpEvents, [
+    { event_key: 'quiz:legacy-test', amount: 400 },
+    { event_key: 'quiz:mvp-quiz-v2:1', amount: 100 },
+    { event_key: 'quiz:mvp-quiz-v2:2', amount: 100 },
+  ]);
 
   await mobilePause(`Expo Web with trained model is ready at ${origin}. Press Enter to stop Flask.`);
   const stopped = once(flask, 'exit');

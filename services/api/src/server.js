@@ -1,6 +1,5 @@
 import { createApp } from './app.js';
-import { pool } from './db.js';
-import { transact } from './pilot.js';
+import { pool, transact } from './db.js';
 import { initializeDatabase } from './migrations.js';
 
 try {

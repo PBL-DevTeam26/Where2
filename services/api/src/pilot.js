@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Router } from 'express';
-import { pool } from './db.js';
+import { pool, transact } from './db.js';
+export { transact } from './db.js';
 import { pilotCatalog } from './pilot-data.js';
 import {
   PILOT, TOTAL, catalogProblems, definition, preferenceProfile, quizAnswers, selectPilotPlaces,
@@ -53,21 +54,6 @@ async function state(db, config, userId) {
   const next = rows.find(row => row.response === null);
   return { ...base, preferences: person.preferences, total: TOTAL, answered: rows.filter(row => row.response).length,
     nextPlace: next ? { position: next.position, name: next.name, kind: next.kind, description: next.description } : null };
-}
-
-export async function transact(action) {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const result = await action(client);
-    await client.query('COMMIT');
-    return result;
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
 }
 
 export function pilotRouter() {

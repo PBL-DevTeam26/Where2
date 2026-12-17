@@ -61,7 +61,7 @@ try {
   if (process.argv.includes('--preview')) {
     process.env.PILOT2_OPEN = '1';
     const host = process.env.PILOT_PREVIEW_HOST || '127.0.0.1';
-    server = createApp().listen(3312, host);
+    server = createApp({ legacyMode: true }).listen(3312, host);
     await once(server, 'listening');
     console.log('Isoleret Pilot 2-test-API på port 3312. Tryk Enter eller Ctrl+C for at rydde op.');
     await new Promise(resolve => {
@@ -73,7 +73,7 @@ try {
     const audit = runAudit(0);
     console.log(JSON.stringify({ participants: audit.completedParticipants, responses: audit.responses }));
   } else {
-    server = createApp().listen(0, '127.0.0.1');
+    server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
     await once(server, 'listening');
     const base = `http://127.0.0.1:${server.address().port}/api/v1`;
     const call = async (path, { status = 200, user, method = 'GET', body } = {}) => {

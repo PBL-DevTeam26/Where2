@@ -1,29 +1,16 @@
 # ExploreXP
 
-## Start Pilot V2 i Expo Go
+## Start MVP v2 i det eksisterende udviklingsmiljø
 
-Pilot V2 har 30 deltagerpladser fordelt på to låste indsamlingsrunder. Når de første 10 pladser er taget, får nye deltagere tildelt katalog v2.3. Eksisterende deltagere fortsætter på deres egen runde og deres eget katalog. [Opfølgning, samlet eksport og ML-02](docs/ml-02-training-evaluation.md)
+1. Start PostgreSQL med `docker compose -p explorexp-m1 up -d --wait db`. Start API'et fra `services/api` med `npm.cmd ci` og `npm.cmd start`. Brug indstillingerne i `services/api/.env.example` til lokal opsætning. API'et klargør katalog v2.3 ved opstart.
+2. Start Flask med `python app.py` fra `services/ml` i miljøet med `requirements-serving.txt` og det eksisterende modelbundt. [Modelversion og serving](docs/ml-04-model-selection-and-serving.md)
+3. Angiv API-adressen i `apps/mobile/.env` ud fra `.env.example`. Brug computerens LAN-adresse til Expo Go eller `http://localhost:3101` til web på computeren. Kør `npm.cmd ci` og `npm.cmd run start` fra `apps/mobile`.
+4. Åbn **Quiz** i menuen. En ny profil starter ved level 1 med 0 XP. De to quizdele gemmes undervejs og giver hver 100 XP, når delen og eventuelle opfølgninger er gennemført. **Profil** viser fremdriften, og **Udforsk** viser personlige anbefalinger, når quizzen er færdig og svarene giver præferencesignaler.
 
-På Windows med Node.js 22.13+ og Docker Desktop: Start Docker Desktop, åbn PowerShell i projektmappen, og kør:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\start-pilot-v2.ps1
-```
-
-Kommandoen opretter eller opdaterer de lokale miljøfiler, starter PostgreSQL og API, indlæser de 50 V2-steder ved første start og åbner Expo. Scan QR-koden på samme Wi-Fi og vælg **Åbn MVP-piloten**.
-
-**Brug en makkers API til samme pilotdatasæt.** Kør kommandoen nedenfor og indsæt den adresse, som værtsmaskinen viser efter **Pilot V2 API**. Her behøver din maskine kun Node.js.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\start-pilot-v2.ps1 -ApiUrl (Read-Host "Indsaet Pilot V2 API-adressen")
-```
-
-Ved forbindelsesfejl kan du teste den viste API-adresse med `/health` i telefonens browser. Du kan vælge computerens Wi-Fi-adresse eksplicit med `-LanIp` efter den lokale startkommando.
-
-Sæt `MVP_PILOT_OPEN=0` i API’ets `.env` og genstart API’et direkte for at lukke for besvarelser.
+Pilotens indsamlingsflow og M1-quizpakker hører til projekthistorikken. Dette trin bruger det lokale modelbundt. Installationen fra et rent clone følger i næste releasefase.
 
 <details>
-<summary>Tidligere M1-opstart, ML-baseline og projektinfo</summary>
+<summary>Historisk M1-opstart, ML-baseline og projektinfo</summary>
 
 ## Prerequisites
 

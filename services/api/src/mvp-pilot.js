@@ -1,8 +1,7 @@
 
 import { isDeepStrictEqual } from 'node:util';
 import { Router } from 'express';
-import { pool } from './db.js';
-import { transact } from './pilot.js';
+import { pool, transact } from './db.js';
 import { mvpPlaceView } from './mvp-catalog.js';
 import { readMvpPilot } from './mvp-pilot-data.js';
 import { buildProfile, publicQuizzes, quizAnswers, selectMvpPilotPlaces, TOTAL } from './mvp-pilot-domain.js';

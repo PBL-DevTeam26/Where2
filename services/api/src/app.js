@@ -4,8 +4,8 @@ import { pool } from './db.js';
 import { calculateBaseline, validateQuizAnswers, quizLevel } from './domain.js';
 import { pilotRouter } from './pilot.js';
 import { mvpPilotRouter } from './mvp-pilot.js';
-import { activeMvpPlaces } from './mvp-catalog.js';
-import { mvpPreferenceRouter } from './mvp-preferences.js';
+import { activeMvpPlaces, MVP_CATALOG_V23 } from './mvp-catalog.js';
+import { mvpPreferenceRouter, preferenceProgress } from './mvp-preferences.js';
 import { fetchPrediction, rankMvpCatalog } from './mvp-recommendations.js';
 
 const PLACE_FIELDS = `SELECT p.id,p.name,p.kind,p.latitude,p.longitude,p.description,p.raw_tags,
@@ -14,7 +14,7 @@ const PLACE_FIELDS = `SELECT p.id,p.name,p.kind,p.latitude,p.longitude,p.descrip
  WHERE NOT COALESCE((to_jsonb(p)->>'mvp_only')::boolean,false) GROUP BY p.id`;
 const sendError = (res, status, code, message) => res.status(status).json({error:{code,message}});
 
-export function createApp() {
+export function createApp({ legacyMode = false } = {}) {
  const app=express();
  app.use(cors()); // Local demo only. Configure origin and authentication before production.
  app.use(express.json({limit:'64kb'}));
@@ -43,10 +43,14 @@ export function createApp() {
    req.userId=id;next();
   }catch(e){next(e)}
  });
- app.use('/api/v1/pilot-2', pilotRouter());
- app.use('/api/v1/mvp-pilot', mvpPilotRouter());
+ const legacy = express.Router();
+ if (legacyMode) {
+  legacy.use('/api/v1/pilot-2', pilotRouter());
+  legacy.use('/api/v1/mvp-pilot', mvpPilotRouter());
+  app.use(legacy);
+ }
  app.use('/api/v1/preference-profile', mvpPreferenceRouter());
- app.get('/api/v1/quizzes',async(req,res,next)=>{
+ legacy.get('/api/v1/quizzes',async(req,res,next)=>{
   try {
    const r=await pool.query(`SELECT q.id,q.title,q.description,q.domain,q.xp_reward AS "xpReward",
       (s.user_id IS NOT NULL) AS completed
@@ -55,7 +59,7 @@ export function createApp() {
    res.json(r.rows);
   } catch(e){next(e)}
  });
- app.get('/api/v1/quizzes/:id',async(req,res,next)=>{
+ legacy.get('/api/v1/quizzes/:id',async(req,res,next)=>{
   try {
    const quiz=await pool.query('SELECT id,title,description,domain,xp_reward AS "xpReward" FROM quizzes WHERE id=$1 AND is_published=true',[req.params.id]);
    if(!quiz.rows.length)return sendError(res,404,'NOT_FOUND','Quiz not found');
@@ -67,7 +71,7 @@ export function createApp() {
    res.json({...quiz.rows[0],questions:grouped});
   }catch(e){next(e)}
  });
- app.post('/api/v1/quizzes/:id/submit',async(req,res,next)=>{
+ legacy.post('/api/v1/quizzes/:id/submit',async(req,res,next)=>{
   const c=await pool.connect();
   try {
    await c.query('BEGIN');
@@ -94,6 +98,10 @@ export function createApp() {
  });
  app.get('/api/v1/me/progress',async(req,res,next)=>{
   try{
+   if (!legacyMode) {
+    res.set('Cache-Control', 'no-store');
+    return res.json(await preferenceProgress(pool, req.userId));
+   }
    const [xp,prefs,done]=await Promise.all([
     pool.query('SELECT COALESCE(SUM(amount),0)::int AS xp FROM xp_events WHERE user_id=$1',[req.userId]),
     pool.query('SELECT feature_code AS code,score,observations FROM user_preferences WHERE user_id=$1 ORDER BY feature_code',[req.userId]),
@@ -105,11 +113,13 @@ export function createApp() {
  app.get('/api/v1/places',async(_req,res,next)=>{
   try {
    const catalog=await activeMvpPlaces(pool);
+   if (!legacyMode && catalog?.version !== MVP_CATALOG_V23)
+    return sendError(res,503,'CATALOG_REQUIRED','Katalog v2.3 er ikke klargjort.');
    if(catalog)return res.json(catalog.items);
    const r=await pool.query(`${PLACE_FIELDS} ORDER BY p.name LIMIT 100`);res.json(r.rows);
   }catch(e){next(e)}
  });
- app.get('/api/v1/survey',async(req,res,next)=>{
+ legacy.get('/api/v1/survey',async(req,res,next)=>{
   try{
    if(await activeMvpPlaces(pool))return res.json([]);
    const r=await pool.query(`SELECT q.* FROM (${PLACE_FIELDS}) q
@@ -122,6 +132,8 @@ export function createApp() {
   try{
    res.set('Cache-Control', 'no-store');
    const catalog=await activeMvpPlaces(pool);
+   if (!legacyMode && catalog?.version !== MVP_CATALOG_V23)
+    return sendError(res,503,'CATALOG_REQUIRED','Katalog v2.3 er ikke klargjort.');
    if(catalog)return res.json(await rankMvpCatalog(pool, req.userId, catalog));
    const [pr,pf]=await Promise.all([
      pool.query('SELECT feature_code,score FROM user_preferences WHERE user_id=$1',[req.userId]),
@@ -141,7 +153,7 @@ export function createApp() {
    res.json({source,items:items.slice(0,30)});
   }catch(e){next(e)}
  });
- app.post('/api/v1/places/:id/feedback',async(req,res,next)=>{
+ legacy.post('/api/v1/places/:id/feedback',async(req,res,next)=>{
   if(typeof req.body?.interested!=='boolean') return sendError(res,400,'INVALID_FEEDBACK','interested must be boolean');
   try{
    if(await activeMvpPlaces(pool))return sendError(res,409,'MVP_COLLECTION_CLOSED','Vurderinger åbnes i en senere pilotfase.');
@@ -156,6 +168,7 @@ export function createApp() {
    res.json({saved:true,interested:r.rows[0].interested});
   }catch(e){next(e)}
  });
+ app.use('/api/v1', (_req,res)=>sendError(res,404,'NOT_FOUND','Endpoint not found'));
  app.use((err,_req,res,_next)=>{console.error(err);sendError(res,500,'INTERNAL_ERROR','An internal error occurred')});
  return app;
 }

@@ -1,12 +1,19 @@
 import { Router } from 'express';
 import { isDeepStrictEqual } from 'node:util';
-import { pool } from './db.js';
-import { transact } from './pilot.js';
-import { quizAnswers } from './mvp-pilot-domain.js';
-import { buildProfileV2, pilotDefinitionV2, quizStepsV2, requiresVegetarianMeal } from './mvp-pilot-v2.js';
+import { pool, transact } from './db.js';
+import { quizAnswers, quizLevel } from './domain.js';
+import { buildProfileV2, profileFromSteps, quizDefinitionV2, quizStepsV2, requiresVegetarianMeal } from './mvp-quiz-v2.js';
 
-const definition = pilotDefinitionV2;
+const definition = quizDefinitionV2;
 const quizVersion = definition.quizVersion;
+const xpPerRound = 100;
+const xpKey = round => `quiz:${quizVersion}:${round}`;
+const xpKeys = [xpKey(1), xpKey(2)];
+
+function roundComplete(steps, recorded, round) {
+  const roundSteps = steps.filter(step => step.roundNumber === round);
+  return roundSteps.length > 0 && roundSteps.every(step => Object.hasOwn(recorded, step.id));
+}
 
 async function savedAnswers(db, userId) {
   const { rows } = await db.query(
@@ -27,6 +34,29 @@ function preferenceState(recorded) {
 
 export async function recommendationProfile(db, userId) {
   return preferenceState(await savedAnswers(db, userId));
+}
+
+export async function preferenceProgress(db, userId) {
+  const { rows: [{ recorded, xp }] } = await db.query(
+    `SELECT COALESCE((SELECT quiz_answers FROM mvp_preference_profiles WHERE user_id=$1 AND quiz_version=$2), '{}') AS recorded,
+      (SELECT COALESCE(SUM(amount),0)::int FROM xp_events WHERE user_id=$1 AND event_key=ANY($3::text[])) AS xp`,
+    [userId, quizVersion, xpKeys]
+  );
+  const steps = quizStepsV2(definition, recorded);
+  const { features, interest } = profileFromSteps(steps, recorded);
+  const questions = steps.flatMap(step => step.questions);
+  const preferences = [
+    ...Object.entries(interest).map(([kind, score]) => [`interest_${kind}`, score]),
+    ...Object.entries(features),
+  ].map(([code, score]) => ({ code, label: questions.find(question => question.id === code).prompt, score }));
+  return {
+    xp,
+    level: quizLevel(xp),
+    completedRounds: [1, 2].filter(round => roundComplete(steps, recorded, round)).length,
+    completedQuizIds: steps.filter(step => Object.hasOwn(recorded, step.id)).map(step => step.id),
+    profileStatus: preferenceState(recorded).profileStatus,
+    preferences,
+  };
 }
 
 function clientState(recorded) {
@@ -58,6 +88,10 @@ export function mvpPreferenceRouter() {
       await db.query(`INSERT INTO mvp_preference_profiles(user_id,quiz_version,quiz_answers) VALUES($1,$2,$3)
         ON CONFLICT(user_id) DO UPDATE SET quiz_version=EXCLUDED.quiz_version,quiz_answers=EXCLUDED.quiz_answers`,
       [req.userId, quizVersion, updated]);
+      if (roundComplete(quizStepsV2(definition, updated), updated, quiz.roundNumber)) {
+        await db.query('INSERT INTO xp_events(user_id,event_key,amount) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',
+          [req.userId, xpKey(quiz.roundNumber), xpPerRound]);
+      }
       return { state: clientState(updated) };
     });
     if (result.status) return res.status(result.status).json({ error: { message: result.message } });

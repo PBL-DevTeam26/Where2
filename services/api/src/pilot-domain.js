@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { validateQuizAnswers } from './domain.js';
+export { quizAnswers } from './domain.js';
 
 export const PILOT = 'pilot-2-v1';
 export const QUOTAS = { restaurant: 8, museum: 7 };
@@ -41,12 +41,6 @@ export const definition = {
 };
 
 export const manifest = JSON.parse(readFileSync(new URL('../../../database/seeds/pilot-2-places.json', import.meta.url), 'utf8'));
-
-export function quizAnswers(quiz, input) {
-  if (!validateQuizAnswers(quiz.questions, input)) return null;
-  const selected = new Map(input.map(answer => [answer.questionId, answer.optionId]));
-  return Object.fromEntries(quiz.questions.map(question => [question.id, selected.get(question.id)]));
-}
 
 export function preferenceProfile(quizzes, answers) {
   return Object.fromEntries(quizzes.flatMap(quiz => quiz.questions.flatMap(question =>

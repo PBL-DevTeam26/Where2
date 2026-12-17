@@ -20,7 +20,7 @@ async function withApi(t, queries, run) {
   assert.deepEqual(params, expected.params);
   return result(expected.rows);
  });
- const server = createApp().listen(0, '127.0.0.1');
+ const server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
  await once(server, 'listening');
  try {
   await run(async (path, options = {}) => {

@@ -40,7 +40,7 @@ try {
       await prepareMvpPilot(db);
     });
 
-    server = createApp().listen(0, '127.0.0.1');
+    server = createApp({ legacyMode: true }).listen(0, '127.0.0.1');
     await once(server, 'listening');
     const base = 'http://127.0.0.1:' + server.address().port + '/api/v1';
     const pilot = '/mvp-pilot';

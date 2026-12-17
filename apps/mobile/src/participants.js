@@ -1,12 +1,12 @@
 // The registry is local to this installation. Server data stays keyed by user ID.
-export function createParticipantStore({storage,createUser,instanceId,validateLegacyUser}){
- const key=instanceId?`explorexp_people_${instanceId}`:'explorexp_participants_v1';
+export function createParticipantStore({storage,createUser,instanceId,validateLegacyUser,scope}){
+ const key=scope?`explorexp_people_${scope}_${instanceId}`:instanceId?`explorexp_people_${instanceId}`:'explorexp_participants_v1';
  let statePromise=null,creating=null;
  const load=()=>{
   if(!statePromise)statePromise=(async()=>{
    const saved=await storage.getItemAsync(key);
    if(saved)return JSON.parse(saved);
-   const legacy=instanceId?await storage.getItemAsync('explorexp_participants_v1'):null;
+   const legacy=instanceId&&!scope?await storage.getItemAsync('explorexp_participants_v1'):null;
    if(legacy){
     const previous=JSON.parse(legacy);
     if(await validateLegacyUser(previous.currentId)){
@@ -14,7 +14,7 @@ export function createParticipantStore({storage,createUser,instanceId,validateLe
      return previous;
     }
    }
-   let existing=await storage.getItemAsync('explorexp_demo_user');
+   let existing=scope?null:await storage.getItemAsync('explorexp_demo_user');
    if(instanceId&&existing&&!(await validateLegacyUser(existing)))existing=null;
    const userId=existing||await createUser();
    const state={currentId:userId,people:[{id:userId,number:1}]};

@@ -1,17 +1,71 @@
-import React,{useEffect,useState} from 'react';
-import {Text,Pressable} from 'react-native';
-import {router} from 'expo-router';
-import {request} from '../../src/api';
-import {Page,Panel,Action,Loading,ErrorText,useTheme} from '../../src/ui';
-export default function Quizzes(){
- const {s,colors}=useTheme();
- const [quizzes,setQuizzes]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState('');
- useEffect(()=>{let live=true;request('/api/v1/quizzes').then(x=>{if(live)setQuizzes(x)}).catch(e=>{if(live)setError(e.message)}).finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
- return <Page><Text style={s.eyebrow}>LÆR DIG SELV AT KENDE</Text><Text style={s.heading}>Quizpakker</Text><Text style={s.subtitle}>Vælg en pakke. Dine svar gemmes og bruges til at bygge din præferenceprofil.</Text>
- <Action title="Præferencequiz til anbefalinger" onPress={()=>router.push('/quiz/preferences')}/>
- {loading?<Loading/>:<ErrorText message={error}/>}
- {quizzes.map(q=><Pressable key={q.id} disabled={q.completed} onPress={()=>router.push({pathname:'/quiz/[id]',params:{id:q.id}})}>
- <Panel><Text style={s.title}>{q.title}</Text><Text style={s.subtitle}>{q.description}</Text><Text style={{color:colors.accent}}>{q.completed?'Gennemført':`${q.xpReward} XP · 5 spørgsmål`}</Text></Panel>
- </Pressable>)}
- </Page>
+import React, { useEffect, useRef, useState } from 'react';
+import { Pressable, Text } from 'react-native';
+import { router } from 'expo-router';
+import { request } from '../../src/api';
+import { Action, ErrorText, Loading, Page, Panel, useTheme } from '../../src/ui';
+
+const endpoint = '/api/v1/preference-profile';
+
+export default function PreferenceQuiz() {
+  const { s } = useTheme();
+  const [state, setState] = useState(null);
+  const [choices, setChoices] = useState({});
+  const [busy, setBusy] = useState(true);
+  const [error, setError] = useState('');
+  const pending = useRef(false);
+
+  async function run(operation) {
+    if (pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      setState(await operation());
+      setChoices({});
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  }
+
+  const load = () => run(() => request(endpoint));
+  useEffect(() => { load(); }, []);
+
+  const quiz = state?.quizzes.find(step => !state.completedQuizIds.includes(step.id));
+
+  return <Page>
+    <Text style={s.heading}>Præferencequiz</Text>
+    {!state ? (busy ? <Loading /> : <Action title="Prøv igen" onPress={load} />) : quiz ? <>
+      <Text style={s.title}>{quiz.title}</Text>
+      <Text style={s.subtitle}>Del {quiz.roundNumber} af 2 · 100 XP pr. gennemført del</Text>
+      {quiz.questions.map(question => <Panel key={question.id}>
+        <Text style={s.text}>{question.prompt}</Text>
+        {question.hint ? <Text style={s.subtitle}>{question.hint}</Text> : null}
+        {question.options.map(option => {
+          const selected = choices[question.id] === option.id;
+          return <Pressable key={option.id} accessibilityRole="radio" accessibilityState={{ selected, disabled: busy }}
+            disabled={busy} onPress={() => setChoices(previous => ({ ...previous, [question.id]: option.id }))}
+            style={[s.choice, selected && s.choiceSelected]}>
+            <Text style={s.choiceText}>{option.label}</Text>
+          </Pressable>;
+        })}
+      </Panel>)}
+      <Action title={busy ? 'Gemmer…' : 'Gem quiz'} disabled={busy || quiz.questions.some(question => !choices[question.id])}
+        onPress={() => run(() => request(endpoint + '/quizzes/' + quiz.id, {
+          method: 'PUT',
+          body: JSON.stringify({ answers: quiz.questions.map(question => ({
+            questionId: question.id, optionId: choices[question.id],
+          })) }),
+        }))} />
+    </> : <Panel>
+      <Text style={s.title}>Din præferencequiz er gemt</Text>
+      {state.profileStatus === 'no_signals' &&
+        <Text style={s.subtitle}>Dine svar giver ikke grundlag for personlig rangering. Du kan stadig udforske kataloget.</Text>}
+      <Action title="Udforsk steder" onPress={() => router.replace('/explore')} />
+      <Action title="Se din profil" onPress={() => router.replace('/profile')} />
+    </Panel>}
+    <ErrorText message={error} />
+  </Page>;
 }

@@ -1,0 +1,3861 @@
+{
+  "error_examples": [
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [
+            11,
+            12
+          ],
+          "false_positives": [
+            3,
+            9
+          ],
+          "ndcg_at_k": 0.7368998630627404,
+          "precision_at_k": 0.6,
+          "top_five_membership": {
+            "12": 1.0,
+            "15": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "9": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [
+            11,
+            12
+          ],
+          "false_positives": [
+            3
+          ],
+          "ndcg_at_k": 0.9261769314765907,
+          "precision_at_k": 0.6,
+          "top_five_membership": {
+            "10": 1.0,
+            "12": 1.0,
+            "15": 1.0,
+            "3": 1.0,
+            "5": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+          "place_name": "Schønnemann",
+          "position": 1,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.002662496683320653,
+            "majority": 0.4735632183908046,
+            "mlp": 0.07315697520971298,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "b263e352-217c-43e6-8df6-6a39e3d63069",
+          "place_name": "Hooked, Christianshavn",
+          "position": 2,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.000564645840432031,
+            "majority": 0.4735632183908046,
+            "mlp": 0.05173542723059654,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+          "place_name": "Medicinsk Museion",
+          "position": 3,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.8264249379574767,
+            "majority": 0.4735632183908046,
+            "mlp": 0.7748814821243286,
+            "preference_match": 0.0,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "b05415e7-811f-45db-849c-110eab42baf5",
+          "place_name": "Bistro Boheme",
+          "position": 4,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0005617887852764084,
+            "majority": 0.4735632183908046,
+            "mlp": 0.0395466685295105,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.2966451048851013
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "b96bacb6-ccbf-4efa-bd6c-171b0eb143d6",
+          "place_name": "Experimentarium",
+          "position": 5,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.761240031945706,
+            "majority": 0.4735632183908046,
+            "mlp": 0.8927689790725708,
+            "preference_match": 0.25,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "118c4b21-b549-4529-8052-48041916d985",
+          "place_name": "O–Overgaden",
+          "position": 6,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.2667518060916104,
+            "majority": 0.4735632183908046,
+            "mlp": 0.4357754588127136,
+            "preference_match": -0.5,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "a64e0c74-54a3-4121-aa1d-485a1d74c893",
+          "place_name": "Ordrupgaard",
+          "position": 7,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.16619835761191729,
+            "majority": 0.4735632183908046,
+            "mlp": 0.44362351298332214,
+            "preference_match": -0.5,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+          "place_name": "L’Education Nationale",
+          "position": 8,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0015656198671520054,
+            "majority": 0.4735632183908046,
+            "mlp": 0.042664334177970886,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.2966451048851013
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+          "place_name": "Il Ponte",
+          "position": 9,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.6233948825636555,
+            "majority": 0.4735632183908046,
+            "mlp": 0.43921127915382385,
+            "preference_match": 0.625,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.6103675365447998
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+          "place_name": "VILLUM Window Collection",
+          "position": 10,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.21534544000674583,
+            "majority": 0.4735632183908046,
+            "mlp": 0.44437867403030396,
+            "preference_match": -0.125,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+          "place_name": "Beyti, Nørrebro",
+          "position": 11,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.2638173790576338,
+            "majority": 0.4735632183908046,
+            "mlp": 0.25337085127830505,
+            "preference_match": 0.6875,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.4052400290966034
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+          "place_name": "Nikolaj Kunsthal",
+          "position": 12,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.42113449778406253,
+            "majority": 0.4735632183908046,
+            "mlp": 0.4799177646636963,
+            "preference_match": -0.25,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+          "place_name": "Kødbyens Fiskebar",
+          "position": 13,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0009496884066476508,
+            "majority": 0.4735632183908046,
+            "mlp": 0.054356981068849564,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "a1285632-6aba-4f61-aeb9-948ad059d786",
+          "place_name": "Les Trois Cochons",
+          "position": 14,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0015656198671519985,
+            "majority": 0.4735632183908046,
+            "mlp": 0.04266434535384178,
+            "preference_match": 0.375,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.2966451048851013
+          },
+          "user": "U01"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "33bbd0d2-f6c4-448c-ad79-c1efc9dd628d",
+          "place_name": "Planetarium",
+          "position": 15,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.7439387842518081,
+            "majority": 0.4735632183908046,
+            "mlp": 0.787098228931427,
+            "preference_match": 0.0,
+            "tree": 0.29411764705882354,
+            "xgboost": 0.35970237851142883
+          },
+          "user": "U01"
+        }
+      ],
+      "round": 2,
+      "user": "U01"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [
+            11
+          ],
+          "false_positives": [
+            14,
+            15,
+            2,
+            9,
+            3
+          ],
+          "ndcg_at_k": 0.4753019125775704,
+          "precision_at_k": 0.4,
+          "top_five_membership": {
+            "10": 0.5,
+            "12": 0.5,
+            "14": 1.0,
+            "15": 1.0,
+            "2": 1.0,
+            "8": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [
+            11
+          ],
+          "false_positives": [
+            14,
+            9,
+            15,
+            2,
+            3
+          ],
+          "ndcg_at_k": 0.3085135509620791,
+          "precision_at_k": 0.2,
+          "top_five_membership": {
+            "14": 1.0,
+            "15": 1.0,
+            "2": 1.0,
+            "8": 1.0,
+            "9": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+          "place_name": "Kadeau København",
+          "position": 1,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.001613477207876473,
+            "majority": 0.47126436781609193,
+            "mlp": 0.09227289259433746,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.3553333878517151
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+          "place_name": "Nationalmuseet, Prinsens Palæ",
+          "position": 2,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9294379999057473,
+            "majority": 0.47126436781609193,
+            "mlp": 0.909808874130249,
+            "preference_match": 1.5,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.7748226523399353
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+          "place_name": "SMK, Statens Museum for Kunst",
+          "position": 3,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.7294475552910772,
+            "majority": 0.47126436781609193,
+            "mlp": 0.5690003037452698,
+            "preference_match": 1.25,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.6270672082901001
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+          "place_name": "Levantin",
+          "position": 4,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.006529284261549602,
+            "majority": 0.47126436781609193,
+            "mlp": 0.06792811304330826,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.2893109917640686
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "352df239-e5a1-45b7-8565-4501101b8fb5",
+          "place_name": "Mahalle, Nørrebrogade",
+          "position": 5,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0018436808758252779,
+            "majority": 0.47126436781609193,
+            "mlp": 0.06860055774450302,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.2893109917640686
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+          "place_name": "Wagamama, Tivoli",
+          "position": 6,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.0043554850907398,
+            "majority": 0.47126436781609193,
+            "mlp": 0.05853215977549553,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.3553333878517151
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+          "place_name": "Deep, Amagerbrogade",
+          "position": 7,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.01835034018443118,
+            "majority": 0.47126436781609193,
+            "mlp": 0.07091052085161209,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.3553333878517151
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "72de128e-c421-4251-9aef-6fe40bddebaa",
+          "place_name": "Børnemuseet",
+          "position": 8,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9430320669833009,
+            "majority": 0.47126436781609193,
+            "mlp": 0.8845651149749756,
+            "preference_match": 1.5,
+            "tree": 0.4117647058823529,
+            "xgboost": 0.5218977332115173
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "07524f9c-1683-4459-bcd2-61528012002f",
+          "place_name": "Dansk Jødisk Museum",
+          "position": 9,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.86780424894484,
+            "majority": 0.47126436781609193,
+            "mlp": 0.9359449148178101,
+            "preference_match": 1.25,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.8005298972129822
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+          "place_name": "La Vecchia Signora",
+          "position": 10,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9139882446936505,
+            "majority": 0.47126436781609193,
+            "mlp": 0.8056491613388062,
+            "preference_match": 0.5,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.5167756080627441
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+          "place_name": "Restaurant 1733",
+          "position": 11,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.004213556608283767,
+            "majority": 0.47126436781609193,
+            "mlp": 0.09706110507249832,
+            "preference_match": 0.0,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.3553333878517151
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "2f26c04d-799b-4ac7-99fc-1102932c3671",
+          "place_name": "Rimini",
+          "position": 12,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9139882446936505,
+            "majority": 0.47126436781609193,
+            "mlp": 0.8056491613388062,
+            "preference_match": 0.5,
+            "tree": 0.2900763358778626,
+            "xgboost": 0.5167756080627441
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "fce531f6-07dc-40d9-bd09-bc06549316d0",
+          "place_name": "ARKEN Museum for Samtidskunst",
+          "position": 13,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.7568080784055383,
+            "majority": 0.47126436781609193,
+            "mlp": 0.7015664577484131,
+            "preference_match": 1.25,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.6270672082901001
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+          "place_name": "Rosenborg Slot",
+          "position": 14,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9622433268721664,
+            "majority": 0.47126436781609193,
+            "mlp": 0.9412013292312622,
+            "preference_match": 1.25,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.8005298972129822
+          },
+          "user": "U02"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "eb144b73-93b8-4e3a-8abf-9bc3be03ec53",
+          "place_name": "ENIGMA",
+          "position": 15,
+          "rating": 3,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9305185439119434,
+            "majority": 0.47126436781609193,
+            "mlp": 0.9192841053009033,
+            "preference_match": 1.75,
+            "tree": 0.8902439024390244,
+            "xgboost": 0.7748226523399353
+          },
+          "user": "U02"
+        }
+      ],
+      "round": 2,
+      "user": "U02"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [],
+          "false_positives": [],
+          "ndcg_at_k": 0.8409667401449745,
+          "precision_at_k": 1.0,
+          "top_five_membership": {
+            "1": 1.0,
+            "11": 1.0,
+            "13": 1.0,
+            "15": 1.0,
+            "8": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [],
+          "false_positives": [],
+          "ndcg_at_k": 0.9999999999999998,
+          "precision_at_k": 1.0,
+          "top_five_membership": {
+            "1": 1.0,
+            "11": 1.0,
+            "13": 1.0,
+            "15": 1.0,
+            "8": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "81530ef4-5db6-4224-a6f4-21bdecf85c32",
+          "place_name": "Nyboders Mindestuer",
+          "position": 1,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9714118008670777,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9284409284591675,
+            "preference_match": 1.25,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7810298204421997
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "1dc4154d-ca27-4a9a-a751-e4916f8192c6",
+          "place_name": "Sticks’n’Sushi, Istedgade",
+          "position": 2,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.0408306290107493,
+            "majority": 0.46206896551724136,
+            "mlp": 0.08780857175588608,
+            "preference_match": 0.16666666666666666,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.36369192600250244
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "d43f5cd2-d36b-43fb-870f-c00e4a14a6fa",
+          "place_name": "Kadeau København",
+          "position": 3,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.26060095358404683,
+            "majority": 0.46206896551724136,
+            "mlp": 0.26756370067596436,
+            "preference_match": 0.3333333333333333,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.4061644971370697
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+          "place_name": "Kødbyens Fiskebar",
+          "position": 4,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.2040700258565499,
+            "majority": 0.46206896551724136,
+            "mlp": 0.3560837507247925,
+            "preference_match": 0.3333333333333333,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.36369192600250244
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "b05415e7-811f-45db-849c-110eab42baf5",
+          "place_name": "Bistro Boheme",
+          "position": 5,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.02860516300533791,
+            "majority": 0.46206896551724136,
+            "mlp": 0.07334032654762268,
+            "preference_match": 0.0,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.2999955415725708
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+          "place_name": "La Vecchia Signora",
+          "position": 6,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.653130862954946,
+            "majority": 0.46206896551724136,
+            "mlp": 0.6775398254394531,
+            "preference_match": 0.5,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.5469865798950195
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "917ff402-b0b9-4af2-9475-0645d55abb26",
+          "place_name": "Baka d’ Busk",
+          "position": 7,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.7815918791088599,
+            "majority": 0.46206896551724136,
+            "mlp": 0.6873272657394409,
+            "preference_match": 0.3333333333333333,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.36369192600250244
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+          "place_name": "Medicinsk Museion",
+          "position": 8,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9700036677150138,
+            "majority": 0.46206896551724136,
+            "mlp": 0.7975413203239441,
+            "preference_match": 1.0,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.5517227649688721
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+          "place_name": "Nikolaj Kunsthal",
+          "position": 9,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.6876374517634334,
+            "majority": 0.46206896551724136,
+            "mlp": 0.6869352459907532,
+            "preference_match": 0.75,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.5517227649688721
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+          "place_name": "SMK, Statens Museum for Kunst",
+          "position": 10,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.6134108231240696,
+            "majority": 0.46206896551724136,
+            "mlp": 0.5419292449951172,
+            "preference_match": 0.75,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.5517227649688721
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "72de128e-c421-4251-9aef-6fe40bddebaa",
+          "place_name": "Børnemuseet",
+          "position": 11,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.922587256794854,
+            "majority": 0.46206896551724136,
+            "mlp": 0.8500973582267761,
+            "preference_match": 1.0,
+            "tree": 0.4117647058823529,
+            "xgboost": 0.48544231057167053
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+          "place_name": "Beyti, Nørrebro",
+          "position": 12,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.03786566429297954,
+            "majority": 0.46206896551724136,
+            "mlp": 0.05798383429646492,
+            "preference_match": 0.3333333333333333,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.3170322775840759
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "07524f9c-1683-4459-bcd2-61528012002f",
+          "place_name": "Dansk Jødisk Museum",
+          "position": 13,
+          "rating": 5,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9373150861605004,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9559760689735413,
+            "preference_match": 1.0,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7810298204421997
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+          "place_name": "L’Education Nationale",
+          "position": 14,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.08910262650063083,
+            "majority": 0.46206896551724136,
+            "mlp": 0.0815688744187355,
+            "preference_match": 0.16666666666666666,
+            "tree": 0.29389312977099236,
+            "xgboost": 0.2999955415725708
+          },
+          "user": "U09"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "eb144b73-93b8-4e3a-8abf-9bc3be03ec53",
+          "place_name": "ENIGMA",
+          "position": 15,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9651106693208229,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9375296235084534,
+            "preference_match": 1.25,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7810298204421997
+          },
+          "user": "U09"
+        }
+      ],
+      "round": 3,
+      "user": "U09"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [
+            2
+          ],
+          "false_positives": [
+            9,
+            7
+          ],
+          "ndcg_at_k": 0.9406293030168533,
+          "precision_at_k": 0.8,
+          "top_five_membership": {
+            "10": 1.0,
+            "14": 1.0,
+            "3": 1.0,
+            "5": 1.0,
+            "9": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [
+            2
+          ],
+          "false_positives": [
+            9,
+            7,
+            1
+          ],
+          "ndcg_at_k": 0.8435547265718102,
+          "precision_at_k": 0.4,
+          "top_five_membership": {
+            "1": 1.0,
+            "14": 1.0,
+            "3": 1.0,
+            "7": 1.0,
+            "9": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+          "place_name": "Glyptoteket",
+          "position": 1,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.44491147952228477,
+            "majority": 0.4666666666666667,
+            "mlp": 0.7610846757888794,
+            "preference_match": 1.5,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3666335642337799
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+          "place_name": "Rosenborg Slot",
+          "position": 2,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.2663637998136614,
+            "majority": 0.4666666666666667,
+            "mlp": 0.4850652515888214,
+            "preference_match": 1.0,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3666335642337799
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "561a712f-4173-4e67-804c-b4689635b311",
+          "place_name": "Copenhagen Contemporary",
+          "position": 3,
+          "rating": 5,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9967305868052732,
+            "majority": 0.4666666666666667,
+            "mlp": 0.9943847060203552,
+            "preference_match": 1.75,
+            "tree": 0.9,
+            "xgboost": 0.567810595035553
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+          "place_name": "Wagamama, Tivoli",
+          "position": 4,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.042507074877002386,
+            "majority": 0.4666666666666667,
+            "mlp": 0.08926863968372345,
+            "preference_match": 0.25,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3554512858390808
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "917ff402-b0b9-4af2-9475-0645d55abb26",
+          "place_name": "Baka d’ Busk",
+          "position": 5,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.811970575368402,
+            "majority": 0.4666666666666667,
+            "mlp": 0.5515406131744385,
+            "preference_match": 0.5,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3554512858390808
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "27a73a3d-ca80-486f-863a-50c3f758c6aa",
+          "place_name": "La Vecchia Signora",
+          "position": 6,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.6423638047623187,
+            "majority": 0.4666666666666667,
+            "mlp": 0.5140517354011536,
+            "preference_match": 0.75,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.5158957242965698
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+          "place_name": "VILLUM Window Collection",
+          "position": 7,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.5780951423215194,
+            "majority": 0.4666666666666667,
+            "mlp": 0.8561257719993591,
+            "preference_match": 1.5,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3666335642337799
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "352df239-e5a1-45b7-8565-4501101b8fb5",
+          "place_name": "Mahalle, Nørrebrogade",
+          "position": 8,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.01838003931226337,
+            "majority": 0.4666666666666667,
+            "mlp": 0.0685223788022995,
+            "preference_match": 0.25,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.2882773280143738
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "f69a8f7a-d701-489a-a525-df0c82c9ab26",
+          "place_name": "Medicinsk Museion",
+          "position": 9,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9253395876655097,
+            "majority": 0.4666666666666667,
+            "mlp": 0.8789892792701721,
+            "preference_match": 1.5,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3666335642337799
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "a0f6b87e-49cb-4b9f-908a-adc99add49d4",
+          "place_name": "Museum of Illusions, København",
+          "position": 10,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.7100332425654879,
+            "majority": 0.4666666666666667,
+            "mlp": 0.528863787651062,
+            "preference_match": 1.5,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3666335642337799
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "aee121b6-24b2-42b5-872f-0015af02a325",
+          "place_name": "Kong Hans Kælder",
+          "position": 11,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.02498926942180302,
+            "majority": 0.4666666666666667,
+            "mlp": 0.06059550866484642,
+            "preference_match": 0.0,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3120379149913788
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+          "place_name": "Restaurant 1733",
+          "position": 12,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.07061816948820268,
+            "majority": 0.4666666666666667,
+            "mlp": 0.11197477579116821,
+            "preference_match": 0.25,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.33416464924812317
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+          "place_name": "Kødbyens Fiskebar",
+          "position": 13,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.12268962233164946,
+            "majority": 0.4666666666666667,
+            "mlp": 0.19474738836288452,
+            "preference_match": 0.25,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.3329262137413025
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "4fc92aef-de23-4612-848d-fd8afb957a68",
+          "place_name": "Kunsthal Charlottenborg",
+          "position": 14,
+          "rating": 5,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9967305868052732,
+            "majority": 0.4666666666666667,
+            "mlp": 0.9943847060203552,
+            "preference_match": 1.75,
+            "tree": 0.9,
+            "xgboost": 0.567810595035553
+          },
+          "user": "U15"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+          "place_name": "Amalfi",
+          "position": 15,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.6423638047623188,
+            "majority": 0.4666666666666667,
+            "mlp": 0.5140517354011536,
+            "preference_match": 0.75,
+            "tree": 0.28793774319066145,
+            "xgboost": 0.5158957242965698
+          },
+          "user": "U15"
+        }
+      ],
+      "round": 3,
+      "user": "U15"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [
+            1,
+            14,
+            9,
+            15
+          ],
+          "false_positives": [
+            4
+          ],
+          "ndcg_at_k": 0.9030970842075379,
+          "precision_at_k": 0.8,
+          "top_five_membership": {
+            "15": 1.0,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [
+            9,
+            1,
+            15,
+            14
+          ],
+          "false_positives": [
+            4
+          ],
+          "ndcg_at_k": 0.8402349694338864,
+          "precision_at_k": 0.7333333333333333,
+          "top_five_membership": {
+            "13": 0.3333333333333333,
+            "14": 0.3333333333333333,
+            "15": 0.3333333333333333,
+            "2": 1.0,
+            "3": 1.0,
+            "4": 1.0,
+            "5": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+          "place_name": "Københavns Museum",
+          "position": 1,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.08550207434395123,
+            "majority": 0.4666666666666667,
+            "mlp": 0.43444573879241943,
+            "preference_match": 0.5,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+          "place_name": "Wagamama, Tivoli",
+          "position": 2,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9994721543022337,
+            "majority": 0.4666666666666667,
+            "mlp": 0.991352915763855,
+            "preference_match": 0.8333333333333334,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+          "place_name": "Amalfi",
+          "position": 3,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.7165349480426624,
+            "majority": 0.4666666666666667,
+            "mlp": 0.6370909810066223,
+            "preference_match": 0.6666666666666666,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.5414819717407227
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "352df239-e5a1-45b7-8565-4501101b8fb5",
+          "place_name": "Mahalle, Nørrebrogade",
+          "position": 4,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.7177066099161054,
+            "majority": 0.4666666666666667,
+            "mlp": 0.7042458653450012,
+            "preference_match": 0.6666666666666666,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.4297536313533783
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+          "place_name": "Levantin",
+          "position": 5,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.865065614132257,
+            "majority": 0.4666666666666667,
+            "mlp": 0.6628003120422363,
+            "preference_match": 0.6666666666666666,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.4297536313533783
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "b354374e-28bb-4ff7-b79b-9dd880e5915c",
+          "place_name": "Krogs Fiskerestaurant",
+          "position": 6,
+          "rating": 2,
+          "round": 3,
+          "scores": {
+            "logistic": 0.10803429624258354,
+            "majority": 0.4666666666666667,
+            "mlp": 0.188425675034523,
+            "preference_match": 0.5,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.330368310213089
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+          "place_name": "L’Education Nationale",
+          "position": 7,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.12001857186420345,
+            "majority": 0.4666666666666667,
+            "mlp": 0.07791292667388916,
+            "preference_match": 0.5,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.30910465121269226
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "118c4b21-b549-4529-8052-48041916d985",
+          "place_name": "O–Overgaden",
+          "position": 8,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.29715400410817144,
+            "majority": 0.4666666666666667,
+            "mlp": 0.43444573879241943,
+            "preference_match": 0.0,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+          "place_name": "Frihedsmuseet",
+          "position": 9,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.21293207606669684,
+            "majority": 0.4666666666666667,
+            "mlp": 0.43444573879241943,
+            "preference_match": 0.25,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "6721eb1e-2c8c-444f-a0f4-eb84d3b7a9d5",
+          "place_name": "Aamanns 1921",
+          "position": 10,
+          "rating": 2,
+          "round": 3,
+          "scores": {
+            "logistic": 0.00620291773711514,
+            "majority": 0.4666666666666667,
+            "mlp": 0.08285927772521973,
+            "preference_match": 0.3333333333333333,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "917ff402-b0b9-4af2-9475-0645d55abb26",
+          "place_name": "Baka d’ Busk",
+          "position": 11,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.049307024379851,
+            "majority": 0.4666666666666667,
+            "mlp": 0.07074441015720367,
+            "preference_match": 0.5,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "4902d4bf-6818-4181-b0bb-08af3901b100",
+          "place_name": "Davids Samling",
+          "position": 12,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.12246051764690923,
+            "majority": 0.4666666666666667,
+            "mlp": 0.43444573879241943,
+            "preference_match": 0.0,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "60ba8e45-319c-4e38-872f-0596360fa580",
+          "place_name": "Den Hirschsprungske Samling",
+          "position": 13,
+          "rating": 2,
+          "round": 3,
+          "scores": {
+            "logistic": 0.18750424688033795,
+            "majority": 0.4666666666666667,
+            "mlp": 0.4344457685947418,
+            "preference_match": 0.25,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+          "place_name": "Rosenborg Slot",
+          "position": 14,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.18125731173620846,
+            "majority": 0.4666666666666667,
+            "mlp": 0.4344457685947418,
+            "preference_match": 0.0,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 0
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+          "place_name": "Nikolaj Kunsthal",
+          "position": 15,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.42507390457839733,
+            "majority": 0.4666666666666667,
+            "mlp": 0.4344457685947418,
+            "preference_match": 0.25,
+            "tree": 0.2823529411764706,
+            "xgboost": 0.35276731848716736
+          },
+          "user": "U19"
+        }
+      ],
+      "round": 3,
+      "user": "U19"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [
+            8,
+            4
+          ],
+          "false_positives": [],
+          "ndcg_at_k": 0.7149605249081237,
+          "precision_at_k": 1.0,
+          "top_five_membership": {
+            "10": 1.0,
+            "11": 1.0,
+            "14": 1.0,
+            "7": 1.0,
+            "9": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [
+            8,
+            4
+          ],
+          "false_positives": [],
+          "ndcg_at_k": 0.7045531383812502,
+          "precision_at_k": 1.0,
+          "top_five_membership": {
+            "11": 1.0,
+            "14": 1.0,
+            "2": 1.0,
+            "7": 1.0,
+            "9": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "a4312f7e-57c5-43b1-b884-9a78a04b7dd7",
+          "place_name": "Beyti, Nørrebro",
+          "position": 1,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.03540021350685002,
+            "majority": 0.46206896551724136,
+            "mlp": 0.10989373177289963,
+            "preference_match": 0.08333333333333333,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4250861704349518
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "1eb7879f-a7f1-468f-9a7d-76ef15f350f7",
+          "place_name": "VILLUM Window Collection",
+          "position": 2,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9131378612576893,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9737348556518555,
+            "preference_match": 1.4,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7860552072525024
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "c5ae03a7-68c9-4dc5-bb71-0de2ee225917",
+          "place_name": "Nikolaj Kunsthal",
+          "position": 3,
+          "rating": 2,
+          "round": 3,
+          "scores": {
+            "logistic": 0.06820626598829413,
+            "majority": 0.46206896551724136,
+            "mlp": 0.4349288046360016,
+            "preference_match": 0.8,
+            "tree": 0.0,
+            "xgboost": 0.5641193985939026
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "a1285632-6aba-4f61-aeb9-948ad059d786",
+          "place_name": "Les Trois Cochons",
+          "position": 4,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.48329275667152477,
+            "majority": 0.46206896551724136,
+            "mlp": 0.28412505984306335,
+            "preference_match": 0.25,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4980354309082031
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "ddcae9ee-e8f1-4620-b942-3f302b675e38",
+          "place_name": "Deep, Amagerbrogade",
+          "position": 5,
+          "rating": 2,
+          "round": 3,
+          "scores": {
+            "logistic": 0.004681605737193623,
+            "majority": 0.46206896551724136,
+            "mlp": 0.10263042896986008,
+            "preference_match": -0.08333333333333333,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4980354309082031
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "352df239-e5a1-45b7-8565-4501101b8fb5",
+          "place_name": "Mahalle, Nørrebrogade",
+          "position": 6,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.010119392226388396,
+            "majority": 0.46206896551724136,
+            "mlp": 0.12314337491989136,
+            "preference_match": 0.0,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4250861704349518
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "4902d4bf-6818-4181-b0bb-08af3901b100",
+          "place_name": "Davids Samling",
+          "position": 7,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9794086866970236,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9669357538223267,
+            "preference_match": 1.6,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.5641193985939026
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "b05415e7-811f-45db-849c-110eab42baf5",
+          "place_name": "Bistro Boheme",
+          "position": 8,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.2244717798943789,
+            "majority": 0.46206896551724136,
+            "mlp": 0.278608113527298,
+            "preference_match": 0.25,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4980354309082031
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "79f9d151-06a6-4965-8af2-c1ca76be38aa",
+          "place_name": "Københavns Museum",
+          "position": 9,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9490003724327624,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9745062589645386,
+            "preference_match": 1.4,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7860552072525024
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "1baf1c66-1e04-46f4-bee2-e507643dcf54",
+          "place_name": "Restaurant 1733",
+          "position": 10,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9252844536215733,
+            "majority": 0.46206896551724136,
+            "mlp": 0.6393667459487915,
+            "preference_match": 0.4166666666666667,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4980354309082031
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "ddd7b1ed-9a9c-46be-897b-6120397276d0",
+          "place_name": "Glyptoteket",
+          "position": 11,
+          "rating": 4,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9965743763415491,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9943321347236633,
+            "preference_match": 1.8,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7860552072525024
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "60ba8e45-319c-4e38-872f-0596360fa580",
+          "place_name": "Den Hirschsprungske Samling",
+          "position": 12,
+          "rating": 5,
+          "round": 3,
+          "scores": {
+            "logistic": 0.872733146368176,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9357571005821228,
+            "preference_match": 1.4,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.5641193985939026
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "59772594-7db7-43dc-a5ac-1e4e77263cb5",
+          "place_name": "Amalfi",
+          "position": 13,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.03359001931607595,
+            "majority": 0.46206896551724136,
+            "mlp": 0.12840090692043304,
+            "preference_match": 0.08333333333333333,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4980354309082031
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "bcc8dc6e-ebe2-4698-b6b0-57a95ecb5198",
+          "place_name": "Frihedsmuseet",
+          "position": 14,
+          "rating": 5,
+          "round": 3,
+          "scores": {
+            "logistic": 0.9296374375257771,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9614643454551697,
+            "preference_match": 1.4,
+            "tree": 0.8292682926829268,
+            "xgboost": 0.7860552072525024
+          },
+          "user": "U21"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+          "place_name": "Levantin",
+          "position": 15,
+          "rating": 3,
+          "round": 3,
+          "scores": {
+            "logistic": 0.038525668856654725,
+            "majority": 0.46206896551724136,
+            "mlp": 0.12982825934886932,
+            "preference_match": 0.08333333333333333,
+            "tree": 0.6666666666666666,
+            "xgboost": 0.4250861704349518
+          },
+          "user": "U21"
+        }
+      ],
+      "round": 3,
+      "user": "U21"
+    },
+    {
+      "models": {
+        "logistic": {
+          "false_negatives": [],
+          "false_positives": [
+            7,
+            10,
+            3,
+            2
+          ],
+          "ndcg_at_k": 0.536919959136381,
+          "precision_at_k": 0.8,
+          "top_five_membership": {
+            "1": 1.0,
+            "13": 1.0,
+            "6": 1.0,
+            "7": 1.0,
+            "9": 1.0
+          }
+        },
+        "mlp": {
+          "false_negatives": [],
+          "false_positives": [
+            7,
+            10,
+            3
+          ],
+          "ndcg_at_k": 0.7014876540725712,
+          "precision_at_k": 0.8,
+          "top_five_membership": {
+            "13": 1.0,
+            "4": 1.0,
+            "6": 1.0,
+            "7": 1.0,
+            "9": 1.0
+          }
+        }
+      },
+      "ratings": [
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "a6ad9a00-bc64-4e5c-a8a7-a8032ed907ff",
+          "place_name": "Nationalmuseet, Prinsens Palæ",
+          "position": 1,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9814533680016524,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9365329742431641,
+            "preference_match": 0.8,
+            "tree": 1.0,
+            "xgboost": 0.8337625861167908
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "29c76d9f-48c1-4e10-8c1f-38aba5b9ed45",
+          "place_name": "Schønnemann",
+          "position": 2,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.815176771674493,
+            "majority": 0.46206896551724136,
+            "mlp": 0.45826753973960876,
+            "preference_match": 0.6,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.520814836025238
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "a1285632-6aba-4f61-aeb9-948ad059d786",
+          "place_name": "Les Trois Cochons",
+          "position": 3,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9463160922403036,
+            "majority": 0.46206896551724136,
+            "mlp": 0.8313177227973938,
+            "preference_match": 0.6,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.5556190013885498
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "07524f9c-1683-4459-bcd2-61528012002f",
+          "place_name": "Dansk Jødisk Museum",
+          "position": 4,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9584503567458391,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9394825100898743,
+            "preference_match": 0.7,
+            "tree": 1.0,
+            "xgboost": 0.8337625861167908
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "65fad8a6-4cf5-4a80-a016-16eccda38a82",
+          "place_name": "SMK, Statens Museum for Kunst",
+          "position": 5,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9695643008345239,
+            "majority": 0.46206896551724136,
+            "mlp": 0.7222698926925659,
+            "preference_match": 0.9,
+            "tree": 0.6764705882352942,
+            "xgboost": 0.5549463033676147
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "42b87718-4100-4f13-ace8-7e9dafd5d195",
+          "place_name": "Wagamama, Tivoli",
+          "position": 6,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9997705990387824,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9925251603126526,
+            "preference_match": 0.7,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.4744272828102112
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "e3c7b791-9be5-4090-a82e-6df2eb456a35",
+          "place_name": "Rosenborg Slot",
+          "position": 7,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9999147129463504,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9952248334884644,
+            "preference_match": 0.8,
+            "tree": 1.0,
+            "xgboost": 0.8337625861167908
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 0,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "36f935cd-bc29-4e2e-89e2-b57b9ade6afe",
+          "place_name": "Levantin",
+          "position": 8,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.8831388822225055,
+            "majority": 0.46206896551724136,
+            "mlp": 0.8264065384864807,
+            "preference_match": 0.6,
+            "tree": 0.2222222222222222,
+            "xgboost": 0.5268784165382385
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "fce531f6-07dc-40d9-bd09-bc06549316d0",
+          "place_name": "ARKEN Museum for Samtidskunst",
+          "position": 9,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.997480496127874,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9936234354972839,
+            "preference_match": 0.8,
+            "tree": 0.6764705882352942,
+            "xgboost": 0.7637712955474854
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 0,
+          "place_id": "72de128e-c421-4251-9aef-6fe40bddebaa",
+          "place_name": "Børnemuseet",
+          "position": 10,
+          "rating": 2,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9604848922408216,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9082887768745422,
+            "preference_match": 0.7,
+            "tree": 0.6764705882352942,
+            "xgboost": 0.5650429129600525
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "museum",
+          "label": 1,
+          "place_id": "60ba8e45-319c-4e38-872f-0596360fa580",
+          "place_name": "Den Hirschsprungske Samling",
+          "position": 11,
+          "rating": 4,
+          "round": 2,
+          "scores": {
+            "logistic": 0.942706481777731,
+            "majority": 0.46206896551724136,
+            "mlp": 0.8791506290435791,
+            "preference_match": 0.8,
+            "tree": 0.6764705882352942,
+            "xgboost": 0.5549463033676147
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "e2d84735-fe55-41a7-90d4-f8da5dcf38bc",
+          "place_name": "Kødbyens Fiskebar",
+          "position": 12,
+          "rating": 1,
+          "round": 2,
+          "scores": {
+            "logistic": 5.682305405568642e-05,
+            "majority": 0.46206896551724136,
+            "mlp": 0.026872476562857628,
+            "preference_match": 0.35,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.4744272828102112
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "479dd331-bac8-4cfe-a379-b13a7ca85e6e",
+          "place_name": "Il Ponte",
+          "position": 13,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9957394888616525,
+            "majority": 0.46206896551724136,
+            "mlp": 0.9973841309547424,
+            "preference_match": 0.7,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.6595532894134521
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 1,
+            "majority": 0,
+            "mlp": 1,
+            "tree": 1,
+            "xgboost": 1
+          },
+          "kind": "restaurant",
+          "label": 1,
+          "place_id": "1bdac2b2-2a37-46c3-89f2-0d944df246a7",
+          "place_name": "L’Education Nationale",
+          "position": 14,
+          "rating": 5,
+          "round": 2,
+          "scores": {
+            "logistic": 0.9463160922403036,
+            "majority": 0.46206896551724136,
+            "mlp": 0.8313177824020386,
+            "preference_match": 0.6,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.5556190013885498
+          },
+          "user": "U23"
+        },
+        {
+          "classes": {
+            "logistic": 0,
+            "majority": 0,
+            "mlp": 0,
+            "tree": 1,
+            "xgboost": 0
+          },
+          "kind": "restaurant",
+          "label": 0,
+          "place_id": "b263e352-217c-43e6-8df6-6a39e3d63069",
+          "place_name": "Hooked, Christianshavn",
+          "position": 15,
+          "rating": 1,
+          "round": 2,
+          "scores": {
+            "logistic": 1.7730950863559106e-05,
+            "majority": 0.46206896551724136,
+            "mlp": 0.02357405237853527,
+            "preference_match": 0.3,
+            "tree": 0.8205128205128205,
+            "xgboost": 0.4744272828102112
+          },
+          "user": "U23"
+        }
+      ],
+      "round": 2,
+      "user": "U23"
+    }
+  ],
+  "majority_auc": {
+    "all": {
+      "macro_user_auc": 0.5,
+      "per_user": {
+        "U01": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U02": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U03": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U04": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U05": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U06": {
+          "auc": 0.5,
+          "prior": 0.4781609195402299,
+          "test_positives": 2
+        },
+        "U07": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U08": {
+          "auc": 0.5,
+          "prior": 0.45517241379310347,
+          "test_positives": 12
+        },
+        "U09": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U10": {
+          "auc": 0.5,
+          "prior": 0.45517241379310347,
+          "test_positives": 12
+        },
+        "U11": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U12": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U13": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U14": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U15": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U16": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U17": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U18": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U19": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U20": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U21": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U22": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U23": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U24": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U25": {
+          "auc": 0.5,
+          "prior": 0.47586206896551725,
+          "test_positives": 3
+        },
+        "U26": {
+          "auc": 0.5,
+          "prior": 0.45977011494252873,
+          "test_positives": 10
+        },
+        "U27": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U28": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U29": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U30": {
+          "auc": 0.5,
+          "prior": 0.4574712643678161,
+          "test_positives": 11
+        }
+      },
+      "pooled_auc": 0.3154761904761905,
+      "pooled_auc_constant_score": 0.5
+    },
+    "round_2": {
+      "macro_user_auc": 0.5,
+      "per_user": {
+        "U01": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U02": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U03": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U06": {
+          "auc": 0.5,
+          "prior": 0.4781609195402299,
+          "test_positives": 2
+        },
+        "U10": {
+          "auc": 0.5,
+          "prior": 0.45517241379310347,
+          "test_positives": 12
+        },
+        "U11": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U17": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U18": {
+          "auc": 0.5,
+          "prior": 0.47126436781609193,
+          "test_positives": 5
+        },
+        "U20": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U23": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        }
+      },
+      "pooled_auc": 0.3002421307506053,
+      "pooled_auc_constant_score": 0.5
+    },
+    "round_3": {
+      "macro_user_auc": 0.5,
+      "per_user": {
+        "U04": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U05": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U07": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U08": {
+          "auc": 0.5,
+          "prior": 0.45517241379310347,
+          "test_positives": 12
+        },
+        "U09": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U12": {
+          "auc": 0.5,
+          "prior": 0.4735632183908046,
+          "test_positives": 4
+        },
+        "U13": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U14": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U15": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U16": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U19": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U21": {
+          "auc": 0.5,
+          "prior": 0.46206896551724136,
+          "test_positives": 9
+        },
+        "U22": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U24": {
+          "auc": 0.5,
+          "prior": 0.46436781609195404,
+          "test_positives": 8
+        },
+        "U25": {
+          "auc": 0.5,
+          "prior": 0.47586206896551725,
+          "test_positives": 3
+        },
+        "U26": {
+          "auc": 0.5,
+          "prior": 0.45977011494252873,
+          "test_positives": 10
+        },
+        "U27": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U28": {
+          "auc": 0.5,
+          "prior": 0.4666666666666667,
+          "test_positives": 7
+        },
+        "U29": {
+          "auc": 0.5,
+          "prior": 0.4689655172413793,
+          "test_positives": 6
+        },
+        "U30": {
+          "auc": 0.5,
+          "prior": 0.4574712643678161,
+          "test_positives": 11
+        }
+      },
+      "pooled_auc": 0.3449931108049246,
+      "pooled_auc_constant_score": 0.5
+    }
+  },
+  "original_loss": {
+    "outer_training": {
+      "final_above_start": 0,
+      "median_curve": [
+        0.886685848236084,
+        0.825657457113266,
+        0.777932345867157,
+        0.7402305006980896,
+        0.7067826688289642,
+        0.6739995181560516,
+        0.6451691687107086,
+        0.6237107217311859,
+        0.607080340385437,
+        0.5908313393592834,
+        0.5751449167728424,
+        0.5620330572128296,
+        0.5510347783565521,
+        0.5414181351661682,
+        0.5325743556022644,
+        0.5239610075950623,
+        0.515574723482132,
+        0.5072915852069855,
+        0.49906933307647705,
+        0.49087995290756226,
+        0.4827291816473007,
+        0.47482411563396454,
+        0.46677206456661224,
+        0.4589381814002991,
+        0.45158693194389343,
+        0.44501978158950806,
+        0.43893294036388397,
+        0.4332551658153534,
+        0.4278954416513443,
+        0.422269269824028,
+        0.41728629171848297,
+        0.4121025800704956,
+        0.40711140632629395,
+        0.4024154394865036,
+        0.3980364352464676,
+        0.39387789368629456,
+        0.3899063318967819,
+        0.3862631618976593,
+        0.3828325718641281,
+        0.37965135276317596
+      ],
+      "minimum_before_final": 0,
+      "q25_curve": [
+        0.8789852559566498,
+        0.8180483281612396,
+        0.7716871201992035,
+        0.7347442805767059,
+        0.7027971148490906,
+        0.6702844649553299,
+        0.6412894129753113,
+        0.6200141608715057,
+        0.6037536114454269,
+        0.5880530029535294,
+        0.5731065273284912,
+        0.559763103723526,
+        0.5484381318092346,
+        0.5385385453701019,
+        0.5295519381761551,
+        0.5209804326295853,
+        0.5124943852424622,
+        0.5042116194963455,
+        0.49597731977701187,
+        0.4878593683242798,
+        0.4797452986240387,
+        0.47156568616628647,
+        0.46357883512973785,
+        0.4557245150208473,
+        0.44849344342947006,
+        0.44184010475873947,
+        0.435739628970623,
+        0.4298444390296936,
+        0.424368292093277,
+        0.4191269278526306,
+        0.4140968918800354,
+        0.40898672491312027,
+        0.4038533568382263,
+        0.39892905205488205,
+        0.39428534358739853,
+        0.390004962682724,
+        0.3861100748181343,
+        0.382385790348053,
+        0.3788430765271187,
+        0.3753962963819504
+      ],
+      "q75_curve": [
+        0.8924282640218735,
+        0.8297083377838135,
+        0.7822234630584717,
+        0.7441915422677994,
+        0.7107410579919815,
+        0.677711233496666,
+        0.6482559740543365,
+        0.6261108219623566,
+        0.608968123793602,
+        0.5929117500782013,
+        0.5777996480464935,
+        0.5642763674259186,
+        0.5529737174510956,
+        0.543389156460762,
+        0.5342434495687485,
+        0.5258089601993561,
+        0.51753731071949,
+        0.5093940049409866,
+        0.5014234483242035,
+        0.4934220686554909,
+        0.4854181408882141,
+        0.47746431082487106,
+        0.46963387727737427,
+        0.4617554843425751,
+        0.4547770470380783,
+        0.4480084702372551,
+        0.4416325092315674,
+        0.43578090518713,
+        0.43043527752161026,
+        0.42547982186079025,
+        0.42073433101177216,
+        0.4156903922557831,
+        0.4107264205813408,
+        0.40613067895174026,
+        0.40162552893161774,
+        0.39752479642629623,
+        0.39368143677711487,
+        0.3900069072842598,
+        0.3866650313138962,
+        0.38345272094011307
+      ]
+    },
+    "training": {
+      "final_above_start": 0,
+      "median_curve": [
+        0.8785041868686676,
+        0.8170289397239685,
+        0.7701877057552338,
+        0.734199196100235,
+        0.7012813985347748,
+        0.6698991060256958,
+        0.6414756774902344,
+        0.6195977032184601,
+        0.6034936010837555,
+        0.5886848568916321,
+        0.5741489827632904,
+        0.5612793266773224,
+        0.5502237379550934,
+        0.5408612787723541,
+        0.5316052734851837,
+        0.5223596394062042,
+        0.5134808123111725,
+        0.5049906075000763,
+        0.4968552738428116,
+        0.4890269637107849,
+        0.4809798449277878,
+        0.47282344102859497,
+        0.4649840295314789,
+        0.45767365396022797,
+        0.45081591606140137,
+        0.444321408867836,
+        0.43830275535583496,
+        0.4326130151748657,
+        0.42708316445350647,
+        0.4216177612543106,
+        0.4163528233766556,
+        0.411471351981163,
+        0.40698014199733734,
+        0.40236830711364746,
+        0.3978024274110794,
+        0.39363934099674225,
+        0.38983577489852905,
+        0.38606196641921997,
+        0.3828151524066925,
+        0.3794950097799301
+      ],
+      "minimum_before_final": 0,
+      "q25_curve": [
+        0.8693593740463257,
+        0.809469923377037,
+        0.763349860906601,
+        0.7279816269874573,
+        0.6974250078201294,
+        0.6664116978645325,
+        0.6379584223031998,
+        0.6160199344158173,
+        0.6002842038869858,
+        0.5860658586025238,
+        0.5721474587917328,
+        0.5589521825313568,
+        0.5476528108119965,
+        0.5379958152770996,
+        0.5288382023572922,
+        0.5199674814939499,
+        0.5114068388938904,
+        0.5025843679904938,
+        0.49429801851511,
+        0.48591993749141693,
+        0.47756464034318924,
+        0.4690544530749321,
+        0.4608503431081772,
+        0.4534924626350403,
+        0.4465425908565521,
+        0.4400828406214714,
+        0.434239998459816,
+        0.4287608340382576,
+        0.4235585480928421,
+        0.4185631051659584,
+        0.41367922723293304,
+        0.4088560938835144,
+        0.4041030555963516,
+        0.399270698428154,
+        0.3948257565498352,
+        0.3903699517250061,
+        0.3862473666667938,
+        0.38267865777015686,
+        0.37911556661129,
+        0.37593816220760345
+      ],
+      "q75_curve": [
+        0.8844389915466309,
+        0.820764571428299,
+        0.7746053338050842,
+        0.7373658120632172,
+        0.704587921500206,
+        0.6726585626602173,
+        0.6442396193742752,
+        0.6222169995307922,
+        0.606037974357605,
+        0.5903970748186111,
+        0.5761029124259949,
+        0.5633510947227478,
+        0.5523172914981842,
+        0.5426139980554581,
+        0.5334185659885406,
+        0.5246416181325912,
+        0.5157554596662521,
+        0.5074445903301239,
+        0.4994373172521591,
+        0.4915575683116913,
+        0.4835139960050583,
+        0.4751696065068245,
+        0.46686113625764847,
+        0.45907240360975266,
+        0.4520775005221367,
+        0.44583092629909515,
+        0.4397399425506592,
+        0.4339928701519966,
+        0.4286922663450241,
+        0.4235326275229454,
+        0.4187340885400772,
+        0.41418246924877167,
+        0.4096676930785179,
+        0.4052707701921463,
+        0.40096013247966766,
+        0.39685457199811935,
+        0.39304470270872116,
+        0.38945551961660385,
+        0.38598673790693283,
+        0.38278114795684814
+      ]
+    },
+    "validation": {
+      "final_above_start": 1,
+      "median_curve": [
+        1.024659812450409,
+        0.9754698574542999,
+        0.9070341289043427,
+        0.859508752822876,
+        0.8152540922164917,
+        0.7771995961666107,
+        0.745561957359314,
+        0.7168474793434143,
+        0.6884315013885498,
+        0.6645239293575287,
+        0.6446880400180817,
+        0.6279295086860657,
+        0.6133700907230377,
+        0.6011533737182617,
+        0.5914008617401123,
+        0.5822697579860687,
+        0.5740886032581329,
+        0.5689395368099213,
+        0.5640950202941895,
+        0.5597498714923859,
+        0.5548314154148102,
+        0.5500060021877289,
+        0.5446377992630005,
+        0.5415880084037781,
+        0.5388109683990479,
+        0.5379229485988617,
+        0.538700670003891,
+        0.538950502872467,
+        0.5369352996349335,
+        0.5350240767002106,
+        0.5326606929302216,
+        0.5291436016559601,
+        0.5250778496265411,
+        0.5223070085048676,
+        0.5178941786289215,
+        0.5143016576766968,
+        0.5112138092517853,
+        0.5089102983474731,
+        0.5064167976379395,
+        0.5043737888336182
+      ],
+      "minimum_before_final": 1,
+      "q25_curve": [
+        1.0214818120002747,
+        0.97169329226017,
+        0.9028343260288239,
+        0.852493554353714,
+        0.808581754565239,
+        0.7715703696012497,
+        0.7421343475580215,
+        0.7125659435987473,
+        0.6856734752655029,
+        0.6618865579366684,
+        0.6419619768857956,
+        0.6245357692241669,
+        0.6086579114198685,
+        0.5957088619470596,
+        0.5853971987962723,
+        0.5773920267820358,
+        0.5708248764276505,
+        0.5649446994066238,
+        0.558966875076294,
+        0.5532358437776566,
+        0.5493105947971344,
+        0.5428850054740906,
+        0.5401032269001007,
+        0.5366002172231674,
+        0.5360192805528641,
+        0.535943940281868,
+        0.5360561311244965,
+        0.5355313718318939,
+        0.5338964611291885,
+        0.5316864103078842,
+        0.5284396708011627,
+        0.5250501334667206,
+        0.5219459980726242,
+        0.5180688053369522,
+        0.5140338093042374,
+        0.5088280737400055,
+        0.5061774849891663,
+        0.5039583444595337,
+        0.5018701106309891,
+        0.49835245311260223
+      ],
+      "q75_curve": [
+        1.0288057029247284,
+        0.9784603416919708,
+        0.9140741974115372,
+        0.8638975918292999,
+        0.8209982365369797,
+        0.7793078571557999,
+        0.7494441270828247,
+        0.7201698869466782,
+        0.6922561526298523,
+        0.6681627035140991,
+        0.6479137390851974,
+        0.63165482878685,
+        0.6172753125429153,
+        0.605222687125206,
+        0.5944566279649734,
+        0.5852109640836716,
+        0.579297736287117,
+        0.5733910948038101,
+        0.5683183968067169,
+        0.563824251294136,
+        0.559072732925415,
+        0.5547465682029724,
+        0.5507904291152954,
+        0.5468681752681732,
+        0.5444532632827759,
+        0.5443460643291473,
+        0.544004276394844,
+        0.543577179312706,
+        0.5413195192813873,
+        0.5379567891359329,
+        0.5343964248895645,
+        0.5316771119832993,
+        0.529577448964119,
+        0.5259876549243927,
+        0.5228685885667801,
+        0.5204086154699326,
+        0.5186864584684372,
+        0.5164358019828796,
+        0.5138460397720337,
+        0.511344313621521
+      ]
+    },
+    "validation_users": {
+      "U01": 29,
+      "U02": 1
+    }
+  },
+  "paired_ranking_mlp_minus_logistic": {
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 303,
+    "bootstrap_unit": "paired held-out users",
+    "overall": {
+      "ndcg_at_k": {
+        "lower_95": -0.02152989942690301,
+        "mean": 0.004616186266141882,
+        "negative": 9,
+        "positive": 8,
+        "ties": 13,
+        "upper_95": 0.031900179236853385
+      },
+      "precision_at_k": {
+        "lower_95": -0.06888888888888887,
+        "mean": -0.028888888888888898,
+        "negative": 5,
+        "positive": 1,
+        "ties": 24,
+        "upper_95": 0.00444444444444444
+      }
+    },
+    "per_user": [
+      {
+        "ndcg_at_k": 0.1892770684138504,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U01"
+      },
+      {
+        "ndcg_at_k": -0.16678836161549127,
+        "precision_at_k": -0.2,
+        "round": 2,
+        "user": "U02"
+      },
+      {
+        "ndcg_at_k": -0.11874139396629335,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U03"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U04"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U05"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U06"
+      },
+      {
+        "ndcg_at_k": 0.02796909114498425,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U07"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U08"
+      },
+      {
+        "ndcg_at_k": 0.15903325985502526,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U09"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U10"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U11"
+      },
+      {
+        "ndcg_at_k": -0.062229223861057226,
+        "precision_at_k": -0.20000000000000007,
+        "round": 3,
+        "user": "U12"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U13"
+      },
+      {
+        "ndcg_at_k": 0.05113913485424004,
+        "precision_at_k": 0.19999999999999996,
+        "round": 3,
+        "user": "U14"
+      },
+      {
+        "ndcg_at_k": -0.09707457644504314,
+        "precision_at_k": -0.4,
+        "round": 3,
+        "user": "U15"
+      },
+      {
+        "ndcg_at_k": 0.02687051078468683,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U16"
+      },
+      {
+        "ndcg_at_k": -0.008523520821565933,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U17"
+      },
+      {
+        "ndcg_at_k": -0.00636997385587057,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U18"
+      },
+      {
+        "ndcg_at_k": -0.06286211477365145,
+        "precision_at_k": -0.06666666666666676,
+        "round": 3,
+        "user": "U19"
+      },
+      {
+        "ndcg_at_k": 0.10309507756505665,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U20"
+      },
+      {
+        "ndcg_at_k": -0.010407386526873452,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U21"
+      },
+      {
+        "ndcg_at_k": -0.060152008445124805,
+        "precision_at_k": -0.19999999999999996,
+        "round": 3,
+        "user": "U22"
+      },
+      {
+        "ndcg_at_k": 0.16456769493619017,
+        "precision_at_k": 0.0,
+        "round": 2,
+        "user": "U23"
+      },
+      {
+        "ndcg_at_k": 1.1102230246251565e-16,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U24"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U25"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U26"
+      },
+      {
+        "ndcg_at_k": 0.009682310741193967,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U27"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U28"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U29"
+      },
+      {
+        "ndcg_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "round": 3,
+        "user": "U30"
+      }
+    ]
+  }
+}

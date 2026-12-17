@@ -1,10 +1,14 @@
-import { pool } from '../src/db.js';
-import { migrate } from '../src/migrations.js';
-import { transact } from '../src/pilot.js';
+import { pool, transact } from '../src/db.js';
+import { initializeDatabase, migrate } from '../src/migrations.js';
 
 try {
-  await transact(migrate);
-  console.log('Database migrations applied.');
+  if (process.argv.includes('--bootstrap')) {
+    const { catalogVersion } = await transact(initializeDatabase);
+    console.log(`Database ready with ${catalogVersion}.`);
+  } else {
+    await transact(migrate);
+    console.log('Database migrations applied.');
+  }
 } finally {
   await pool.end();
 }

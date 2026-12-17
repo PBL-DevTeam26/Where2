@@ -1,3 +1,4 @@
+import json
 import shutil
 import unittest
 from pathlib import Path
@@ -7,7 +8,9 @@ from unittest.mock import patch
 import numpy as np
 
 import app as service
-from mvp_dataset import PILOT_ROUNDS, json_bytes
+from ml03 import check_provenance
+from ml03_sensitivity import RELEASE, locked_rows, primary_results, read_json
+from mvp_dataset import PILOT_ROUNDS, json_bytes, sha256
 from mvp_features import CONTRACT_V2, mvp_training_samples
 from production_model import DEFAULT_BUNDLE, inference_inputs, load_bundle, score_batch
 
@@ -35,7 +38,6 @@ class ProductionEncoderTests(unittest.TestCase):
             self.assertEqual(service.app.test_client().post('/predict', json=payload).status_code, 409)
 
 
-@unittest.skipUnless((DEFAULT_BUNDLE / 'manifest.json').exists(), 'Run production_model.py to verify the serving artifact')
 class ProductionBundleTests(unittest.TestCase):
     def setUp(self):
         self.model, self.metadata = load_bundle(DEFAULT_BUNDLE)
@@ -53,6 +55,34 @@ class ProductionBundleTests(unittest.TestCase):
         self.assertEqual(response.json['model_version'], self.metadata['model_version'])
         self.assertEqual([row['id'] for row in response.json['scores']], [p['id'] for p in PLACES])
         np.testing.assert_array_equal(scores, [row['score'] for row in response.json['scores']])
+
+    def test_published_evidence_matches_the_serving_bundle(self):
+        original, _ = locked_rows('original')
+        harmonized, entry = locked_rows('harmonized-v2.3')
+        frozen = read_json(RELEASE / 'ml-03a.json')
+        source_bytes = (RELEASE.parent.parent / 'feedback-ml-03-source.json').read_bytes()
+        self.assertEqual(sha256(source_bytes), frozen['source_sha256'])
+        source_rows = sorted(json.loads(source_bytes), key=lambda row: (row['user_id'], row['position']))
+        for raw, frozen_row in zip(source_rows, original, strict=True):
+            self.assertEqual(dict(raw, rating_catalog_version=raw['catalog_version']), frozen_row)
+        provenance = frozen['provenance']
+        provenance_bytes = (RELEASE / provenance['source']).read_bytes()
+        self.assertEqual(sha256(provenance_bytes), provenance['sha256'])
+        check_provenance(provenance_bytes, original)
+        self.assertTrue((RELEASE / 'testpersoner-og-profiler.md').read_text(encoding='utf-8').strip())
+
+        matrix, _, _, _ = mvp_training_samples(harmonized)
+        primary_config, _, _ = primary_results()
+        self.assertEqual(matrix.shape, (450, 122))
+        self.assertEqual(sha256(matrix.astype('<f8').tobytes()), self.metadata['encoding_sha256'])
+        self.assertEqual(self.metadata['dataset_version'], entry['dataset_version'])
+        self.assertEqual(self.metadata['dataset_sha256'], entry['sha256'])
+        self.assertEqual(self.metadata['release_encoding_sha256'], entry['encoding_sha256'])
+        self.assertEqual(sha256(json_bytes(primary_config)), self.metadata['selection_config_sha256'])
+        self.assertEqual(self.model[0].n_features_in_, 122)
+        for row, expected in zip(harmonized, matrix, strict=True):
+            place = {'features': row['place_features'], 'kind': row['kind']}
+            np.testing.assert_array_equal(inference_inputs(row['profile_snapshot'], [place])[0], expected)
 
     def test_rejects_bad_catalog_malformed_profiles_and_duplicate_places(self):
         cases = [

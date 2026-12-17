@@ -1,13 +1,15 @@
 # ExploreXP
 
-## Start MVP v2 i det eksisterende udviklingsmiljø
+## Start MVP v2 fra et nyt clone
 
-1. Start PostgreSQL med `docker compose -p explorexp-m1 up -d --wait db`. Start API'et fra `services/api` med `npm.cmd ci` og `npm.cmd start`. Brug indstillingerne i `services/api/.env.example` til lokal opsætning. API'et klargør katalog v2.3 ved opstart.
-2. Start Flask med `python app.py` fra `services/ml` i miljøet med `requirements-serving.txt` og det eksisterende modelbundt. [Modelversion og serving](docs/ml-04-model-selection-and-serving.md)
-3. Angiv API-adressen i `apps/mobile/.env` ud fra `.env.example`. Brug computerens LAN-adresse til Expo Go eller `http://localhost:3101` til web på computeren. Kør `npm.cmd ci` og `npm.cmd run start` fra `apps/mobile`.
-4. Åbn **Quiz** i menuen. En ny profil starter ved level 1 med 0 XP. De to quizdele gemmes undervejs og giver hver 100 XP, når delen og eventuelle opfølgninger er gennemført. **Profil** viser fremdriften, og **Udforsk** viser personlige anbefalinger, når quizzen er færdig og svarene giver præferencesignaler.
+Brug Docker med Compose, Node.js 22.13+ og Python 3.14 til serving. Kør trinnene fra repositoryets rod i PowerShell. Lad API, ML og Expo køre i hver sin terminal.
 
-Pilotens indsamlingsflow og M1-quizpakker hører til projekthistorikken. Dette trin bruger det lokale modelbundt. Installationen fra et rent clone følger i næste releasefase.
+1. **PostgreSQL.** Kør `docker compose -p explorexp up -d --wait db`. Compose opretter et lokalt volume og binder PostgreSQL til `127.0.0.1:55433`. API'et bruger Compose-konfigurationen som standard.
+2. **ML.** Kør `cd services/ml`, `python -m venv .venv`, `./.venv/Scripts/python.exe -m pip install -r requirements-serving.txt` og `./.venv/Scripts/python.exe app.py`. Flask indlæser den trænede model fra Git. På `http://127.0.0.1:8101/health` skal `mode` være `mvp_v2` og `ready` være `true`.
+3. **API.** Kør `cd services/api`, `npm.cmd ci` og `npm.cmd start`. API'et initialiserer databasen automatisk med katalog v2.3. Den samme bootstrap kan køres separat med `npm.cmd run db:bootstrap`. API'et svarer på `http://127.0.0.1:3101/health`.
+4. **Expo.** Kør `cd apps/mobile`, `Copy-Item .env.example .env`, `npm.cmd ci` og `npm.cmd run start -- --web` på samme computer. Brug computerens LAN-adresse i `.env` og `npm.cmd run start` til Expo Go på telefonen. Installation af pakker og visning af baggrundskortet bruger internetadgang.
+
+Åbn **Quiz**, gennemfør de to dele og se fremdrift i **Profil**. **Udforsk** viser ML-rangerede anbefalinger, når svarene giver præferencesignaler. Historiske træningsdata ligger separat fra applikationsdatabasen. [Model og træningsevidens](docs/ml-release-evidence.md)
 
 <details>
 <summary>Historisk M1-opstart, ML-baseline og projektinfo</summary>

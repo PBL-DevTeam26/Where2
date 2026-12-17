@@ -1,10 +1,10 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { mvpCatalogEnabled, mvpPilotOpen } from './mvp-config.js';
-import { prepareMvpPilotV2 } from './mvp-pilot-data.js';
+import { seedLegacyQuizzes } from './legacy-quiz-seeds.js';
+import { prepareMvpCatalogV23 } from './mvp-catalog-bootstrap.js';
 
 const directory = new URL('../../../database/migrations/', import.meta.url);
 
-// The caller holds a transaction, including during automatic pilot preparation.
+// The caller holds a transaction for the whole bootstrap.
 export async function migrate(db) {
   await db.query('SELECT pg_advisory_xact_lock($1)', [581403]);
   const names = (await readdir(directory)).filter(name => /^\d+.*\.sql$/.test(name)).sort();
@@ -19,5 +19,7 @@ export async function migrate(db) {
 
 export async function initializeDatabase(db) {
   await migrate(db);
-  if (mvpCatalogEnabled() || mvpPilotOpen()) return prepareMvpPilotV2(db);
+  const catalog = await prepareMvpCatalogV23(db);
+  await seedLegacyQuizzes(db);
+  return catalog;
 }

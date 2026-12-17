@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { matchCatalogVenue } from './mvp-identity.js';
-import { mvpCatalogEnabled } from './mvp-config.js';
 
 export const contract = JSON.parse(readFileSync(new URL('../../../database/seeds/mvp-feature-contract-v1.json', import.meta.url), 'utf8'));
 export const MVP_CATALOG = 'mvp-catalog-v1';
@@ -245,7 +244,6 @@ export async function sealMvpCatalog(db, catalog, manifestFileSha256) {
 }
 
 export async function activeMvpPlaces(db) {
-  if (!mvpCatalogEnabled()) return null;
   const { rows } = await db.query(`SELECT s.version,p.place_id,p.features,p.mvp_snapshot
     FROM mvp_catalog_state s LEFT JOIN pilot_places p ON s.version=p.version
     WHERE s.singleton ORDER BY p.name,p.place_id`);

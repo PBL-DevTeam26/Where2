@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -33,8 +34,8 @@ try {
   created = true;
   database.pathname = '/' + name;
   process.env.DATABASE_URL = database.href;
-  process.env.MVP_PILOT_OPEN = '0';
-  process.env.MVP_CATALOG_ENABLED = '1';
+  process.env.MVP_PILOT_OPEN = '1';
+  process.env.MVP_CATALOG_ENABLED = '0';
 
   flask = spawn(python, ['-B', '-u', '-c', [
     'from app import app',
@@ -63,8 +64,36 @@ try {
   ({ pool } = await import('../src/db.js'));
   const { transact } = await import('../src/db.js');
   const { initializeDatabase } = await import('../src/migrations.js');
+  const { MVP_CATALOG_V23, readMvpCatalog } = await import('../src/mvp-catalog.js');
   const { buildProfileV2, pilotDefinitionV2 } = await import('../src/mvp-pilot-v2.js');
-  await transact(initializeDatabase);
+  const bootstrap = () => transact(initializeDatabase);
+  assert.deepEqual(await bootstrap(), { catalogVersion: MVP_CATALOG_V23, catalogInserted: true });
+  const seeded = async () => {
+    const { rows: [counts] } = await pool.query(`SELECT
+      (SELECT count(*)::int FROM users) AS users,
+      (SELECT count(*)::int FROM places) AS places,
+      (SELECT count(*)::int FROM mvp_pilot_runs) AS pilot_runs,
+      (SELECT count(*)::int FROM mvp_pilot_participants) AS mvp_participants,
+      (SELECT count(*)::int FROM pilot_participants) AS legacy_participants,
+      (SELECT count(*)::int FROM pilot_versions WHERE definition->>'type' IS DISTINCT FROM 'mvp_catalog') AS legacy_runs,
+      (SELECT count(*)::int FROM quizzes) AS legacy_quizzes,
+      (SELECT count(*)::int FROM features) AS legacy_features,
+      (SELECT version FROM mvp_catalog_state WHERE singleton) AS active_catalog`);
+    const { catalog, rows, audit, fileSha256, sha256 } = await readMvpCatalog(pool, MVP_CATALOG_V23);
+    assert.deepEqual(audit.errors, []);
+    assert.deepEqual(counts, { users: 0, places: 50, pilot_runs: 0, mvp_participants: 0, legacy_participants: 0,
+      legacy_runs: 0, legacy_quizzes: 4, legacy_features: 15, active_catalog: MVP_CATALOG_V23 });
+    const expected = JSON.parse(await readFile(new URL(
+      `../../../database/seeds/${MVP_CATALOG_V23}.json`, import.meta.url), 'utf8'));
+    const indexed = new Map(expected.places.map(place => [place.placeId, place]));
+    for (const { place_id: id, name, kind, features, evidence } of rows) {
+      assert.deepEqual({ placeId: id, name, kind, features, evidence }, indexed.get(id));
+    }
+    return { counts, catalog, fileSha256, sha256 };
+  };
+  const firstSeed = await seeded();
+  assert.deepEqual(await bootstrap(), { catalogVersion: MVP_CATALOG_V23, catalogInserted: false });
+  assert.deepEqual(await seeded(), firstSeed);
   const app = createApp();
   if (webDirectory) {
     const { default: express } = await import('express');

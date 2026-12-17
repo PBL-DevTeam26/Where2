@@ -16,7 +16,7 @@ $freeze = python -B ml03.py freeze data/feedback-ml-03-source.json --provenance 
 python -B ml03.py primary (Split-Path -Parent $freeze)
 ```
 
-ML-03A bruger den eksisterende versioneringspipeline til at skrive `original.json`, `harmonized-v2.3.json` og `manifest.json`. `ml-03a.json` registrerer desuden proveniens og validering af ML-01. Kildedata, profiler, ratings og individuelle rapporter ligger i Git-ignorerede mapper.
+ML-03A bruger den eksisterende versioneringspipeline til at skrive `original.json`, `harmonized-v2.3.json` og `manifest.json`. `ml-03a.json` registrerer desuden proveniens og validering af ML-01. De fastlåste filer, personaoversigten og den aktuelle proveniens er inkluderet som afleveringsevidens. [Træningsgrundlag og model](ml-release-evidence.md)
 
 ## Datasætfrysning
 

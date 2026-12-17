@@ -1,0 +1,85 @@
+{
+  "class_weighting": "none",
+  "classification_threshold": 0.5,
+  "dataset_sha256": "bd978568d589b201ae52431faddee0e882a0b88261040b938b8c5eef6cf5d594",
+  "dataset_version": "explorexp-pilot-v2-4c76358bc55fc0b8-original",
+  "early_stopping": false,
+  "evaluation": "leave_one_user_out",
+  "excluded_classification_ratings": [],
+  "folds": 30,
+  "freeze_sha256": "ebd0d746d89c7ad044d3102c5ec9d3163364945602c806c467e4ed1230aa411c",
+  "label_strategy": "A",
+  "mlp_validation": "diagnostic inner fit omitted; same fixed outer training budget as ML-03B",
+  "ndcg_gain": "2^(original rating - 1) - 1",
+  "parameters": {
+    "logistic": {
+      "C": 0.3,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "majority": {
+      "strategy": "prior"
+    },
+    "mlp": {
+      "l2": 0.01,
+      "learning_rate": 0.01,
+      "steps": 40,
+      "units": 4
+    },
+    "preference_match": {
+      "absent_or_unknown_feature": "zero numerator contribution",
+      "formula": "S = (2 * sum(primary p) + sum(offered max(p, 0))) / (2 * sum(abs(p))) + (interest - 2) / 2",
+      "inputs": "p is the raw preference in [-2, 2] for an applicable feature; missing p is 0",
+      "missing_interest": "category term is 0 when interest is missing",
+      "threshold": null,
+      "version": "ml-03b-preference-match-v1",
+      "zero_norm": "feature term is 0 when all applicable preferences are 0"
+    },
+    "tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "random_state": 42
+    },
+    "xgboost": {
+      "eval_metric": "logloss",
+      "learning_rate": 0.08,
+      "max_depth": 2,
+      "min_child_weight": 2,
+      "n_estimators": 30,
+      "n_jobs": 1,
+      "objective": "binary:logistic",
+      "random_state": 42
+    }
+  },
+  "positive_ratings": [
+    4,
+    5
+  ],
+  "primary_metric": "ndcg_at_5",
+  "primary_reference": "6e22a09c9688ffdbb9b1b49a9736f431a476216ca5fd3be222fb2d14ff9ffa31",
+  "python": "3.13.11",
+  "ranking_k": 5,
+  "ranking_pool": "held-out user rated places",
+  "ranking_ties": "expected metric over equal-score orders",
+  "scaler": "training-only StandardScaler for Logistic Regression and Keras MLP",
+  "scenario": "original-catalog",
+  "seed": 42,
+  "source_sha256_lf": {
+    "evaluate.py": "6db1ab941e035c5b54007037d2aae0a9417db07907ef7ce1af9d40a4127a1277",
+    "ml03_sensitivity.py": "ae1777c20e29e1a746c12216685b6de9cca0316b5f635846443087afb34553d8",
+    "mvp_dataset.py": "5a634cb9aac13cf87282c5d194f0c954c885f4f0e0659c25599f83937e173f67",
+    "mvp_features.py": "cffc474da7225d954816b31596cc5146dee7cc16844fabf3bf1ece030e56c42d",
+    "preference_match.py": "d34ee0a725a81b635c429d339d35ef4ab3e50b4b0d9dccbc3a7d12543ed32499",
+    "validate_mvp_export.py": "c9fc9ce2f8379018091bc7556d11b334b522558ea00daec67014986a28079274"
+  },
+  "stage": "ML-03C",
+  "threshold_tie_class": 0,
+  "versions": {
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tensorflow": "2.21.0",
+    "xgboost": "3.4.1"
+  }
+}

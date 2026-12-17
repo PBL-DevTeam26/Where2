@@ -5,6 +5,7 @@ import { calculateBaseline, validateQuizAnswers, quizLevel } from './domain.js';
 import { pilotRouter } from './pilot.js';
 import { mvpPilotRouter } from './mvp-pilot.js';
 import { activeMvpPlaces, MVP_CATALOG_V23 } from './mvp-catalog.js';
+import { mvpCatalogEnabled } from './mvp-config.js';
 import { mvpPreferenceRouter, preferenceProgress } from './mvp-preferences.js';
 import { fetchPrediction, rankMvpCatalog } from './mvp-recommendations.js';
 
@@ -16,6 +17,7 @@ const sendError = (res, status, code, message) => res.status(status).json({error
 
 export function createApp({ legacyMode = false } = {}) {
  const app=express();
+ const catalogForRequest = () => legacyMode && !mvpCatalogEnabled() ? null : activeMvpPlaces(pool);
  app.use(cors()); // Local demo only. Configure origin and authentication before production.
  app.use(express.json({limit:'64kb'}));
  app.get('/health',(_req,res)=>res.json({status:'ok',service:'explorexp-api'}));
@@ -112,7 +114,7 @@ export function createApp({ legacyMode = false } = {}) {
  });
  app.get('/api/v1/places',async(_req,res,next)=>{
   try {
-   const catalog=await activeMvpPlaces(pool);
+   const catalog=await catalogForRequest();
    if (!legacyMode && catalog?.version !== MVP_CATALOG_V23)
     return sendError(res,503,'CATALOG_REQUIRED','Katalog v2.3 er ikke klargjort.');
    if(catalog)return res.json(catalog.items);
@@ -121,7 +123,7 @@ export function createApp({ legacyMode = false } = {}) {
  });
  legacy.get('/api/v1/survey',async(req,res,next)=>{
   try{
-   if(await activeMvpPlaces(pool))return res.json([]);
+   if(await catalogForRequest())return res.json([]);
    const r=await pool.query(`SELECT q.* FROM (${PLACE_FIELDS}) q
      WHERE NOT EXISTS(SELECT 1 FROM place_feedback f WHERE f.place_id=q.id AND f.user_id=$1)
      ORDER BY md5(q.id::text || $1::text) LIMIT 15`,[req.userId]);
@@ -131,7 +133,7 @@ export function createApp({ legacyMode = false } = {}) {
  app.get('/api/v1/recommendations',async(req,res,next)=>{
   try{
    res.set('Cache-Control', 'no-store');
-   const catalog=await activeMvpPlaces(pool);
+   const catalog=await catalogForRequest();
    if (!legacyMode && catalog?.version !== MVP_CATALOG_V23)
     return sendError(res,503,'CATALOG_REQUIRED','Katalog v2.3 er ikke klargjort.');
    if(catalog)return res.json(await rankMvpCatalog(pool, req.userId, catalog));
@@ -156,7 +158,7 @@ export function createApp({ legacyMode = false } = {}) {
  legacy.post('/api/v1/places/:id/feedback',async(req,res,next)=>{
   if(typeof req.body?.interested!=='boolean') return sendError(res,400,'INVALID_FEEDBACK','interested must be boolean');
   try{
-   if(await activeMvpPlaces(pool))return sendError(res,409,'MVP_COLLECTION_CLOSED','Vurderinger åbnes i en senere pilotfase.');
+   if(await catalogForRequest())return sendError(res,409,'MVP_COLLECTION_CLOSED','Vurderinger åbnes i en senere pilotfase.');
    const r=await pool.query(`INSERT INTO place_feedback(user_id,place_id,interested,preference_snapshot)
       SELECT $1,id,$3,(SELECT COALESCE(jsonb_object_agg(feature_code,score),'{}'::jsonb)
        FROM user_preferences WHERE user_id=$1) FROM places p WHERE id=$2

@@ -1,0 +1,58 @@
+{
+  "bootstrapping": {
+    "resamples": 20000,
+    "seed": 303
+  },
+  "dataset_sha256": "64b5412dda78cb410cdbeaff6897993b12305793d465b4c096a88337ff822018",
+  "design_seed": 701,
+  "inner_validation_users_per_fold": 3,
+  "learning_heldout_users_by_round": {
+    "2": 4,
+    "3": 8
+  },
+  "learning_sizes": [
+    6,
+    14,
+    29
+  ],
+  "outer_folds": 30,
+  "parameters": {
+    "logistic": {
+      "C": 0.3,
+      "max_iter": 1000,
+      "random_state": 42
+    },
+    "mlp": {
+      "l2": 0.01,
+      "learning_rate": 0.01,
+      "steps": 40,
+      "units": 4
+    }
+  },
+  "permutation_block": "held-out user and place kind",
+  "permutation_repeats": 8,
+  "primary_config_sha256": "6e22a09c9688ffdbb9b1b49a9736f431a476216ca5fd3be222fb2d14ff9ffa31",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "source_sha256_lf": {
+    "evaluate.py": "6db1ab941e035c5b54007037d2aae0a9417db07907ef7ce1af9d40a4127a1277",
+    "ml03_model_analysis.py": "31b0997295d2a730fe0973d3838e44803d0b09086cd5441726319e12bd8c6b89",
+    "ml03_sensitivity.py": "ae1777c20e29e1a746c12216685b6de9cca0316b5f635846443087afb34553d8",
+    "mvp_dataset.py": "5a634cb9aac13cf87282c5d194f0c954c885f4f0e0659c25599f83937e173f67",
+    "mvp_features.py": "cffc474da7225d954816b31596cc5146dee7cc16844fabf3bf1ece030e56c42d",
+    "validate_mvp_export.py": "c9fc9ce2f8379018091bc7556d11b334b522558ea00daec67014986a28079274"
+  },
+  "stage": "ML-03D",
+  "task": "importance",
+  "versions": {
+    "keras": "3.15.1",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tensorflow": "2.21.0",
+    "xgboost": "3.4.1"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "catalogs": {
+    "mvp-catalog-v2": {
+      "file": "mvp-catalog-v2.json",
+      "sha256": "52d658447122e1c69c3b61d25781860e04e66ceafdd4d48c7789615557a5317c"
+    },
+    "mvp-catalog-v2.3-exam-2026-12-09": {
+      "file": "mvp-catalog-v2.3-exam-2026-12-09.json",
+      "sha256": "153e928b73b4289284bfb26e19289b8272ac3162a804dbce7bed6d202d60fc80"
+    }
+  },
+  "datasets": {
+    "harmonized-v2.3": {
+      "catalog_versions": [
+        "mvp-catalog-v2.3-exam-2026-12-09"
+      ],
+      "class_counts": {
+        "A": {
+          "negative": 240,
+          "observations": 450,
+          "positive": 210
+        },
+        "B": {
+          "negative": 58,
+          "observations": 268,
+          "positive": 210
+        }
+      },
+      "cohorts": {
+        "explorexp-pilot-2026-12-07-v2": 150,
+        "explorexp-pilot-v2.3-round-3": 300
+      },
+      "contract_version": "mvp-features-v2",
+      "dataset_version": "explorexp-pilot-v2-4c76358bc55fc0b8-harmonized-v2.3",
+      "encoder_version": "mvp-encoder-v2",
+      "encoding_sha256": "8ce342401f787b247923d060edd16904e202c6b65facb0eec893a604d92cc009",
+      "file": "harmonized-v2.3.json",
+      "input_fields": 122,
+      "places": 50,
+      "profile_version": "mvp-quiz-profile-v2",
+      "quiz_version": "mvp-quiz-v2",
+      "ratings": {
+        "1": 2,
+        "2": 56,
+        "3": 182,
+        "4": 173,
+        "5": 37
+      },
+      "rows": 450,
+      "sha256": "64b5412dda78cb410cdbeaff6897993b12305793d465b4c096a88337ff822018",
+      "status": "valid",
+      "users": 30
+    },
+    "original": {
+      "catalog_versions": [
+        "mvp-catalog-v2",
+        "mvp-catalog-v2.3-exam-2026-12-09"
+      ],
+      "class_counts": {
+        "A": {
+          "negative": 240,
+          "observations": 450,
+          "positive": 210
+        },
+        "B": {
+          "negative": 58,
+          "observations": 268,
+          "positive": 210
+        }
+      },
+      "cohorts": {
+        "explorexp-pilot-2026-12-07-v2": 150,
+        "explorexp-pilot-v2.3-round-3": 300
+      },
+      "contract_version": "mvp-features-v2",
+      "dataset_version": "explorexp-pilot-v2-4c76358bc55fc0b8-original",
+      "encoder_version": "mvp-encoder-v2",
+      "encoding_sha256": "5e65a5cd23ccf505e9315375f4375878a0b465ba4f1d565a066f8e29ece40d71",
+      "file": "original.json",
+      "input_fields": 122,
+      "places": 50,
+      "profile_version": "mvp-quiz-profile-v2",
+      "quiz_version": "mvp-quiz-v2",
+      "ratings": {
+        "1": 2,
+        "2": 56,
+        "3": 182,
+        "4": 173,
+        "5": 37
+      },
+      "rows": 450,
+      "sha256": "bd978568d589b201ae52431faddee0e882a0b88261040b938b8c5eef6cf5d594",
+      "status": "valid",
+      "users": 30
+    }
+  },
+  "feature_contract": {
+    "file": "mvp-feature-contract-v2.json",
+    "sha256": "8867614b696d8995f2be3a00a92fb4c0f9c0f3f69393a97d0b7bb97665d28434"
+  },
+  "source_sha256": "4c76358bc55fc0b8c6a8dd1f2d9eaa91ade9d16cdae3b01c0b8aad5343778c86"
+}

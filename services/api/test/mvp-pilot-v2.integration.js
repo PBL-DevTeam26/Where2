@@ -24,15 +24,19 @@ try {
   const { pool } = await import('../src/db.js');
   const { createApp } = await import('../src/app.js');
   const { transact } = await import('../src/pilot.js');
-  const { prepareMvpPilot, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
-  const { initializeDatabase } = await import('../src/migrations.js');
+  const { prepareMvpPilot, prepareMvpPilotV2, exportMvpFeedback } = await import('../src/mvp-pilot-data.js');
+  const { migrate } = await import('../src/migrations.js');
+  const initializePilotDatabase = async db => {
+    await migrate(db);
+    return prepareMvpPilotV2(db);
+  };
   const { MVP_CATALOG_V2, MVP_CATALOG_V23, readMvpCatalog } = await import('../src/mvp-catalog.js');
   const { MVP_PILOT_V2, MVP_PILOT_V23, ORDINAL_PILOTS, pilotDefinitionV2, pilotDefinitionV23 } =
     await import('../src/mvp-pilot-v2.js');
   let server;
   try {
     assert.equal((await pool.query('SELECT current_database()')).rows[0].current_database, target);
-    const first = await transact(initializeDatabase);
+    const first = await transact(initializePilotDatabase);
     const seeded = await pool.query('SELECT count(*)::int AS places FROM places');
     assert.equal(seeded.rows[0].places, 50);
     await transact(async db => {
@@ -60,7 +64,7 @@ try {
     const previous = await consent(v1User, 'mvp-pilot-v1');
     assert.equal(previous.quizzes.length, 4);
 
-    const second = await transact(initializeDatabase);
+    const second = await transact(initializePilotDatabase);
     assert.deepEqual([first.catalogInserted, first.inserted, second.catalogInserted, second.inserted], [true, true, false, false]);
     const catalogs = await pool.query('SELECT version,count(*)::int AS places FROM pilot_places GROUP BY version ORDER BY version');
     assert.deepEqual(catalogs.rows, [
@@ -161,7 +165,7 @@ try {
       [{response:'unknown'},{response:'skip'}]);
 
     await pool.query('UPDATE mvp_catalog_state SET version=$1 WHERE singleton', [MVP_CATALOG_V2]);
-    const reactivated = await transact(initializeDatabase);
+    const reactivated = await transact(initializePilotDatabase);
     assert.deepEqual(reactivated, second);
     assert.equal((await request('/recommendations', user)).catalogVersion, MVP_CATALOG_V23);
     assert.deepEqual(await exportMvpFeedback(pool, MVP_PILOT_V2), exported);
@@ -213,7 +217,7 @@ try {
     assert.equal(newCoverage.length, 50);
     assert.equal(newCoverage.reduce((total,row) => total + row.n, 0), 300);
     assert.ok(newCoverage.every(row => row.n >= 5 && row.n <= 7));
-    assert.deepEqual(await transact(initializeDatabase), second); // Replaying migration supports saved round 3 ratings.
+    assert.deepEqual(await transact(initializePilotDatabase), second); // Replaying migration supports saved round 3 ratings.
     const combined = await exportMvpFeedback(pool, ORDINAL_PILOTS);
     assert.equal(combined.length, 448);
     assert.equal(new Set(combined.map(row => row.user_id)).size, 30);

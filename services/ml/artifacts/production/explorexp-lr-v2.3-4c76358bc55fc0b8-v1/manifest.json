@@ -1,0 +1,267 @@
+{
+  "catalog_sha256_lf": "153e928b73b4289284bfb26e19289b8272ac3162a804dbce7bed6d202d60fc80",
+  "catalog_version": "mvp-catalog-v2.3-exam-2026-12-09",
+  "class_weighting": "none",
+  "classifier": "LogisticRegression",
+  "classifier_parameters": {
+    "C": 0.3,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "contract_version": "mvp-features-v2",
+  "dataset_sha256": "64b5412dda78cb410cdbeaff6897993b12305793d465b4c096a88337ff822018",
+  "dataset_version": "explorexp-pilot-v2-4c76358bc55fc0b8-harmonized-v2.3",
+  "encoder_contract": {
+    "categoryInterestFields": [
+      "interest",
+      "interest_known"
+    ],
+    "dietaryFields": [
+      "vegetarian_required"
+    ],
+    "encoder": "mvp-encoder-v2",
+    "features": [
+      {
+        "code": "cuisine_indian",
+        "kind": "restaurant"
+      },
+      {
+        "code": "cuisine_japanese_inspired",
+        "kind": "restaurant"
+      },
+      {
+        "code": "cuisine_italian",
+        "kind": "restaurant"
+      },
+      {
+        "code": "cuisine_danish_nordic",
+        "kind": "restaurant"
+      },
+      {
+        "code": "cuisine_french",
+        "kind": "restaurant"
+      },
+      {
+        "code": "cuisine_levantine_turkish",
+        "kind": "restaurant"
+      },
+      {
+        "code": "seafood_focus",
+        "kind": "restaurant"
+      },
+      {
+        "code": "plant_based",
+        "kind": "restaurant"
+      },
+      {
+        "code": "art_modern",
+        "kind": "museum"
+      },
+      {
+        "code": "art_classical",
+        "kind": "museum"
+      },
+      {
+        "code": "history",
+        "kind": "museum"
+      },
+      {
+        "code": "interactive",
+        "kind": "museum"
+      },
+      {
+        "code": "science",
+        "kind": "museum"
+      }
+    ],
+    "fieldsPerFeature": [
+      "u",
+      "user_known",
+      "place_known",
+      "primary",
+      "offered",
+      "primary_match",
+      "optional_match"
+    ],
+    "kinds": [
+      "restaurant",
+      "museum"
+    ],
+    "priorityFields": [
+      "preferred",
+      "priority_known"
+    ],
+    "states": [
+      "primary",
+      "offered",
+      "absent",
+      "unknown"
+    ],
+    "version": "mvp-features-v2"
+  },
+  "encoder_version": "mvp-encoder-v2",
+  "encoding_sha256": "a3ab17bc9c28524714b94283c544655de03cc0b087135029350188da54ffd6f4",
+  "feature_contract_sha256_lf": "8867614b696d8995f2be3a00a92fb4c0f9c0f3f69393a97d0b7bb97665d28434",
+  "format": "explorexp-mvp-sklearn-v1",
+  "input_features": [
+    "cuisine_indian.u",
+    "cuisine_indian.user_known",
+    "cuisine_indian.place_known",
+    "cuisine_indian.primary",
+    "cuisine_indian.offered",
+    "cuisine_indian.primary_match",
+    "cuisine_indian.optional_match",
+    "cuisine_japanese_inspired.u",
+    "cuisine_japanese_inspired.user_known",
+    "cuisine_japanese_inspired.place_known",
+    "cuisine_japanese_inspired.primary",
+    "cuisine_japanese_inspired.offered",
+    "cuisine_japanese_inspired.primary_match",
+    "cuisine_japanese_inspired.optional_match",
+    "cuisine_italian.u",
+    "cuisine_italian.user_known",
+    "cuisine_italian.place_known",
+    "cuisine_italian.primary",
+    "cuisine_italian.offered",
+    "cuisine_italian.primary_match",
+    "cuisine_italian.optional_match",
+    "cuisine_danish_nordic.u",
+    "cuisine_danish_nordic.user_known",
+    "cuisine_danish_nordic.place_known",
+    "cuisine_danish_nordic.primary",
+    "cuisine_danish_nordic.offered",
+    "cuisine_danish_nordic.primary_match",
+    "cuisine_danish_nordic.optional_match",
+    "cuisine_french.u",
+    "cuisine_french.user_known",
+    "cuisine_french.place_known",
+    "cuisine_french.primary",
+    "cuisine_french.offered",
+    "cuisine_french.primary_match",
+    "cuisine_french.optional_match",
+    "cuisine_levantine_turkish.u",
+    "cuisine_levantine_turkish.user_known",
+    "cuisine_levantine_turkish.place_known",
+    "cuisine_levantine_turkish.primary",
+    "cuisine_levantine_turkish.offered",
+    "cuisine_levantine_turkish.primary_match",
+    "cuisine_levantine_turkish.optional_match",
+    "seafood_focus.u",
+    "seafood_focus.user_known",
+    "seafood_focus.place_known",
+    "seafood_focus.primary",
+    "seafood_focus.offered",
+    "seafood_focus.primary_match",
+    "seafood_focus.optional_match",
+    "plant_based.u",
+    "plant_based.user_known",
+    "plant_based.place_known",
+    "plant_based.primary",
+    "plant_based.offered",
+    "plant_based.primary_match",
+    "plant_based.optional_match",
+    "art_modern.u",
+    "art_modern.user_known",
+    "art_modern.place_known",
+    "art_modern.primary",
+    "art_modern.offered",
+    "art_modern.primary_match",
+    "art_modern.optional_match",
+    "art_classical.u",
+    "art_classical.user_known",
+    "art_classical.place_known",
+    "art_classical.primary",
+    "art_classical.offered",
+    "art_classical.primary_match",
+    "art_classical.optional_match",
+    "history.u",
+    "history.user_known",
+    "history.place_known",
+    "history.primary",
+    "history.offered",
+    "history.primary_match",
+    "history.optional_match",
+    "interactive.u",
+    "interactive.user_known",
+    "interactive.place_known",
+    "interactive.primary",
+    "interactive.offered",
+    "interactive.primary_match",
+    "interactive.optional_match",
+    "science.u",
+    "science.user_known",
+    "science.place_known",
+    "science.primary",
+    "science.offered",
+    "science.primary_match",
+    "science.optional_match",
+    "kind.restaurant",
+    "kind.museum",
+    "interest",
+    "interest_known",
+    "cuisine_indian.preferred",
+    "cuisine_indian.priority_known",
+    "cuisine_japanese_inspired.preferred",
+    "cuisine_japanese_inspired.priority_known",
+    "cuisine_italian.preferred",
+    "cuisine_italian.priority_known",
+    "cuisine_danish_nordic.preferred",
+    "cuisine_danish_nordic.priority_known",
+    "cuisine_french.preferred",
+    "cuisine_french.priority_known",
+    "cuisine_levantine_turkish.preferred",
+    "cuisine_levantine_turkish.priority_known",
+    "seafood_focus.preferred",
+    "seafood_focus.priority_known",
+    "plant_based.preferred",
+    "plant_based.priority_known",
+    "art_modern.preferred",
+    "art_modern.priority_known",
+    "art_classical.preferred",
+    "art_classical.priority_known",
+    "history.preferred",
+    "history.priority_known",
+    "interactive.preferred",
+    "interactive.priority_known",
+    "science.preferred",
+    "science.priority_known",
+    "vegetarian_required"
+  ],
+  "labels": {
+    "negative": [
+      1,
+      2,
+      3
+    ],
+    "positive": [
+      4,
+      5
+    ],
+    "strategy": "A"
+  },
+  "model_sha256": "31252eff06cf55490de69bdf2c98809ae63c1d805a122ce52afa48404d9deb8a",
+  "model_version": "explorexp-lr-v2.3-4c76358bc55fc0b8-v1",
+  "preprocessing": "StandardScaler",
+  "release_encoding_sha256": "8ce342401f787b247923d060edd16904e202c6b65facb0eec893a604d92cc009",
+  "runtime_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "score_semantics": "uncalibrated ranking score",
+  "selection_config_sha256": "6e22a09c9688ffdbb9b1b49a9736f431a476216ca5fd3be222fb2d14ff9ffa31",
+  "training_counts": {
+    "input_fields": 122,
+    "negative": 240,
+    "places": 50,
+    "positive": 210,
+    "profiles": 30,
+    "rows": 450
+  },
+  "training_row_order": [
+    "user_id",
+    "position"
+  ]
+}

@@ -3,7 +3,7 @@ import { recommendationProfile } from './mvp-preferences.js';
 
 export async function fetchPrediction(body) {
   try {
-    const response = await fetch(`${process.env.ML_URL ?? 'http://localhost:8101'}/predict`, {
+    const response = await fetch(`${process.env.ML_URL ?? 'http://127.0.0.1:8101'}/predict`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(2000), body: JSON.stringify(body),
     });

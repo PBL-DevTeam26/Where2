@@ -1,6 +1,6 @@
-# Start på en anden computer
+# Historisk vejledning til M1
 
-Denne vejledning beskriver M1-opstarten og dens oprindelige profilskifte. Brug [README](../README.md) til at installere den afleverede MVP v2.
+**Installér den aktuelle Where2-version med [vejledningen i README](../README.md#installation-på-windows).** Kommandoerne nedenfor gælder kun den tidligere M1-branch. Den bruger også port 55433 og kan derfor ikke køre samtidig med den aktuelle database på samme computer.
 
 PC og laptop bruger hver sin lokale PostgreSQL-database og Docker-volumen. GitHub indeholder kode og seeddata, ikke personernes svar eller de importerede OSM-steder. En ny laptop får derfor et tomt datasæt. Eksisterende svar skal overføres med en separat databasebackup, hvis de skal bruges dér.
 
@@ -11,7 +11,7 @@ Installer Git, Node.js 22.13+ og Docker Desktop. Start Docker Desktop.
 ```powershell
 git clone --branch feat/explorexp-m1 https://github.com/PBL-DevTeam26/where2.git
 cd where2
-docker compose -p where2 up -d --wait db
+docker compose -p where2-m1 up -d --wait db
 cd services/api
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 npm.cmd ci
@@ -20,7 +20,7 @@ npm.cmd run db:seed
 npm.cmd run dev
 ```
 
-Brug det samme Compose-projektnavn `where2` ved senere opstarter. Laptoppen bruger sin egen volumen, også selv om navnet er det samme som på PC'en. Hvis port 55433 allerede er optaget på laptoppen, stop og undersøg hvilken lokal database der bruger den; slet ikke dens volumen for at frigøre porten.
+Brug det særskilte Compose-projektnavn `where2-m1` ved senere M1-opstarter. Det holder M1 adskilt fra den aktuelle Where2-installation. Slet aldrig et volumen for at frigøre en port.
 
 Kontrollér API'et på `http://localhost:3101/health`. Kør `npm.cmd run places:import` fra `services/api` i en anden terminal for at fylde kortet med OSM-steder. Du kan bruge quizzerne, mens Overpass er utilgængelig.
 

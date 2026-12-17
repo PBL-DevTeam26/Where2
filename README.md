@@ -2,7 +2,9 @@
 
 Where2 hjælper brugeren med at opdage restauranter og museer i København. Præferencequizzen opbygger en profil, **Profil** viser fremdrift og XP, og **Udforsk** viser personlige anbefalinger på et kort.
 
-Appen bruger React Native med Expo til web og Android. Express håndterer quiz, profiler og anbefalinger med PostgreSQL og pgvector. Flask rangerer stederne med den medfølgende scikit-learn-model, der kombinerer StandardScaler og logistisk regression med en fast 122-felts inputkontrakt. Træningsgrundlaget består af **30 syntetiske brugerprofiler og 450 stedvurderinger**. [Model og træningsevidens](docs/ml-release-evidence.md)
+Appen kører på web og Android med React Native og Expo. Express gemmer quizsvar og profiler i PostgreSQL og sender præferenceprofilen og relevante steder til Flask. Flask beregner en score pr. sted med den medfølgende model. Express sorterer stederne og sender listen til appen.
+
+Modellen kombinerer StandardScaler og logistisk regression med 122 inputfelter. Træningsgrundlaget består af **30 syntetiske brugerprofiler og 450 stedvurderinger**. [Model og træningsevidens](docs/ml-release-evidence.md)
 
 ## Find rundt
 
@@ -20,17 +22,18 @@ Brug Git, Docker Desktop med Compose, Node.js og Python 3.14. RC-05 blev verific
 
 ### 1. Klon repositoryet og start PostgreSQL
 
-Start Docker Desktop. Har du allerede projektet, så åbn PowerShell i projektmappen og kør kun Docker-kommandoen.
+Start Docker Desktop, og kør følgende i PowerShell. Har du allerede branchen `release/final-polish` lokalt, kan du gå direkte til Docker-kommandoen i projektmappen.
 
 ```powershell
 git clone --branch release/final-polish https://github.com/PBL-DevTeam26/where2.git
 cd where2
-docker compose -p where2 up -d --wait db
+docker compose up -d --wait db
+docker compose ps
 ```
 
-Compose starter databasen `where2` på `127.0.0.1:55433`. Data gemmes i volumenet `where2_where2_pgdata`. Ved næste opstart kan du køre `docker compose up -d --wait db` fra projektmappen.
+[docker-compose.yml](docker-compose.yml) angiver projektnavnet `where2`. Med standardindstillingerne viser `docker compose ps` containeren `where2-db-1` med status `healthy`. Databasen og brugeren hedder begge `where2`. PostgreSQL lytter på `127.0.0.1:55433` på computeren og gemmer data i `where2_where2_pgdata`.
 
-Brug `--branch v1.0.0-exam` i klonekommandoen for at hente den fastlåste afleveringsversion.
+**Har du data fra en tidligere installation?** Et nyt Compose-projekt får sit eget volumen. Gamle profiler flyttes ikke automatisk. Behold det gamle volumen, indtil du har kontrolleret, at de ønskede profiler og svar findes i den nye database.
 
 ### 2. Start ML-servicen
 
@@ -43,7 +46,7 @@ python -m venv .venv
 ./.venv/Scripts/python.exe app.py
 ```
 
-Flask indlæser den trænede model fra repositoryet. Kontrollér `ready: true`, `mode: mvp_v2` og modelversion `explorexp-lr-v2.3-4c76358bc55fc0b8-v1`. [ML-health](http://127.0.0.1:8101/health)
+Åbn [Flasks status](http://127.0.0.1:8101/health). Når modellen er indlæst, viser svaret `ready: true`, `mode: mvp_v2` og `mvp_model_version: explorexp-lr-v2.3-4c76358bc55fc0b8-v1`. Det oprindelige versionsnavn forbinder modellen med dens træningsdata og checksums.
 
 ### 3. Start API'et og initialisér databasen
 
@@ -55,7 +58,9 @@ npm.cmd ci
 npm.cmd start
 ```
 
-Opstarten anvender migrations, klargør katalog v2.3 med 50 steder og gør v2-quizzen tilgængelig. Bootstrap kan gentages med samme resultat og opretter ingen pilotrunder eller pilotbrugere. Kør `npm.cmd run db:bootstrap` fra `services/api` for at initialisere databasen separat. Lokal opstart bruger standarderne for Compose og Flask. [API-health](http://127.0.0.1:3101/health) · [API-konfiguration](services/api/.env.example)
+Ved opstart opdaterer Express databaseskemaet og klargør 50 steder og v2-quizzen. Du kan gentage initialiseringen med `npm.cmd run db:bootstrap` fra `services/api`. Den opretter ingen pilotrunder eller pilotbrugere.
+
+Åbn [API’ets status](http://127.0.0.1:3101/health), og kontrollér `status: ok` og `service: where2-api`. API’et bruger som standard den lokale Compose-database og Flask på port 8101. Du behøver ingen `services/api/.env` ved en ny installation. Hvis du har en eksisterende fil, skal du kontrollere `DATABASE_URL` og `ML_URL`, da de tilsidesætter standarderne. [Se API-konfigurationen](services/api/.env.example).
 
 ### 4. Start Expo Web eller Expo Go
 
@@ -84,6 +89,19 @@ npm.cmd run start -- --go --lan --port 8081
 
 Åbn `http://<computerens-LAN-IP>:3101/health` på telefonen. Når den viser `status: ok`, scan QR-koden fra Metro i Expo Go. Ved timeout skal netværket tillade trafik mellem enheder og adgang til port 3101 og 8081 på computeren.
 
+## Stop og genstart
+
+Stop Expo, Express og Flask med Ctrl+C i hver terminal. Kør `docker compose stop db` fra projektmappen for at stoppe PostgreSQL og bevare data.
+
+Ved næste opstart kan du springe installationen over. Kør hver række i sin egen PowerShell-terminal fra projektmappen.
+
+| Tjeneste | Kommando |
+|---|---|
+| PostgreSQL | `docker compose up -d --wait db` |
+| Flask | `cd services/ml; ./.venv/Scripts/python.exe app.py` |
+| Express | `cd services/api; npm.cmd start` |
+| Expo Web | `cd apps/mobile; npm.cmd run start -- --web` |
+
 ## Test
 
 Kør fra projektets rod efter installationen. Disse kommandoer tester API, mobilapp, modelpakke og featurekodning med de installerede pakker.
@@ -99,6 +117,8 @@ Pop-Location
 Den [fulde Python-testserie](services/ml/README.md#kontrol) kræver også TensorFlow til en historisk modelsammenligning.
 
 ### Tidligere verifikation og manuel afprøvning
+
+Tagget `v1.0.0-exam` fastholder den tidligere aflevering med de daværende databasenavne. Brug `release/final-polish` til opsætningen ovenfor.
 
 RC-05 er godkendt for clean install, automatiseret Expo Web og manuel test i Expo Go på en fysisk Android-enhed. Den verificerede applikationsrevision er `6df180a603f530a5fa78d486bd5dd46106ea6c58`. Den automatiserede verifikation omfattede 29 API-tests, 10 mobiltests, 33 Python-tests og fem integrationsforløb. PostgreSQL, Express og Flask blev genstartet med bevarede profiler og quizfremskridt.
 

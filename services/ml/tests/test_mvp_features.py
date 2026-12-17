@@ -72,7 +72,7 @@ class MvpFeatureTests(unittest.TestCase):
         self.assertEqual(vector[start+6], 1)
 
     def test_all_manifest_places_fit_the_contract(self):
-        path = Path(__file__).resolve().parents[2] / 'database/seeds/mvp-catalog-v1.json'
+        path = Path(__file__).resolve().parents[3] / 'database/seeds/mvp-catalog-v1.json'
         places = json.loads(path.read_text(encoding='utf-8'))['places']
         for place in places:
             with self.subTest(place=place['name']):
